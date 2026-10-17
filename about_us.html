@@ -5,131 +5,137 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="image/icon_profile/Icon_TDS_PROFILE.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <title>Terraza de Sukol</title>
+  <title>About Us | Terraza de Sukol</title>
 </head>
+<body>
 
+  <!-- ========== HEADER ========== -->
+  <!-- BINAGO: dati walang <header> na pambukas (may </header> lang), kaya hindi tumatama ang CSS -->
+  <header>
+    <div class="header-bg">
+      <img src="image/Gallery_navigation_bar/Pool_File/pool_02.jpg" alt="Pool ng Terraza de Sukol na tanaw ang Taal Lake">
+    </div>
 
-  <body>
+    <div class="header-top">
+      <a href="index.html" class="logo">
+        <img src="image/profile__picture_logo/TDS_LOGO_Header.png" alt="Terraza de Sukol logo">
+      </a>
 
-<!--==========  logo name and navigation bar  ==========-->
-      <div class="about-backgournd">
-        <img src="image/Gallery_navigation_bar/Pool_File/pool_02.jpg" alt="image01" >
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about_us.html" aria-current="page">About Us</a></li>
+          <li><a href="rooms.html">Rooms &amp; Cottages</a></li>
+          <!-- BINAGO: dati authors.html ang Amenities -->
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="index.html#feedback">Feedback</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="authors.html">About the Authors</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- DINAGDAG: <h1> (wala dati ang page na ito) -->
+    <div class="hero-title">
+      <h1>About Us</h1>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about_us">
+      <div class="container about-grid">
+        <div class="about-left">
+          <p class="eyebrow">About us</p>
+          <!-- DINAGDAG: heading na parang #3. Palitan kung gusto mo -->
+          <h2>Welcome to Terraza de Sukol</h2>
+          <figure class="about-photo">
+            <img src="image/Gallery_navigation_bar/Pool_File/pool_03.JPG" alt="Pool ng Terraza de Sukol na may tanawin ng Taal Lake">
+          </figure>
+        </div>
+
+        <!-- BINAGO: tinanggal ang mga <br> sa gitna ng pangungusap (ang CSS na ang bahala sa linya). Walang binago sa salita -->
+        <div class="about-text">
+          <p>Terraza de Sukol Resort, established in 2023, offers guests a place to relax and enjoy the stunning panoramic view of Taal Lake and Volcano. What was once a bukuhan has become a resort where visitors can take a break from their daily routines and appreciate the beauty of nature.</p>
+          <p>With its swimming pools and scenic surroundings, Terraza de Sukol Resort provides a place to spend quality time with family and friends. Whether you're looking for a relaxing day or a place to create memorable moments, the resort welcomes you to enjoy a refreshing experience with a beautiful view.</p>
+        </div>
       </div>
+    </section>
 
-  <div class="header-content">
-    
-    <img src="image/profile__picture_logo/TDS_LOGO_Header.png" alt="Terraza de Sukol logo" width="100">
+    <!-- ========== FAQ ========== -->
+    <section id="faq">
+      <div class="faq-inner">
+        <!-- BINAGO: ang "FAQ's" ay naging maliit na pamagat sa itaas -->
+        <p class="eyebrow">FAQ's</p>
+        <h2>Frequently Asked Questions</h2>
 
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about_us.html">About Us</a></li>
-        <li><a href="rooms.html">Rooms &amp; Cottages</a></li>
-        <li><a href="authors.html">Amenities</a></li>
-        <li><a href="#feedback">Feedback</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="authors.html">About the Authors</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+        <details>
+          <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
+          <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
+        </details>
+        <details>
+          <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
+          <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
+        </details>
+        <details>
+          <summary>Are pets allowed?</summary>
+          <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
+        </details>
+        <details>
+          <summary>Is the pool open for both kids and adults? How deep is it?</summary>
+          <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
+        </details>
+        <details>
+          <summary>What time is check-in and check-out for overnight stay?</summary>
+          <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
+        </details>
+      </div>
+    </section>
 
+  </main>
 
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="footer-contact">
+      <div>
+        <h2 class="footer-label">Location</h2>
+        <p>Sitio Sukol, Poblacion East, Alitagtag, Philippines, 4205</p>
+      </div>
+      <div>
+        <h2 class="footer-label">Email Us</h2>
+        <p><a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a></p>
+      </div>
+      <div>
+        <h2 class="footer-label">Phone</h2>
+        <p>0993 726 3061</p>
+      </div>
+    </div>
 
+    <div class="footer-main">
+      <div class="footer-info">
+        <h2>Terraza de Sukol</h2>
+        <p>Terraza de Sukol Resort offers total relaxation and freedom with the stunning panoramic view of Taal Lake &amp; Volcano.</p>
+      </div>
+      <!-- DINAGDAG: Quick Links (parang "Our Rooms" ng Club Punta Fuego) -->
+      <div class="footer-links">
+        <h2>Quick Links</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms &amp; Cottages</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <h2>Follow Us</h2>
+        <p><a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" rel="noopener noreferrer">Terraza de Sukol</a></p>
+      </div>
+    </div>
 
+    <p class="copyright">&copy; 2026 Terraza de Sukol. All rights reserved.</p>
+  </footer>
 
-
-<section id="about_us">
-            <h3> About us</h3>
-            <img src="image/Gallery_navigation_bar/Pool_File/pool_03.JPG" alt="About us " width = 100>
-            <p>Terraza de Sukol Resort, established in 2023, offers guests a place to relax and enjoy<br>
-               the stunning panoramic view of Taal Lake and Volcano. What was once a bukuhan has become<br>
-               a resort where visitors can take a break from their daily routines and appreciate the <br>
-               beauty of nature.<br><br>With its swimming pools and scenic surroundings, Terraza de Sukol Resort<br>
-               provides a place to spend quality time with family and friends. Whether you're looking for a <br>
-               relaxing day or a place to create memorable moments, the resort welcomes you to enjoy a refreshing<br>
-               experience with a beautiful view.</p>
-
-               
-               
-               <h3>FAQ's</h3>
-
-                  <h2>Frequently Asked Questions</h2>
-
-                        <details>
-                          <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
-                          <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
-                        </details>
-
-                        <details>
-                          <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
-                          <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
-                        </details>
-
-                        <details>
-                          <summary>Are pets allowed?</summary>
-                          <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
-                        </details>
-
-                        <details>
-                          <summary>Is the pool open for both kids and adults? How deep is it?</summary>
-                          <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
-                        </details>
-
-                        <details>
-                          <summary>What time is check-in and check-out for overnight stay?</summary>
-                          <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
-                        </details>
-
-          </section>
-
-
-
-
-
-
-
-
-
-<!--==========  Footer  ==========-->
-      <footer>
-
-<!--==========  Footer information  =========-->
-          <div class="footer_info">
-            <h3>Terraza de Sukol</h3>
-            <p>
-              Terraza de Sukol Resort offers total relaxation<br>
-              and freedom with the stunning panoramic view<br>
-              of Taal Lake &amp; Volcano.
-            </p>
-        </div>
-
-<!--===========  Footer - contact_nummber,Address,email  ==========-->
-        <div class="footer-contact">
-          <h3>Contact Us</h3>
-            <div class="address">
-                <p>
-                  Address: Sitio Sukol, Poblacion East, Alitagtag, Philippines, 4205<br>
-                  Phone: 0993 726 3061<br>
-                  Email: <a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a>
-                </p>
-            </div>
-        </div>
-
-<!--==========  footer - socialmedia link  ==========-->
-        <div class="footer-social">
-          <h3>Follow Us</h3>
-            <p>
-              <a href="https://www.facebook.com/TerrazaDeSukol" target="_blank">Terraza de Sukol</a>
-            </p>
-        </div>
-
-<!--==========  copyright  ==========-->        
-        <p class="copyright">&copy; 2026 Terraza de Sukol. All rights reserved.</p>
-
-      </footer>
-
-    
-  </body>
+</body>
 </html>
