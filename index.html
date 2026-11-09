@@ -194,6 +194,86 @@
              <img src="image/gallery_navigstionVar/piiiiic01.jpg" alt="image06" width="100">
         </section>
 
+
+
+
+
+
+<!-- ============================================================
+     PHASE 4 - HTML SNIPPETS (two small pieces for index.html)
+     ============================================================ -->
+ 
+ 
+<!-- ===== PIECE 1: the script link =====
+     Put this line in index.html, right before the closing body tag.
+     This one is NOT commented, it must be active:
+ 
+     <script src="script.js"></script>
+-->
+ 
+ 
+<!-- ===== PIECE 2: RESERVATION INQUIRY FORM =====
+     Paste the commented block below in index.html, directly AFTER the
+     closing section tag of the gallery (and before the authors section).
+     To turn it on, remove only the comment markers of the block.
+-->
+ 
+
+        <section id="inquiry">
+          <h2>Reservation Inquiry</h2>
+ 
+          <form id="inquiry-form" novalidate>
+ 
+            <div class="form-group">
+              <label for="inq-name">Full Name</label>
+              <input type="text" id="inq-name" name="name" placeholder="Juan Dela Cruz" autocomplete="name">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="name@gmail.com" autocomplete="email">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-phone">Mobile Number</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="09123456789" inputmode="numeric" maxlength="13" autocomplete="tel">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-room">Room or Cottage</label>
+              <select id="inq-room" name="room">
+                <option value="">Select room or cottage</option>
+              </select>
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-guests">Number of Guests</label>
+              <input type="number" id="inq-guests" name="guests" min="1" placeholder="2">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-date">Check-in Date</label>
+              <input type="date" id="inq-date" name="date">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-message">Message (optional)</label>
+              <textarea id="inq-message" name="message" rows="4" placeholder="Anything we should know?"></textarea>
+            </div>
+ 
+            <p id="inquiry-estimate"></p>
+ 
+            <button type="submit">Send Inquiry</button>
+            <p id="inquiry-status" class="form-status" role="status"></p>
+ 
+          </form>
+        </section>
+
+
+
+
+
+
         
 
         <section id="authors">

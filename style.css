@@ -840,3 +840,523 @@
 
 
 
+ /* ============================================================
+   >>>  PHASE 4 - STYLES ONLY FOR THE JAVASCRIPT FEATURES  <<<
+   (paste this whole block at the very bottom of style.css)
+   Nothing above this line was changed.
+   Sections: variables + dark mode | hamburger menu |
+             back to top | gallery carousel | inquiry form
+   ============================================================ */
+ 
+ 
+/* ========== PHASE 4: new variables + DARK MODE colors ========== */
+/* the class "dark-mode" is added to <html> by script.js */
+:root {
+ 
+  --ui-bg: #4B5136;      /* background of the round buttons */
+  --ui-fg: #ffffff;      /* icon / text color of the buttons */
+  --error: #B3261E;      /* error message color */
+  --ok: #2E6B3A;         /* success message color */
+ 
+}
+ 
+/* dark green theme: soft colors, readable for kids and adults */
+:root.dark-mode {
+ 
+  color-scheme: dark;
+ 
+  --olive: #BFD8A8;      /* headings */
+  --walnut: #E3C58F;     /* links and small lines */
+  --cream: #14231A;      /* page background (dark green) */
+  --card: #1E3326;       /* cards (slightly lighter green) */
+  --text: #E6F0E3;       /* normal text (soft white) */
+ 
+  --ui-bg: #2F6B45;
+  --error: #FF9C94;
+  --ok: #9BDDA9;
+ 
+}
+ 
+/* smooth color change when switching mode */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+ 
+/* footer uses --olive as background, so it needs its own dark colors */
+:root.dark-mode footer {
+ 
+  background: #0E1A13;
+  color: #E6F0E3;
+ 
+}
+ 
+:root.dark-mode footer a {
+  color: #BFD8A8;
+}
+ 
+:root.dark-mode footer a:hover {
+  color: #ffffff;
+}
+ 
+:root.dark-mode footer .copyright {
+  background: rgba(0, 0, 0, 0.5);
+}
+ 
+ 
+/* ========== PHASE 4: HAMBURGER MENU (right side, all screens) ========== */
+ 
+/* the old header navigation is hidden: the same links are inside the menu */
+.header-content nav {
+  display: none;
+}
+ 
+/* fixed bar on the top right: dark mode button, then hamburger */
+.top-controls {
+ 
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1000;
+  display: flex;
+  gap: 10px;
+ 
+}
+ 
+.control-btn {
+ 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background-color 0.3s ease;
+ 
+}
+ 
+.control-btn:hover {
+  transform: scale(1.08);
+}
+ 
+.control-btn:focus-visible {
+ 
+  outline: 3px solid var(--walnut);
+  outline-offset: 3px;
+ 
+}
+ 
+/* the three lines of the hamburger */
+.hamburger {
+ 
+  flex-direction: column;
+  gap: 5px;
+ 
+}
+ 
+.hamburger .bar {
+ 
+  display: block;
+  width: 22px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ui-fg);
+ 
+}
+ 
+/* dark layer behind the drawer */
+.menu-overlay {
+ 
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+ 
+}
+ 
+.menu-overlay.open {
+ 
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+ 
+}
+ 
+/* the drawer: wide on phone, narrower on tablet / laptop / desktop so the website stays visible */
+.side-menu {
+ 
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 85vw);
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--text);
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.35);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s;
+ 
+}
+ 
+.side-menu.open {
+ 
+  transform: translateX(0);
+  visibility: visible;
+  transition-delay: 0s;
+ 
+}
+ 
+.side-menu-top {
+ 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+ 
+}
+ 
+.side-menu-title {
+ 
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--olive);
+ 
+}
+ 
+.side-menu-close {
+ 
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--olive);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+ 
+}
+ 
+.side-menu-close:hover {
+  background: var(--cream);
+}
+ 
+.side-menu-list {
+ 
+  margin: 0;
+  padding: 10px 12px 24px;
+  list-style: none;
+ 
+}
+ 
+.side-menu-list a {
+ 
+  display: block;
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: var(--olive);
+  font-weight: 500;
+  text-decoration: none;
+ 
+}
+ 
+.side-menu-list a:hover {
+  background: var(--cream);
+}
+ 
+/* stops the page behind from scrolling while the menu is open */
+body.menu-open {
+  overflow: hidden;
+}
+ 
+ 
+/* ========== PHASE 4: BACK TO TOP BUTTON ========== */
+.back-to-top {
+ 
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 900;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+ 
+}
+ 
+.back-to-top.show {
+ 
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+ 
+}
+ 
+.back-to-top:hover {
+  filter: brightness(1.15);
+}
+ 
+.back-to-top:focus-visible {
+ 
+  outline: 3px solid var(--walnut);
+  outline-offset: 3px;
+ 
+}
+ 
+ 
+/* ========== PHASE 4: GALLERY CAROUSEL ========== */
+ 
+/* one big picture at a time; the others are stacked behind it, invisible */
+#gallery .gallery-carousel {
+ 
+  grid-column: 1 / -1;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--card);
+ 
+}
+ 
+#gallery .gallery-carousel img {
+ 
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease-in-out;
+ 
+}
+ 
+#gallery .gallery-carousel img.active {
+  opacity: 1;
+}
+ 
+.carousel-btn {
+ 
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+ 
+}
+ 
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+ 
+.carousel-prev {
+  left: 12px;
+}
+ 
+.carousel-next {
+  right: 12px;
+}
+ 
+.carousel-dots {
+ 
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+ 
+}
+ 
+.carousel-dot {
+ 
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+ 
+}
+ 
+.carousel-dot.active {
+  background: #ffffff;
+}
+ 
+@media (max-width: 600px) {
+ 
+  #gallery .gallery-carousel {
+    height: 260px;
+  }
+ 
+}
+ 
+ 
+/* ========== PHASE 4: RESERVATION INQUIRY FORM ========== */
+/* (only needed after the form snippet is added to index.html) */
+#inquiry-form {
+ 
+  max-width: 800px;
+  padding: 32px;
+  background: var(--card);
+  border-radius: 12px;
+ 
+}
+ 
+#inquiry-form .form-group {
+ 
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+ 
+}
+ 
+#inquiry-form label {
+ 
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: var(--olive);
+ 
+}
+ 
+#inquiry-form input,
+#inquiry-form select,
+#inquiry-form textarea {
+ 
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--olive);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--text);
+  font: inherit;
+ 
+}
+ 
+#inquiry-form textarea {
+  resize: vertical;
+}
+ 
+#inquiry-form input:focus-visible,
+#inquiry-form select:focus-visible,
+#inquiry-form textarea:focus-visible {
+ 
+  outline: 3px solid var(--walnut);
+  outline-offset: 2px;
+ 
+}
+ 
+/* red border when a field is wrong */
+#inquiry-form .invalid {
+  border: 2px solid var(--error);
+}
+ 
+.form-error {
+ 
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: var(--error);
+ 
+}
+ 
+.char-counter {
+ 
+  align-self: flex-end;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  opacity: 0.75;
+ 
+}
+ 
+#inquiry-estimate {
+ 
+  margin: 0 0 18px;
+  font-weight: 600;
+  color: var(--walnut);
+ 
+}
+ 
+#inquiry-form button[type="submit"] {
+ 
+  padding: 14px 28px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+ 
+}
+ 
+#inquiry-form button[type="submit"]:hover {
+  filter: brightness(1.15);
+}
+ 
+.form-status {
+ 
+  margin: 16px 0 0;
+  font-weight: 600;
+ 
+}
+ 
+.form-status.success {
+  color: var(--ok);
+}
+ 
+.form-status.error {
+  color: var(--error);
+}
+ 
+ 
+/* ========== PHASE 4: respect people who turn off animations ========== */
+@media (prefers-reduced-motion: reduce) {
+ 
+  .side-menu,
+  .menu-overlay,
+  .back-to-top,
+  #gallery .gallery-carousel img {
+    transition: none;
+  }
+ 
+}
