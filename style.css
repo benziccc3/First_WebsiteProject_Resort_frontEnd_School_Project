@@ -1360,3 +1360,78 @@ body.menu-open {
   }
  
 }
+
+
+
+
+
+
+
+
+
+
+
+/* ========== PHASE 4 UPDATE: DARK MODE SWITCH (NEW) ========== */
+/* replaces the round emoji button; the old .control-btn rules above are still used by the hamburger */
+
+/* the track (the pill shape): light gray when OFF */
+.theme-switch {
+
+  position: relative;
+  align-self: center;
+  width: 76px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: #E5E7EB;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  transition: background-color 0.3s ease;
+
+}
+
+/* the knob: half black, half white circle */
+.theme-switch-knob {
+
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #111111;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #111111 50%, #ffffff 50%);
+  transition: transform 0.3s ease;
+
+}
+
+/* ON (dark mode): track turns green, knob slides to the right and flips */
+.theme-switch[aria-checked="true"] {
+  background: #12A06A;
+}
+
+.theme-switch[aria-checked="true"] .theme-switch-knob {
+  transform: translateX(36px) rotate(180deg);
+}
+
+.theme-switch:hover {
+  filter: brightness(1.05);
+}
+
+.theme-switch:focus-visible {
+
+  outline: 3px solid var(--walnut);
+  outline-offset: 3px;
+
+}
+
+/* no animation for people who turned it off */
+@media (prefers-reduced-motion: reduce) {
+
+  .theme-switch,
+  .theme-switch-knob {
+    transition: none;
+  }
+
+}

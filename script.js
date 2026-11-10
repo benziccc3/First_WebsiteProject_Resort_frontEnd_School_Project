@@ -67,16 +67,29 @@ const THEME_KEY = 'tds-theme';
  
 function setupDarkMode() {
   const root = document.documentElement;
-  const toggle = createEl('button', 'control-btn dark-toggle');
+
+
+  
+    /* CHANGED: the dark mode button is now a sliding switch.
+     Before: createEl('button', 'control-btn dark-toggle') with an emoji inside. */
+  const toggle = createEl('button', 'theme-switch');
   toggle.type = 'button';
- 
-  /* Apply the theme and update the button */
+  toggle.setAttribute('role', 'switch');                       // NEW: tells screen readers it is a switch
+  toggle.setAttribute('aria-label', 'Dark mode');              // NEW: fixed label (the state is in aria-checked)
+  toggle.appendChild(createEl('span', 'theme-switch-knob'));   // NEW: the round knob that slides
+
+  /* Apply the theme and update the switch */
   function applyTheme(isDark) {
     root.classList.toggle('dark-mode', isDark);
-    toggle.textContent = isDark ? '☀️' : '🌙';
-    toggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    toggle.setAttribute('aria-pressed', String(isDark));
+    /* REMOVED: the emoji line (toggle.textContent = ...) because it would delete the knob.
+       The CSS moves the knob using aria-checked. */
+    toggle.setAttribute('aria-checked', String(isDark));       // CHANGED: was aria-pressed
   }
+
+
+
+
+
  
   /* Load the saved choice (localStorage can fail in private mode, so try/catch) */
   let saved = null;
