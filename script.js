@@ -23,6 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
   setupDarkMode();        // must run first so its button sits BEFORE the hamburger
   setupHamburgerMenu();
   setupBackToTop();
+  setupScrollDownArrow();      // NEW
   setupGalleryCarousel();
   setupInquiryForm();
 });
@@ -232,10 +233,52 @@ function setupHamburgerMenu() {
   document.body.appendChild(overlay);
   document.body.appendChild(drawer);
 }
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   3. SCROLL-DOWN ARROW (bottom of the header)
+   - the arrow is created with the DOM, no HTML change needed
+   - click: smooth scroll to the "Welcome to Terraza de Sukol" section
+   ========================================================== */
+function setupScrollDownArrow() {
+  const header = document.querySelector('header');
+  const target = document.getElementById('home');
+  if (!header || !target) {
+    return;
+  }
+
+  const arrow = createEl('a', 'scroll-down');
+  arrow.href = '#home';                       // still works even if JS click fails
+  arrow.setAttribute('aria-label', 'Scroll down to the Welcome section');
+  arrow.appendChild(createEl('span', 'scroll-down-icon'));
+  header.appendChild(arrow);
+
+  arrow.addEventListener('click', function (event) {
+    event.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+
+
+
+
+
+
+
+
+
  
  
 /* ==========================================================
-   3. BACK-TO-TOP BUTTON
+   4. BACK-TO-TOP BUTTON
    - appears after scrolling down 400px
    - click: scrolls up to the top of the page
    ========================================================== */
