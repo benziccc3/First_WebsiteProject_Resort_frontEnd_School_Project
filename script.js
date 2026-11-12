@@ -54,7 +54,28 @@ function getControlsBar() {
     document.body.appendChild(controlsBar);
   }
   return controlsBar;
+
+
+
+
 }
+
+/* NEW (Phase 4 update): a second fixed bar, on the TOP LEFT, only for the hamburger.
+   The dark mode switch stays in the bar on the right (getControlsBar). */
+let leftControlsBar = null;
+
+function getLeftControlsBar() {
+  if (!leftControlsBar) {
+    leftControlsBar = createEl('div', 'top-controls-left');
+    /* prepend: the hamburger comes first in the page, so keyboard Tab goes left to right */
+    document.body.prepend(leftControlsBar);
+  }
+  return leftControlsBar;
+}
+
+
+
+
  
  
 /* ==========================================================
@@ -207,7 +228,7 @@ function setupHamburgerMenu() {
     }
   });
  
-  getControlsBar().appendChild(menuBtn);
+  getLeftControlsBar().appendChild(menuBtn);   // CHANGED: was getControlsBar() (right side)
   document.body.appendChild(overlay);
   document.body.appendChild(drawer);
 }

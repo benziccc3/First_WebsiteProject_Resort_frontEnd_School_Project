@@ -1550,6 +1550,151 @@ body.menu-open {
 
 
 
+/* ==========================================================
+   PHASE 4 UPDATE 3: HAMBURGER ON THE LEFT (NEW BLOCK, nothing above was changed)
+   - hamburger button: top left (made by script.js, getLeftControlsBar)
+   - dark mode switch: stays on the top right
+   - side drawer: opens from the LEFT
+   ========================================================== */
+
+/* fixed bar on the top left (same size and height as the bar on the right) */
+.top-controls-left {
+
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+
+}
+
+/* the drawer now sits on the left; these rules override only left/right/transform/shadow */
+.side-menu {
+
+  right: auto;
+  left: 0;
+  transform: translateX(-100%);
+  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.35);
+
+}
+
+/* when it is open, the older ".side-menu.open" rule (translateX(0)) still applies,
+   because it is more specific than the rule above */
+
+
+
+
+
+
+
+
+
+
+/* ==========================================================
+   PHASE 4 UPDATE 4: MORE SPACE FROM THE EDGES (NEW BLOCK, nothing above was deleted)
+   - hamburger (left), dark mode switch (right) and the logo move away from the screen edges
+   - uses clamp(), so the space grows on big screens and stays small on phones
+   - this block must stay at the very bottom: the rules above have the same
+     selectors, so the last one written wins
+   ========================================================== */
+
+/* hamburger: a little to the right and a little lower */
+.top-controls-left {
+
+  top: clamp(14px, 2vw, 22px);
+  left: clamp(16px, 3.5vw, 40px);
+
+}
+
+/* dark mode switch: moved inward from the right edge */
+.top-controls {
+
+  top: clamp(14px, 2vw, 22px);
+  right: clamp(16px, 7vw, 90px);
+
+}
+
+/* logo: moved to the right (CHANGED on purpose, only the left space of the logo) */
+.header-content img {
+  margin-left: clamp(24px, 7vw, 52px);
+}
+
+
+/* ==========================================================
+   PHASE 4 UPDATE 6: HAMBURGER WITHOUT THE ROUND BACKGROUND + SWAPPED LINE COLORS
+   - removes the round color, the border and the shadow of the button
+   - light mode: the three lines use the dark mode color (dark green)
+   - dark mode: the three lines use the light mode color (cream)
+   - must stay at the very bottom: same selectors as the old rules, the last one written wins
+   ========================================================== */
+
+/* no round background: only the three lines stay */
+.hamburger {
+
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+
+}
+
+/* LIGHT MODE: white lines, with a soft dark shadow so they still show on light parts of the page */
+.hamburger .bar {
+
+  background: #fff;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+
+}
+
+/* DARK MODE: white lines, same color as the arrow of the back-to-top button */
+:root.dark-mode .hamburger .bar {
+
+  background: #fff;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+
+}
+
+
+
+.back-to-top {
+
+  left: auto;                                    /* cancel the old left: 20px */
+  right: calc(clamp(16px, 7vw, 90px) + 22px);    /* switch right space + (76px switch - 32px button) / 2 */
+  bottom: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+
+}
+
+
+
+
+
+/* phone: the logo goes a bit lower so it does not touch the hamburger */
+@media (max-width: 600px) {
+
+  .header-content img {
+    margin-top: 36px;
+  }
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* no animation for people who turned it off */
 @media (prefers-reduced-motion: reduce) {
