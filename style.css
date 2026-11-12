@@ -1132,103 +1132,204 @@ body.menu-open {
 }
  
  
-/* ========== PHASE 4: GALLERY CAROUSEL ========== */
- 
-/* one big picture at a time; the others are stacked behind it, invisible */
-#gallery .gallery-carousel {
- 
+/* ========== PHASE 4 UPDATE: GALLERY 3D CAROUSEL (NEW) ========== */
+
+/* the box that holds the pictures; "perspective" gives the 3D depth */
+#gallery .coverflow {
+
+  --shift-1: 90%;      /* how far the pictures beside the middle one are moved */
+  --shift-2: 165%;     /* how far the next pictures are moved */
+  --shift-3: 220%;     /* where the hidden picture waits (outside the box) */
+
   grid-column: 1 / -1;
   position: relative;
-  height: 420px;
+  height: 400px;
   overflow: hidden;
-  border-radius: 12px;
-  background: var(--card);
- 
+  perspective: 1100px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+
 }
- 
-#gallery .gallery-carousel img {
- 
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.6s ease-in-out;
- 
-}
- 
-#gallery .gallery-carousel img.active {
-  opacity: 1;
-}
- 
-.carousel-btn {
- 
+
+/* every picture is stacked in the middle; its class moves it to the left or right */
+#gallery .coverflow img {
+
   position: absolute;
   top: 50%;
-  z-index: 2;
-  width: 42px;
-  height: 42px;
-  padding: 0 0 4px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.45);
-  color: #ffffff;
-  font-size: 1.8rem;
-  line-height: 1;
+  left: 50%;
+  width: 34%;
+  max-width: 420px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   cursor: pointer;
-  transform: translateY(-50%);
- 
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+
 }
- 
-.carousel-btn:hover {
-  background: rgba(0, 0, 0, 0.7);
+
+/* middle picture: faces front */
+#gallery .coverflow img.is-center {
+
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+
 }
- 
-.carousel-prev {
-  left: 12px;
-}
- 
-.carousel-next {
-  right: 12px;
-}
- 
-.carousel-dots {
- 
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
+
+/* pictures beside the middle one: tilted and a little darker */
+#gallery .coverflow img.is-right-1 {
+
   z-index: 2;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
- 
+  opacity: 1;
+  pointer-events: auto;
+  filter: brightness(0.75);
+  transform: translate(-50%, -50%) translateX(var(--shift-1)) rotateY(-40deg) scale(0.9);
+
 }
- 
-.carousel-dot {
- 
-  width: 12px;
-  height: 12px;
-  padding: 0;
-  border: 2px solid #ffffff;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
- 
+
+#gallery .coverflow img.is-left-1 {
+
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
+  filter: brightness(0.75);
+  transform: translate(-50%, -50%) translateX(calc(var(--shift-1) * -1)) rotateY(40deg) scale(0.9);
+
 }
- 
-.carousel-dot.active {
-  background: #ffffff;
+
+/* the next ones: more tilted, smaller and darker (cut by the edge of the box) */
+#gallery .coverflow img.is-right-2 {
+
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+  filter: brightness(0.55);
+  transform: translate(-50%, -50%) translateX(var(--shift-2)) rotateY(-50deg) scale(0.8);
+
 }
- 
+
+#gallery .coverflow img.is-left-2 {
+
+  z-index: 1;
+  opacity: 1;
+  pointer-events: auto;
+  filter: brightness(0.55);
+  transform: translate(-50%, -50%) translateX(calc(var(--shift-2) * -1)) rotateY(50deg) scale(0.8);
+
+}
+
+/* waiting outside the box (invisible) */
+#gallery .coverflow img.is-hidden-right {
+
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(var(--shift-3)) rotateY(-55deg) scale(0.7);
+
+}
+
+#gallery .coverflow img.is-hidden-left {
+
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(calc(var(--shift-3) * -1)) rotateY(55deg) scale(0.7);
+
+}
+
+/* used by JavaScript to move a hidden picture without animation */
+#gallery .coverflow img.no-transition {
+  transition: none;
+}
+
+/* phone: smaller box, the side pictures peek from the edges */
 @media (max-width: 600px) {
- 
-  #gallery .gallery-carousel {
+
+  #gallery .coverflow {
+
+    --shift-1: 62%;
+    --shift-2: 112%;
+    --shift-3: 160%;
+
     height: 260px;
+
   }
- 
+
+  #gallery .coverflow img {
+
+    width: 56%;
+    height: 200px;
+
+  }
+
 }
+
+/* no animation for people who turned it off */
+@media (prefers-reduced-motion: reduce) {
+
+  #gallery .coverflow img {
+    transition: none;
+  }
+
+}
+
+
+
+
+
+
+
+
+/* ========== PHASE 4 UPDATE 2: HOLD AND DRAG THE 3D CAROUSEL (NEW) ========== */
+
+/* a box inside the carousel that holds the pictures.
+   JavaScript changes the --drag value, so all the pictures slide together with your pointer.
+   The 3D depth (perspective) is also given here, so the pictures keep their tilt while sliding. */
+#gallery .coverflow-track {
+
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform: translateX(var(--drag, 0px));
+  transition: transform 0.6s ease;
+
+}
+
+/* while you are holding: follow the pointer right away (no animation) */
+#gallery .coverflow.is-dragging .coverflow-track {
+  transition: none;
+}
+
+/* open hand on the pictures, closed hand while holding */
+#gallery .coverflow img {
+  cursor: grab;
+}
+
+#gallery .coverflow.is-dragging img {
+  cursor: grabbing;
+}
+
+/* no animation for people who turned it off */
+@media (prefers-reduced-motion: reduce) {
+
+  #gallery .coverflow-track {
+    transition: none;
+  }
+
+}
+
+
+
+
+
+
+
  
  
 /* ========== PHASE 4: RESERVATION INQUIRY FORM ========== */
@@ -1435,3 +1536,36 @@ body.menu-open {
   }
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* no animation for people who turned it off */
+@media (prefers-reduced-motion: reduce) {
+
+  .theme-switch,
+  .theme-switch-knob {
+    transition: none;
+  }
+
+}
+
+/* ========== CAROUSEL FIX: pictures move one by one while dragging ========== */
+/* no animation while holding, so the pictures follow the pointer right away */
+#gallery .coverflow.is-dragging img {
+  transition: none;
+}
+
+
+

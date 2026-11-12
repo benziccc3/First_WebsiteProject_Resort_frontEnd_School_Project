@@ -238,100 +238,240 @@ function setupBackToTop() {
  
  
 /* ==========================================================
-   4. GALLERY CAROUSEL
-   - takes the 6 images already inside #gallery and puts them in a slider
-   - changes picture every 2.5 seconds
-   - loops: 1 2 3 4 5 6 1 2 3 4 5 6 1 ...
-   - pauses while the mouse is on it; has arrows and dots
+   4. GALLERY CAROUSEL  (CHANGED: now a 3D "coverflow" carousel)
+   - the 6 pictures already inside #gallery are used (no new pictures, no buttons, no dots)
+   - the middle picture faces front; the pictures beside it are tilted
+   - it moves by itself every 4.5 seconds and loops: 1 2 3 4 5 6 1 2 3 ...
+   - NEW: hold and drag (mouse or finger): the pictures follow your pointer left and
+     right; when you let go, it settles on the next / previous picture
+   - you can also scroll sideways (touchpad, or Shift + mouse wheel) or click a side picture
+   - JavaScript only changes the class of each picture; the 3D look is in style.css
    ========================================================== */
-const SLIDE_DELAY = 2500;   // 2.5 seconds
- 
+const SLIDE_DELAY = 4500;    // auto change every 4.5 seconds
+const MOVE_TIME = 600;       // same as the 0.6s transition in the CSS
+const SWIPE_DISTANCE = 60;   // pixels you must drag to change the picture
+
 function setupGalleryCarousel() {
   const gallery = document.getElementById('gallery');
   if (!gallery) {
     return;
   }
- 
-  const images = Array.from(gallery.querySelectorAll('img'));
-  if (images.length < 2) {
-    return;   // a carousel needs at least 2 pictures
+
+  const cards = Array.from(gallery.querySelectorAll('img'));
+  const total = cards.length;
+  if (total < 3) {
+    return;
   }
- 
-  const wrapper = createEl('div', 'gallery-carousel');
-  const prevBtn = createEl('button', 'carousel-btn carousel-prev', '‹');
-  const nextBtn = createEl('button', 'carousel-btn carousel-next', '›');
-  const dotsBox = createEl('div', 'carousel-dots');
-  prevBtn.type = 'button';
-  nextBtn.type = 'button';
-  prevBtn.setAttribute('aria-label', 'Previous picture');
-  nextBtn.setAttribute('aria-label', 'Next picture');
- 
+
+  const stage = createEl('div', 'coverflow');
+  const track = createEl('div', 'coverflow-track');
+  cards.forEach(function (card) {
+    card.draggable = false;
+    track.appendChild(card);
+  });
+  stage.appendChild(track);
+  gallery.appendChild(stage);
+
   let current = 0;
   let timerId = null;
-  const dots = [];
- 
-  /* Move each picture into the wrapper and make one dot for each */
-  images.forEach(function (img, index) {
-    wrapper.appendChild(img);
- 
-    const dot = createEl('button', 'carousel-dot');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', 'Show picture ' + (index + 1));
-    dot.addEventListener('click', function () {
-      showSlide(index);
-      restartTimer();
-    });
-    dots.push(dot);
-    dotsBox.appendChild(dot);
-  });
- 
-  wrapper.appendChild(prevBtn);
-  wrapper.appendChild(nextBtn);
-  wrapper.appendChild(dotsBox);
-  gallery.appendChild(wrapper);
- 
-  /* Show one picture. The % (modulo) makes it loop:
-     after the last picture it goes back to the first. */
-  function showSlide(index) {
-    current = (index + images.length) % images.length;
-    images.forEach(function (img, i) {
-      img.classList.toggle('active', i === current);
-    });
-    dots.forEach(function (dot, i) {
-      dot.classList.toggle('active', i === current);
+  let locked = false;
+
+  /* keeps a distance between -total/2 and total/2, so the loop never breaks */
+  function wrap(value) {
+    let result = ((value % total) + total) % total;
+    if (result > total / 2) {
+      result -= total;
+    }
+    return result;
+  }
+
+  /* how far is picture "index" from the middle? (0 = middle, -1 = left, 1 = right) */
+  function offsetOf(index) {
+    return wrap(index - current);
+  }
+
+  /* read the distances from the CSS variables (so the phone size still works) */
+  function getShifts() {
+    const css = getComputedStyle(stage);
+    return {
+      s1: parseFloat(css.getPropertyValue('--shift-1')) || 90,
+      s2: parseFloat(css.getPropertyValue('--shift-2')) || 165,
+      s3: parseFloat(css.getPropertyValue('--shift-3')) || 220
+    };
+  }
+
+  /* place every picture. progress = how much you dragged, in "pictures"
+     (0 = not dragging, 0.5 = halfway to the next picture, 1 = one full picture, 2 = two...) */
+  function render(progress) {
+    const shifts = getShifts();
+
+    cards.forEach(function (card, index) {
+      const off = wrap(index - current - progress);
+      const abs = Math.min(Math.abs(off), 3);
+      const sign = off < 0 ? -1 : 1;
+
+      /* distance sideways */
+      let x;
+      if (abs <= 1) {
+        x = shifts.s1 * abs;
+      } else if (abs <= 2) {
+        x = shifts.s1 + (shifts.s2 - shifts.s1) * (abs - 1);
+      } else {
+        x = shifts.s2 + (shifts.s3 - shifts.s2) * (abs - 2);
+      }
+
+      /* tilt: 0 in the middle, 40deg beside it, 50deg further away */
+      let tilt;
+      if (abs <= 1) {
+        tilt = 40 * abs;
+      } else {
+        tilt = 40 + 10 * (Math.min(abs, 2) - 1);
+      }
+
+      const scale = 1 - 0.1 * Math.min(abs, 2);
+      const bright = 1 - 0.25 * Math.min(abs, 1) - 0.2 * (Math.min(Math.max(abs, 1), 2) - 1);
+      const opacity = abs <= 1 ? 1 : Math.max(0, 2 - abs);
+
+      card.style.transform = 'translate(-50%, -50%) translateX(' + (sign * x) + '%) rotateY(' +
+        (-sign * tilt) + 'deg) scale(' + scale + ')';
+      card.style.filter = 'brightness(' + bright + ')';
+      card.style.opacity = String(opacity);
+      card.style.zIndex = String(Math.round(100 - abs * 10));
+      card.style.pointerEvents = opacity > 0.2 ? 'auto' : 'none';
     });
   }
- 
+
+  /* move "step" pictures forward (+) or back (-) */
+  function goTo(step) {
+    if (locked) {
+      return;
+    }
+    locked = true;
+    current = (((current + step) % total) + total) % total;
+    render(0);
+    setTimeout(function () {
+      locked = false;
+    }, MOVE_TIME);
+  }
+
   function startTimer() {
+    stopTimer();
     timerId = setInterval(function () {
-      showSlide(current + 1);
+      goTo(1);
     }, SLIDE_DELAY);
   }
- 
+
   function stopTimer() {
     clearInterval(timerId);
   }
- 
-  function restartTimer() {
-    stopTimer();
-    startTimer();
+
+  /* ----- Events ----- */
+  stage.addEventListener('mouseenter', stopTimer);
+  stage.addEventListener('mouseleave', startTimer);
+
+  let startX = 0;
+  let dragging = false;
+  let didDrag = false;
+  let dragDistance = 0;
+
+  /* how many pixels equal one picture */
+  function getSlotWidth() {
+    return cards[0].offsetWidth * (getShifts().s1 / 100);
   }
- 
-  /* Events */
-  nextBtn.addEventListener('click', function () {
-    showSlide(current + 1);
-    restartTimer();
+
+  stage.addEventListener('pointerdown', function (event) {
+    if (locked) {
+      return;
+    }
+    dragging = true;
+    didDrag = false;
+    dragDistance = 0;
+    startX = event.clientX;
+    stopTimer();
   });
- 
-  prevBtn.addEventListener('click', function () {
-    showSlide(current - 1);
-    restartTimer();
+
+  /* while holding: the pictures keep moving, no limit */
+  stage.addEventListener('pointermove', function (event) {
+    if (!dragging) {
+      return;
+    }
+    dragDistance = event.clientX - startX;
+    if (!didDrag && Math.abs(dragDistance) > 5) {
+      didDrag = true;
+      stage.classList.add('is-dragging');
+    }
+    if (didDrag) {
+      render(-dragDistance / getSlotWidth());   // drag left = next picture
+    }
   });
- 
-  wrapper.addEventListener('mouseenter', stopTimer);
-  wrapper.addEventListener('mouseleave', startTimer);
- 
-  showSlide(0);
+
+  function finishDrag(event) {
+    if (!dragging) {
+      return;
+    }
+    dragging = false;
+    stage.classList.remove('is-dragging');
+
+    const progress = -dragDistance / getSlotWidth();
+    let steps = Math.round(progress);            // how many pictures you passed
+
+    if (didDrag && steps === 0 && Math.abs(dragDistance) > SWIPE_DISTANCE) {
+      steps = progress > 0 ? 1 : -1;             // short drag still moves 1 picture
+    }
+
+    if (didDrag && steps !== 0) {
+      goTo(steps);
+    } else {
+      render(0);   // not dragged enough: go back to the same picture
+    }
+
+    if (event && event.pointerType !== 'mouse') {
+      startTimer();
+    }
+  }
+
+  stage.addEventListener('pointerup', finishDrag);
+  stage.addEventListener('pointercancel', finishDrag);
+  stage.addEventListener('pointerleave', finishDrag);
+
+  /* scroll sideways (touchpad, or Shift + mouse wheel) */
+  stage.addEventListener('wheel', function (event) {
+    let delta = 0;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
+      delta = event.deltaX;
+    } else if (event.shiftKey) {
+      delta = event.deltaY;
+    }
+    if (Math.abs(delta) < 20) {
+      return;
+    }
+    event.preventDefault();
+    goTo(delta > 0 ? 1 : -1);
+  }, { passive: false });
+
+  /* click a picture on the side to bring it to the middle */
+  stage.addEventListener('click', function (event) {
+    if (didDrag) {
+      didDrag = false;
+      return;
+    }
+    const card = event.target.closest('img');
+    if (!card) {
+      return;
+    }
+    const off = offsetOf(cards.indexOf(card));
+    if (off > 0.5) {
+      goTo(1);
+    } else if (off < -0.5) {
+      goTo(-1);
+    }
+  });
+
+  /* start: place every picture without animation, then start the timer */
+  stage.classList.add('is-dragging');
+  render(0);
+  void stage.offsetWidth;
+  stage.classList.remove('is-dragging');
   startTimer();
 }
  
