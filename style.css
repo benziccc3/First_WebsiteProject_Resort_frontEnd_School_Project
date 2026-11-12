@@ -139,6 +139,10 @@
 
       }
 
+      .header-content img {
+        margin-left: clamp(16px, 4.5vw, 52px);
+      }
+
       .header-content nav {
         order: 3;
       }
@@ -831,6 +835,793 @@
 
 
 
+/*<============================================================================================================================================================================================>*/
+
+
+
+
+                    /*==================================================================================*/
+                    /*============== >>> STYLES ONLY FOR THE JAVASCRIPT FEATURES <<< =================*/
+                    /*==================================================================================*/  
+      
+      
+      
+/* ============== COLORS AND DARK MODE the class dark-mode for Java script ============== */
+      
+    /* new Container colors for used by the buttons and the messages for java script */
+          :root {
+          
+            --ui-bg: #4B5136;      
+            --ui-fg: #ffffff;      
+            --error: #B3261E;      
+            --ok: #2E6B3A;         
+          
+          }
+      
+    /* dark green theme: soft Container colors */
+          :root.dark-mode {
+          
+            color-scheme: dark;
+          
+            --olive: #BFD8A8;      /* headings */
+            --walnut: #E3C58F;     /* links and small lines */
+            --cream: #14231A;      /* page background (dark green) */
+            --card: #1E3326;       /* cards (slightly lighter green) */
+            --text: #E6F0E3;       /* normal text (soft white) */
+          
+            --ui-bg: #2F6B45;
+            --error: #FF9C94;
+            --ok: #9BDDA9;
+          
+          }
+      
+    /* smooth color change when switching mode */
+          body {
+            transition: background-color 0.3s ease, color 0.3s ease;
+          }
+          
+    /* footer uses --olive as background */
+          :root.dark-mode footer {
+          
+            background: #0E1A13;
+            color: #E6F0E3;
+          
+          }
+          
+          :root.dark-mode footer a {
+            color: #BFD8A8;
+          }
+          
+          :root.dark-mode footer a:hover {
+            color: #ffffff;
+          }
+          
+          :root.dark-mode footer .copyright {
+            background: rgba(0, 0, 0, 0.5);
+          }
+      
+
+
+
+
+      
+/* ============== TOP CONTROLS ============== */
+
+      /* HIdded the old navigation Bar for change and add the hamborger menu*/
+            .header-content nav {
+              display: none;
+            }
+          
+      /*  fixed bar on the top left ----- hamburger ----- */
+          .top-controls-left {
+          
+            position: fixed;
+            top: clamp(14px, 2vw, 22px);
+            left: clamp(16px, 3.5vw, 40px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+          
+          }
+          
+      /*  fixed bar on the top right dark mode ----- switch ----- */
+          .top-controls {
+          
+            position: fixed;
+            top: clamp(14px, 2vw, 22px);
+            right: clamp(16px, 7vw, 90px);
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+          
+          }
+          
+      /* Slides in from the left side with a smooth animation when the hamburger is clicked ----- Side Drawer Menu ----- */
+          .control-btn {
+          
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            padding: 0;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            background: var(--ui-bg);
+            color: var(--ui-fg);
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease, background-color 0.3s ease;
+          
+          }
+          
+          .control-btn:hover {
+            transform: scale(1.08);
+          }
+          
+          .control-btn:focus-visible {
+          
+            outline: 3px solid var(--walnut);
+            outline-offset: 3px;
+          
+          }
+          
+      /* ----- hamburger: no round background, only the three lines ----- */
+          .hamburger {
+          
+            flex-direction: column;
+            gap: 5px;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+          
+          }
+          
+      /* the three white lines (same color in light mode and dark mode) */
+          .hamburger .bar {
+          
+            display: block;
+            width: 22px;
+            height: 3px;
+            border-radius: 2px;
+            background: #fff;
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
+          
+          }
+          
+      /* ----- dark mode switch: the pill shape (light gray when OFF) ----- */
+          .theme-switch {
+          
+            position: relative;
+            align-self: center;
+            width: 74px;
+            height: 34px;
+            padding: 0;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 999px;
+            background: #E5E7EB;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+            transition: background-color 0.3s ease;
+            margin-top: 10px;
+          
+          }
+          
+      /* the knob: half black, half white circle */
+          .theme-switch-knob {
+          
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 26px;
+            height: 26px;
+            border: 2px solid #111111;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #111111 50%, #ffffff 50%);
+            transition: transform 0.3s ease;
+          
+          }
+          
+      /* ON (dark mode): track turns green, knob slides to the right and flips */
+          .theme-switch[aria-checked="true"] {
+            background: #12A06A;
+          }
+          
+          .theme-switch[aria-checked="true"] .theme-switch-knob {
+            transform: translateX(36px) rotate(180deg);
+          }
+          
+          .theme-switch:hover {
+            filter: brightness(1.05);
+          }
+          
+          .theme-switch:focus-visible {
+          
+            outline: 3px solid var(--walnut);
+            outline-offset: 3px;
+          
+          }
+          
+
+
+
+
+
+      
+/* ============== SIDE MENU ---- DRAWER ON THE LEFT ---- ============== */
+    
+        /* layer behind the drawer: click it to close the menu */
+            .menu-overlay {
+            
+              position: fixed;
+              inset: 0;
+              z-index: 1050;
+              background: rgba(0, 0, 0, 0.5);
+              opacity: 0;
+              visibility: hidden;
+              transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+            
+            }
+            
+            .menu-overlay.open {
+            
+              opacity: 1;
+              visibility: visible;
+              transition-delay: 0s;
+            
+            }
+            
+        /* the drawer: wide on phone, narrower on tablet / laptop / desktop so the website stays visible and compatible of them */
+            .side-menu {
+            
+              position: fixed;
+              top: 0;
+              left: 0;
+              bottom: 0;
+              z-index: 1100;
+              display: flex;
+              flex-direction: column;
+              width: min(340px, 85vw);
+              overflow-y: auto;
+              background: var(--card);
+              color: var(--text);
+              box-shadow: 6px 0 24px rgba(0, 0, 0, 0.35);
+              transform: translateX(-100%);
+              visibility: hidden;
+              transition: transform 0.3s ease, visibility 0s linear 0.3s;
+            
+            }
+            
+            .side-menu.open {
+            
+              transform: translateX(0);
+              visibility: visible;
+              transition-delay: 0s;
+            
+            }
+            
+        /* top part of the drawer: title and close button */
+            .side-menu-top {
+            
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              padding: 18px 20px;
+              border-bottom: 1px solid rgba(128, 128, 128, 0.3);
+            
+            }
+            
+            .side-menu-title {
+            
+              font-family: 'Playfair Display', Georgia, serif;
+              font-size: 1.25rem;
+              font-weight: 700;
+              color: var(--olive);
+            
+            }
+            
+            .side-menu-close {
+            
+              width: 40px;
+              height: 40px;
+              border: 0;
+              border-radius: 50%;
+              background: transparent;
+              color: var(--olive);
+              font-size: 1.8rem;
+              line-height: 1;
+              cursor: pointer;
+            
+            }
+            
+            .side-menu-close:hover {
+              background: var(--cream);
+            }
+            
+            /* list of links */
+            .side-menu-list {
+            
+              margin: 0;
+              padding: 10px 12px 24px;
+              list-style: none;
+            
+            }
+            
+            .side-menu-list a {
+            
+              display: block;
+              padding: 14px 16px;
+              border-radius: 10px;
+              color: var(--olive);
+              font-weight: 500;
+              text-decoration: none;
+            
+            }
+            
+            .side-menu-list a:hover {
+              background: var(--cream);
+            }
+            
+        /* stops the page behind from scrolling while the menu is open */
+            body.menu-open {
+              overflow: hidden;
+            }
+            
+            
+          
+
+
+
+/* ============== SCROLL-DOWN ARROW (BOTTOM OF THE HEADER) ============== */      
+
+          .scroll-down {
+          
+            position: absolute;
+            left: 50%;
+            bottom: 28px;
+            z-index: 2;                      /* above the video and the dark gradient */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            text-decoration: none;
+            transform: translateX(-50%);
+            animation: scroll-bounce 1.8s ease-in-out infinite;
+          
+          }
+          
+      /* the arrow shape: a box with only 2 borders, turned into a "V" if click this go to the next  in down sise is ==  Welcome to Terraza de Sukol*/
+          .scroll-down-icon {
+          
+            display: block;
+            width: 22px;
+            height: 22px;
+            border-right: 3px solid #fff;
+            border-bottom: 3px solid #fff;
+            transform: rotate(45deg) translate(-4px, -4px);
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+          
+          }
+          
+          .scroll-down:hover .scroll-down-icon {
+            border-color: var(--cream);
+          }
+          
+          .scroll-down:focus-visible {
+          
+            outline: 3px solid #fff;
+            outline-offset: 4px;
+            border-radius: 50%;
+          
+          }
+          
+      /* SCROLL DOWN ARROW - bounces up and down to hint the user to scroll */
+          @keyframes scroll-bounce {
+          
+            0%, 100% {
+              transform: translateX(-50%) translateY(0);
+              opacity: 0.9;
+            }
+          
+            50% {
+              transform: translateX(-50%) translateY(12px);
+              opacity: 1;
+            }
+          
+          }
+
+
+
+
+
+
+      
+      
+      
+
+/* ============== BACK-TO-TOP BUTTON, BUTTIN IS LOCATED IN THE RIGHT AFTER THE HEADER OF SCROLLING  ============== */      
+
+      .back-to-top {
+      
+        position: fixed;
+        right: calc(clamp(16px, 7vw, 90px) + 22px);    /* switch right space */
+        bottom: 24px;
+        z-index: 900;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: var(--ui-bg);
+        color: var(--ui-fg);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      
+      }
+      
+      .back-to-top.show {
+      
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      
+      }
+      
+      .back-to-top:hover {
+        filter: brightness(1.15);
+      }
+      
+      .back-to-top:focus-visible {
+      
+        outline: 3px solid var(--walnut);
+        outline-offset: 3px;
+      
+      }
+      
+      
+
+
+
+
+
+
+      
+
+/* ============== GALLERY 3D CAROUSEL FOR THE JAVA SCRIPT  ============== */            
+      
+      /* the box  holds the pictures */
+          #gallery .coverflow {
+          
+            --shift-1: 90%;      /* how far the pictures beside the middle one are moved */
+            --shift-2: 165%;     /* how far the next pictures are moved */
+            --shift-3: 220%;     /* where the hidden picture waits (outside the box) */
+          
+            grid-column: 1 / -1;
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            perspective: 1100px;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+          
+          }
+          
+      /* the box inside it: "perspective" gives the pictures their 3D depth */
+          #gallery .coverflow-track {
+          
+            position: absolute;
+            inset: 0;
+            perspective: 1100px;
+          
+          }
+          
+      /* moves it left or right in script.js for gallery  carosel*/
+          #gallery .coverflow img {
+          
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 34%;
+            max-width: 420px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            cursor: grab;                    /* open hand */
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+          
+          }
+          
+      /* add the cursol off hold cursur and the animation is none */
+          #gallery .coverflow.is-dragging img {
+          
+            cursor: grabbing;
+            transition: none;
+          
+          }
+      
+      
+      
+
+
+
+
+
+
+
+
+
+      
+
+/* ============== RESERVATION INQUIRY FORM  ============== */      
+      
+          #inquiry-form {
+          
+            max-width: 800px;
+            padding: 32px;
+            background: var(--card);
+            border-radius: 12px;
+          
+          }
+          
+          #inquiry-form .form-group {
+          
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 18px;
+          
+          }
+          
+          #inquiry-form label {
+          
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--olive);
+          
+          }
+          
+          #inquiry-form input,
+          #inquiry-form select,
+          #inquiry-form textarea {
+          
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--olive);
+            border-radius: 8px;
+            background: var(--cream);
+            color: var(--text);
+            font: inherit;
+          
+          }
+          
+          #inquiry-form textarea {
+            resize: vertical;
+          }
+          
+          #inquiry-form input:focus-visible,
+          #inquiry-form select:focus-visible,
+          #inquiry-form textarea:focus-visible {
+          
+            outline: 3px solid var(--walnut);
+            outline-offset: 2px;
+          
+          }
+          
+        /* red border when a field if you wrong and error input whid email */
+          #inquiry-form .invalid {
+            border: 2px solid var(--error);
+          }
+          
+        /* if rong email or kulang your letter  and no input , a text of label is get the red text for  -- error warning --*/
+
+          .form-error {
+          
+            min-height: 1.2em;
+            margin-top: 4px;
+            font-size: 0.85rem;
+            color: var(--error);
+          
+          }
+          
+        /* -- 0 / 200 -- counter of the message box */
+          .char-counter {
+          
+            align-self: flex-end;
+            margin-top: 4px;
+            font-size: 0.8rem;
+            opacity: 0.75;
+          
+          }
+          
+        /* estimated rate */
+          #inquiry-estimate {
+          
+            margin: 0 0 18px;
+            font-weight: 600;
+            color: var(--walnut);
+          
+          }
+          
+        /* ----- send button ------ */
+          #inquiry-form button[type="submit"] {
+          
+            padding: 14px 28px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--ui-bg);
+            color: var(--ui-fg);
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+          
+          }
+          
+          #inquiry-form button[type="submit"]:hover {
+            filter: brightness(1.15);
+          }
+          
+        /* ----- message after sending ----- */
+          .form-status {
+          
+            margin: 16px 0 0;
+            font-weight: 600;
+          
+          }
+          
+          .form-status.success {
+            color: var(--ok);
+          }
+          
+          .form-status.error {
+            color: var(--error);
+          }
+          
+          
+          
+
+
+
+
+
+
+
+
+
+
+/* ============== PHONE LAYOUT  ============== */            
+          
+          @media (max-width: 600px) {
+          
+        /*  -- header -- fixed height, same on any  --- mobile phone --- */
+            header {
+          
+              min-height: 230px;
+              height: 230px;
+          
+            }
+          
+        /* for hamburger and switch: same top*/
+            .top-controls-left,
+            .top-controls {
+          
+              top: 14px;
+              height: 46px;
+              align-items: center;
+          
+            }
+          
+            .top-controls-left {
+              left: 16px;
+            }
+          
+            .top-controls {
+              right: 16px;
+            }
+          
+          
+            .header-content img {
+          
+              position: absolute;
+              top: 48px;
+              left: 64px;
+              width: 120px;
+              margin: 0;
+              transform: translateY(-50%);
+              filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.9)) brightness(1.25);
+          
+            }
+          
+        /* scroll-down arrow: lower middle of the header */
+            .scroll-down {
+              bottom: 16px;
+            }
+          
+        /* smaller  -- dark mode -- switch */
+            .theme-switch {
+          
+              width: 60px;
+              height: 32px;
+          
+            }
+          
+            .theme-switch-knob {
+          
+              top: 3px;
+              left: 3px;
+              width: 22px;
+              height: 22px;
+          
+            }
+          
+            .theme-switch[aria-checked="true"] .theme-switch-knob {
+              transform: translateX(28px) rotate(180deg);
+            }
+          
+            /* back-to-top: under the switch */
+            .back-to-top {
+              right: 38px;
+            }
+          
+        /* -- gallery carousel -- smaller box, the side pictures peek from the edges */
+            #gallery .coverflow {
+          
+              --shift-1: 62%;
+              --shift-2: 112%;
+              --shift-3: 160%;
+          
+              height: 260px;
+          
+            }
+          
+            #gallery .coverflow img {
+          
+              width: 56%;
+              height: 200px;
+          
+            }
+          
+          }
+
+
+
+
+      
+      
+
+
+/* ============== REDUCED MOTION  ============== */       
+      
+            @media (prefers-reduced-motion: reduce) {
+
+    /* Removes all animations and transitions for users who have "Reduce Motion" enabled in their device settings to prevent dizziness or discomfort. */
+
+                  .side-menu,
+                  .menu-overlay,
+                  .back-to-top,
+                  .theme-switch,
+                  .theme-switch-knob,
+                  #gallery .coverflow img {
+                    transition: none;
+                  }
+                
+                  .scroll-down {
+                    animation: none;
+                  }
+            
+            }
 
 
 
@@ -840,1031 +1631,6 @@
 
 
 
- /* ============================================================
-   >>>  PHASE 4 - STYLES ONLY FOR THE JAVASCRIPT FEATURES  <<<
-   (paste this whole block at the very bottom of style.css)
-   Nothing above this line was changed.
-   Sections: variables + dark mode | hamburger menu |
-             back to top | gallery carousel | inquiry form
-   ============================================================ */
- 
- 
-/* ========== PHASE 4: new variables + DARK MODE colors ========== */
-/* the class "dark-mode" is added to <html> by script.js */
-:root {
- 
-  --ui-bg: #4B5136;      /* background of the round buttons */
-  --ui-fg: #ffffff;      /* icon / text color of the buttons */
-  --error: #B3261E;      /* error message color */
-  --ok: #2E6B3A;         /* success message color */
- 
-}
- 
-/* dark green theme: soft colors, readable for kids and adults */
-:root.dark-mode {
- 
-  color-scheme: dark;
- 
-  --olive: #BFD8A8;      /* headings */
-  --walnut: #E3C58F;     /* links and small lines */
-  --cream: #14231A;      /* page background (dark green) */
-  --card: #1E3326;       /* cards (slightly lighter green) */
-  --text: #E6F0E3;       /* normal text (soft white) */
- 
-  --ui-bg: #2F6B45;
-  --error: #FF9C94;
-  --ok: #9BDDA9;
- 
-}
- 
-/* smooth color change when switching mode */
-body {
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
- 
-/* footer uses --olive as background, so it needs its own dark colors */
-:root.dark-mode footer {
- 
-  background: #0E1A13;
-  color: #E6F0E3;
- 
-}
- 
-:root.dark-mode footer a {
-  color: #BFD8A8;
-}
- 
-:root.dark-mode footer a:hover {
-  color: #ffffff;
-}
- 
-:root.dark-mode footer .copyright {
-  background: rgba(0, 0, 0, 0.5);
-}
- 
- 
-/* ========== PHASE 4: HAMBURGER MENU (right side, all screens) ========== */
- 
-/* the old header navigation is hidden: the same links are inside the menu */
-.header-content nav {
-  display: none;
-}
- 
-/* fixed bar on the top right: dark mode button, then hamburger */
-.top-controls {
- 
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 1000;
-  display: flex;
-  gap: 10px;
- 
-}
- 
-.control-btn {
- 
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  background: var(--ui-bg);
-  color: var(--ui-fg);
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, background-color 0.3s ease;
- 
-}
- 
-.control-btn:hover {
-  transform: scale(1.08);
-}
- 
-.control-btn:focus-visible {
- 
-  outline: 3px solid var(--walnut);
-  outline-offset: 3px;
- 
-}
- 
-/* the three lines of the hamburger */
-.hamburger {
- 
-  flex-direction: column;
-  gap: 5px;
- 
-}
- 
-.hamburger .bar {
- 
-  display: block;
-  width: 22px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--ui-fg);
- 
-}
- 
-/* dark layer behind the drawer */
-.menu-overlay {
- 
-  position: fixed;
-  inset: 0;
-  z-index: 1050;
-  background: rgba(0, 0, 0, 0.5);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
- 
-}
- 
-.menu-overlay.open {
- 
-  opacity: 1;
-  visibility: visible;
-  transition-delay: 0s;
- 
-}
- 
-/* the drawer: wide on phone, narrower on tablet / laptop / desktop so the website stays visible */
-.side-menu {
- 
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1100;
-  display: flex;
-  flex-direction: column;
-  width: min(340px, 85vw);
-  overflow-y: auto;
-  background: var(--card);
-  color: var(--text);
-  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.35);
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform 0.3s ease, visibility 0s linear 0.3s;
- 
-}
- 
-.side-menu.open {
- 
-  transform: translateX(0);
-  visibility: visible;
-  transition-delay: 0s;
- 
-}
- 
-.side-menu-top {
- 
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 20px;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.3);
- 
-}
- 
-.side-menu-title {
- 
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--olive);
- 
-}
- 
-.side-menu-close {
- 
-  width: 40px;
-  height: 40px;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--olive);
-  font-size: 1.8rem;
-  line-height: 1;
-  cursor: pointer;
- 
-}
- 
-.side-menu-close:hover {
-  background: var(--cream);
-}
- 
-.side-menu-list {
- 
-  margin: 0;
-  padding: 10px 12px 24px;
-  list-style: none;
- 
-}
- 
-.side-menu-list a {
- 
-  display: block;
-  padding: 14px 16px;
-  border-radius: 10px;
-  color: var(--olive);
-  font-weight: 500;
-  text-decoration: none;
- 
-}
- 
-.side-menu-list a:hover {
-  background: var(--cream);
-}
- 
-/* stops the page behind from scrolling while the menu is open */
-body.menu-open {
-  overflow: hidden;
-}
- 
- 
-/* ========== PHASE 4: BACK TO TOP BUTTON ========== */
-.back-to-top {
- 
-  position: fixed;
-  left: 20px;
-  bottom: 24px;
-  z-index: 900;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: var(--ui-bg);
-  color: var(--ui-fg);
-  font-size: 1.4rem;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
- 
-}
- 
-.back-to-top.show {
- 
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateY(0);
- 
-}
- 
-.back-to-top:hover {
-  filter: brightness(1.15);
-}
- 
-.back-to-top:focus-visible {
- 
-  outline: 3px solid var(--walnut);
-  outline-offset: 3px;
- 
-}
- 
- 
-/* ========== PHASE 4 UPDATE: GALLERY 3D CAROUSEL (NEW) ========== */
-
-/* the box that holds the pictures; "perspective" gives the 3D depth */
-#gallery .coverflow {
-
-  --shift-1: 90%;      /* how far the pictures beside the middle one are moved */
-  --shift-2: 165%;     /* how far the next pictures are moved */
-  --shift-3: 220%;     /* where the hidden picture waits (outside the box) */
-
-  grid-column: 1 / -1;
-  position: relative;
-  height: 400px;
-  overflow: hidden;
-  perspective: 1100px;
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-
-}
-
-/* every picture is stacked in the middle; its class moves it to the left or right */
-#gallery .coverflow img {
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34%;
-  max-width: 420px;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
-
-}
-
-/* middle picture: faces front */
-#gallery .coverflow img.is-center {
-
-  z-index: 3;
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-
-}
-
-/* pictures beside the middle one: tilted and a little darker */
-#gallery .coverflow img.is-right-1 {
-
-  z-index: 2;
-  opacity: 1;
-  pointer-events: auto;
-  filter: brightness(0.75);
-  transform: translate(-50%, -50%) translateX(var(--shift-1)) rotateY(-40deg) scale(0.9);
-
-}
-
-#gallery .coverflow img.is-left-1 {
-
-  z-index: 2;
-  opacity: 1;
-  pointer-events: auto;
-  filter: brightness(0.75);
-  transform: translate(-50%, -50%) translateX(calc(var(--shift-1) * -1)) rotateY(40deg) scale(0.9);
-
-}
-
-/* the next ones: more tilted, smaller and darker (cut by the edge of the box) */
-#gallery .coverflow img.is-right-2 {
-
-  z-index: 1;
-  opacity: 1;
-  pointer-events: auto;
-  filter: brightness(0.55);
-  transform: translate(-50%, -50%) translateX(var(--shift-2)) rotateY(-50deg) scale(0.8);
-
-}
-
-#gallery .coverflow img.is-left-2 {
-
-  z-index: 1;
-  opacity: 1;
-  pointer-events: auto;
-  filter: brightness(0.55);
-  transform: translate(-50%, -50%) translateX(calc(var(--shift-2) * -1)) rotateY(50deg) scale(0.8);
-
-}
-
-/* waiting outside the box (invisible) */
-#gallery .coverflow img.is-hidden-right {
-
-  z-index: 0;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) translateX(var(--shift-3)) rotateY(-55deg) scale(0.7);
-
-}
-
-#gallery .coverflow img.is-hidden-left {
-
-  z-index: 0;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -50%) translateX(calc(var(--shift-3) * -1)) rotateY(55deg) scale(0.7);
-
-}
-
-/* used by JavaScript to move a hidden picture without animation */
-#gallery .coverflow img.no-transition {
-  transition: none;
-}
-
-/* phone: smaller box, the side pictures peek from the edges */
-@media (max-width: 600px) {
-
-  #gallery .coverflow {
-
-    --shift-1: 62%;
-    --shift-2: 112%;
-    --shift-3: 160%;
-
-    height: 260px;
-
-  }
-
-  #gallery .coverflow img {
-
-    width: 56%;
-    height: 200px;
-
-  }
-
-}
-
-/* no animation for people who turned it off */
-@media (prefers-reduced-motion: reduce) {
-
-  #gallery .coverflow img {
-    transition: none;
-  }
-
-}
-
-
-
-
-
-
-
-
-/* ========== PHASE 4 UPDATE 2: HOLD AND DRAG THE 3D CAROUSEL (NEW) ========== */
-
-/* a box inside the carousel that holds the pictures.
-   JavaScript changes the --drag value, so all the pictures slide together with your pointer.
-   The 3D depth (perspective) is also given here, so the pictures keep their tilt while sliding. */
-#gallery .coverflow-track {
-
-  position: absolute;
-  inset: 0;
-  perspective: 1100px;
-  transform: translateX(var(--drag, 0px));
-  transition: transform 0.6s ease;
-
-}
-
-/* while you are holding: follow the pointer right away (no animation) */
-#gallery .coverflow.is-dragging .coverflow-track {
-  transition: none;
-}
-
-/* open hand on the pictures, closed hand while holding */
-#gallery .coverflow img {
-  cursor: grab;
-}
-
-#gallery .coverflow.is-dragging img {
-  cursor: grabbing;
-}
-
-/* no animation for people who turned it off */
-@media (prefers-reduced-motion: reduce) {
-
-  #gallery .coverflow-track {
-    transition: none;
-  }
-
-}
-
-
-
-
-
-
-
- 
- 
-/* ========== PHASE 4: RESERVATION INQUIRY FORM ========== */
-/* (only needed after the form snippet is added to index.html) */
-#inquiry-form {
- 
-  max-width: 800px;
-  padding: 32px;
-  background: var(--card);
-  border-radius: 12px;
- 
-}
- 
-#inquiry-form .form-group {
- 
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 18px;
- 
-}
- 
-#inquiry-form label {
- 
-  margin-bottom: 6px;
-  font-weight: 600;
-  color: var(--olive);
- 
-}
- 
-#inquiry-form input,
-#inquiry-form select,
-#inquiry-form textarea {
- 
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--olive);
-  border-radius: 8px;
-  background: var(--cream);
-  color: var(--text);
-  font: inherit;
- 
-}
- 
-#inquiry-form textarea {
-  resize: vertical;
-}
- 
-#inquiry-form input:focus-visible,
-#inquiry-form select:focus-visible,
-#inquiry-form textarea:focus-visible {
- 
-  outline: 3px solid var(--walnut);
-  outline-offset: 2px;
- 
-}
- 
-/* red border when a field is wrong */
-#inquiry-form .invalid {
-  border: 2px solid var(--error);
-}
- 
-.form-error {
- 
-  min-height: 1.2em;
-  margin-top: 4px;
-  font-size: 0.85rem;
-  color: var(--error);
- 
-}
- 
-.char-counter {
- 
-  align-self: flex-end;
-  margin-top: 4px;
-  font-size: 0.8rem;
-  opacity: 0.75;
- 
-}
- 
-#inquiry-estimate {
- 
-  margin: 0 0 18px;
-  font-weight: 600;
-  color: var(--walnut);
- 
-}
- 
-#inquiry-form button[type="submit"] {
- 
-  padding: 14px 28px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--ui-bg);
-  color: var(--ui-fg);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
- 
-}
- 
-#inquiry-form button[type="submit"]:hover {
-  filter: brightness(1.15);
-}
- 
-.form-status {
- 
-  margin: 16px 0 0;
-  font-weight: 600;
- 
-}
- 
-.form-status.success {
-  color: var(--ok);
-}
- 
-.form-status.error {
-  color: var(--error);
-}
- 
- 
-/* ========== PHASE 4: respect people who turn off animations ========== */
-@media (prefers-reduced-motion: reduce) {
- 
-  .side-menu,
-  .menu-overlay,
-  .back-to-top,
-  #gallery .gallery-carousel img {
-    transition: none;
-  }
- 
-}
-
-
-
-
-
-
-
-
-
-
-
-/* ========== PHASE 4 UPDATE: DARK MODE SWITCH (NEW) ========== */
-/* replaces the round emoji button; the old .control-btn rules above are still used by the hamburger */
-
-/* the track (the pill shape): light gray when OFF */
-.theme-switch {
-
-  position: relative;
-  align-self: center;
-  width: 74px;
-  height: 34px;
-  padding: 0;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-  border-radius: 999px;
-  background: #E5E7EB;
-  cursor: pointer;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
-  transition: background-color 0.3s ease;
-  margin-top:10px;
-
-}
-
-/* the knob: half black, half white circle */
-.theme-switch-knob {
-
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  border: 2px solid #111111;
-  border-radius: 50%;
-  background: linear-gradient(90deg, #111111 50%, #ffffff 50%);
-  transition: transform 0.3s ease;
-
-}
-
-/* ON (dark mode): track turns green, knob slides to the right and flips */
-.theme-switch[aria-checked="true"] {
-  background: #12A06A;
-}
-
-.theme-switch[aria-checked="true"] .theme-switch-knob {
-  transform: translateX(36px) rotate(180deg);
-}
-
-.theme-switch:hover {
-  filter: brightness(1.05);
-}
-
-.theme-switch:focus-visible {
-
-  outline: 3px solid var(--walnut);
-  outline-offset: 3px;
-
-}
-
-/* no animation for people who turned it off */
-@media (prefers-reduced-motion: reduce) {
-
-  .theme-switch,
-  .theme-switch-knob {
-    transition: none;
-  }
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ==========================================================
-   PHASE 4 UPDATE 3: HAMBURGER ON THE LEFT (NEW BLOCK, nothing above was changed)
-   - hamburger button: top left (made by script.js, getLeftControlsBar)
-   - dark mode switch: stays on the top right
-   - side drawer: opens from the LEFT
-   ========================================================== */
-
-/* fixed bar on the top left (same size and height as the bar on the right) */
-.top-controls-left {
-
-  position: fixed;
-  top: 14px;
-  left: 14px;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-
-}
-
-/* the drawer now sits on the left; these rules override only left/right/transform/shadow */
-.side-menu {
-
-  right: auto;
-  left: 0;
-  transform: translateX(-100%);
-  box-shadow: 6px 0 24px rgba(0, 0, 0, 0.35);
-
-}
-
-/* when it is open, the older ".side-menu.open" rule (translateX(0)) still applies,
-   because it is more specific than the rule above */
-
-
-
-
-
-
-
-
-
-
-/* ==========================================================
-   PHASE 4 UPDATE 4: MORE SPACE FROM THE EDGES (NEW BLOCK, nothing above was deleted)
-   - hamburger (left), dark mode switch (right) and the logo move away from the screen edges
-   - uses clamp(), so the space grows on big screens and stays small on phones
-   - this block must stay at the very bottom: the rules above have the same
-     selectors, so the last one written wins
-   ========================================================== */
-
-/* hamburger: a little to the right and a little lower */
-.top-controls-left {
-
-  top: clamp(14px, 2vw, 22px);
-  left: clamp(16px, 3.5vw, 40px);
-
-}
-
-/* dark mode switch: moved inward from the right edge */
-.top-controls {
-
-  top: clamp(14px, 2vw, 22px);
-  right: clamp(16px, 7vw, 90px);
-
-}
-
-/* logo: moved to the right (CHANGED on purpose, only the left space of the logo) */
-.header-content img {
-  margin-left: clamp(24px, 7vw, 52px);
-}
-
-
-/* ==========================================================
-   PHASE 4 UPDATE 6: HAMBURGER WITHOUT THE ROUND BACKGROUND + SWAPPED LINE COLORS
-   - removes the round color, the border and the shadow of the button
-   - light mode: the three lines use the dark mode color (dark green)
-   - dark mode: the three lines use the light mode color (cream)
-   - must stay at the very bottom: same selectors as the old rules, the last one written wins
-   ========================================================== */
-
-/* no round background: only the three lines stay */
-.hamburger {
-
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-
-}
-
-/* LIGHT MODE: white lines, with a soft dark shadow so they still show on light parts of the page */
-.hamburger .bar {
-
-  background: #fff;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
-
-}
-
-/* DARK MODE: white lines, same color as the arrow of the back-to-top button */
-:root.dark-mode .hamburger .bar {
-
-  background: #fff;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.8));
-
-}
-
-
-
-.back-to-top {
-
-  left: auto;                                    /* cancel the old left: 20px */
-  right: calc(clamp(16px, 7vw, 90px) + 22px);    /* switch right space + (76px switch - 32px button) / 2 */
-  bottom: 24px;
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  font-size: 1rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-
-}
-
-
-
-
-
-/* phone: the logo goes a bit lower so it does not touch the hamburger */
-@media (max-width: 600px) {
-
-  .header-content img {
-    margin-top: 36px;
-  }
-
-}
-
-
-
-
-
-
-
-
-/* ========== PHASE 4 UPDATE: SCROLL-DOWN ARROW (bottom of header) ========== */
-.scroll-down {
-
-  position: absolute;
-  left: 50%;
-  bottom: 28px;
-  z-index: 3;                      /* above the video and the dark gradient */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  text-decoration: none;
-  transform: translateX(-50%);
-  animation: scroll-bounce 1.8s ease-in-out infinite;
-
-}
-
-/* the arrow shape: a box with only 2 borders, turned into a "V" */
-.scroll-down-icon {
-
-  display: block;
-  width: 22px;
-  height: 22px;
-  border-right: 3px solid #fff;
-  border-bottom: 3px solid #fff;
-  transform: rotate(45deg) translate(-4px, -4px);
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
-
-}
-
-.scroll-down:hover .scroll-down-icon {
-  border-color: var(--cream);
-}
-
-.scroll-down:focus-visible {
-
-  outline: 3px solid #fff;
-  outline-offset: 4px;
-  border-radius: 50%;
-
-}
-
-/* moves up and down; translateX(-50%) is repeated so the arrow stays centered */
-@keyframes scroll-bounce {
-
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
-    opacity: 0.9;
-  }
-
-  50% {
-    transform: translateX(-50%) translateY(12px);
-    opacity: 1;
-  }
-
-}
-
-/* no animation for people who turned it off */
-@media (prefers-reduced-motion: reduce) {
-
-  .scroll-down {
-    animation: none;
-  }
-
-}
-
-/* phone: a little closer to the bottom */
-@media (max-width: 600px) {
-
-  .scroll-down {
-    bottom: 14px;
-  }
-
-}
-
-
-
-
-/* ==========================================================
-   PHASE 4 UPDATE: PHONE HEADER LAYOUT (only phone, max 600px)
-   - hamburger, logo and dark mode switch sit on the same line
-   - the middle of that line is 37px from the top of the page
-   - header has a fixed height, arrow in the lower middle
-   - must stay at the very bottom: the last rule written wins
-   ========================================================== */
-@media (max-width: 600px) {
-
-  /* fixed height in pixels, same on every phone */
-  header {
-
-    min-height: 230px;
-    height: 230px;
-
-  }
-
-  /* hamburger and switch: same top, same height, so same middle line */
-  .top-controls-left,
-  .top-controls {
-
-    top: 14px;
-    height: 46px;
-    align-items: center;
-
-  }
-
-  .top-controls-left {
-    left: 16px;
-  }
-
-  .top-controls {
-    right: 16px;
-  }
-
-  /* logo: centered on the same line (37px = 14px + half of 46px) */
-  .header-content img {
-
-    position: absolute;
-    top: 48px;
-    left: 64px;
-    width: 120px;
-    margin: 0;
-    transform: translateY(-50%);
-    filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.9)) brightness(1.25);
-
-  }
-
-  /* arrow: lower middle of the header */
-  .scroll-down {
-    bottom: 16px;
-  }
-
-    /* back to top: stays under the switch (16px + (76px - 32px) / 2) */
-  .back-to-top {
-    right: 38px;
-  } /* <--- IDAGDAG MO ITO */
-
-  /* smaller dark mode switch on phone */
-  .theme-switch {
-    width: 60px;
-    height: 32px;
-  }
-
-  .theme-switch-knob {
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
-  }
-
-  .theme-switch[aria-checked="true"] .theme-switch-knob {
-    transform: translateX(28px) rotate(180deg);
-  }
-}
-
-
-
-
-
-
-/* no animation for people who turned it off */
-@media (prefers-reduced-motion: reduce) {
-
-  .theme-switch,
-  .theme-switch-knob {
-    transition: none;
-  }
-
-}
-
-/* ========== CAROUSEL FIX: pictures move one by one while dragging ========== */
-/* no animation while holding, so the pictures follow the pointer right away */
-#gallery .coverflow.is-dragging img {
-  transition: none;
-}
 
 
 
