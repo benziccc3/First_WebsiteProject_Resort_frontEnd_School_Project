@@ -1,11 +1,5 @@
  'use strict'; /* - if error the code , show the error */
  
- 
-/* <================================================================================================================>  */
-/*       Everything runs after the page is fully loaded. this is call of all funtion for starting run website          */
-/*<==================================================================================================================> */
-
-
 /* RUN ALL FEATURES: calls every function below after the page is loaded */
         document.addEventListener('DOMContentLoaded', function () {
         
