@@ -912,12 +912,12 @@
               display: none;
             }
           
-      /*  fixed bar on the top left ----- hamburger ----- */
+      /*   top left ----- hamburger ----- */
           .top-controls-left {
           
             position: fixed;
             top: clamp(14px, 2vw, 22px);
-            left: clamp(16px, 3.5vw, 40px);
+            left: 14px;
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -929,7 +929,7 @@
           
             position: fixed;
             top: clamp(14px, 2vw, 22px);
-            right: clamp(16px, 7vw, 90px);
+            right: 26px;
             z-index: 1000;
             display: flex;
             gap: 10px;
@@ -1247,7 +1247,7 @@
       .back-to-top {
       
         position: fixed;
-        right: calc(clamp(16px, 7vw, 90px) + 22px);    /* switch right space */
+        right: 26px;    /* same line as the right end of the switch */
         bottom: 24px;
         z-index: 900;
         width: 32px;
@@ -1524,11 +1524,12 @@
             }
           
             .top-controls-left {
-              left: 16px;
+              left: 6.5px;      /* CHANGED: was 16px. The three lines now start 16px from the edge, same as the switch on the right */
+              top: 19px;      /* NEW: lowers it 5px so the lines are level with the switch */
             }
           
             .top-controls {
-              right: 16px;
+              right: 19.2px;
             }
           
           
@@ -1570,9 +1571,9 @@
               transform: translateX(28px) rotate(180deg);
             }
           
-            /* back-to-top: under the switch */
+            /* back-to-top: CHANGED, same 16px margin as the switch, so both end on the same line */
             .back-to-top {
-              right: 38px;
+              right: 3px;
             }
           
         /* -- gallery carousel -- smaller box, the side pictures peek from the edges */
