@@ -1,6 +1,6 @@
- 'use strict'; /* - if error the code , show the error */
+ 'use strict'; 
  
-/* RUN ALL FEATURES: calls every function below after the page is loaded */
+
         document.addEventListener('DOMContentLoaded', function () {
         
           /* header */
@@ -24,7 +24,7 @@
 /*<=======================================================================================================================> */
 
 
-/* Creates an element with an optional class name and text. like button or dic e.g*/
+
         function createEl(tag, className, text) {
             const el = document.createElement(tag);
 
@@ -39,7 +39,7 @@
               return el;
             }
         
-/* TOP RIGHT bar: holds the dark mode switch. It is created only once, then reused. */
+
         let controlsBar = null;
         
         function getControlsBar() {
@@ -52,14 +52,14 @@
 
         }
         
-/* TOP LEFT bar: holds the hamburger button. It is created only once, then reused. */
+
         let leftControlsBar = null;
         
         function getLeftControlsBar() {
 
             if (!leftControlsBar) {
               leftControlsBar = createEl('div', 'top-controls-left');
-              /* prepend = first element in the page, so keyboard Tab goes left to right */
+              
               document.body.prepend(leftControlsBar);
             }
             return leftControlsBar;
@@ -71,25 +71,25 @@
 /*<=================================================================================================================================>*/
 
 
-          const THEME_KEY = 'tds-theme';   // Variable for the name used in the browser's localStorage
+          const THEME_KEY = 'tds-theme';   
           
           function setupDarkMode() {
-            const root = document.documentElement;   // HTML tag
+            const root = document.documentElement;   
           
-  /* Builds the visual switch: the button container and the moving circle knob .Also adds accessibility attributes. */
+  
             const toggle = createEl('button', 'theme-switch');
                 toggle.type = 'button';
-                toggle.setAttribute('role', 'switch');          // tells screen readers it is a switch
+                toggle.setAttribute('role', 'switch');          
                 toggle.setAttribute('aria-label', 'Dark mode');
                 toggle.appendChild(createEl('span', 'theme-switch-knob'));
           
-  /* Applies the theme and updates the switch the collow of dark end ligh mode  */
+  
             function applyTheme(isDark) {
               root.classList.toggle('dark-mode', isDark);
               toggle.setAttribute('aria-checked', String(isDark));
             }
           
-  /* Load the saved choice (try/catch because localStorage can fail in private mode) */
+  
             let saved = null;
             try {
               saved = localStorage.getItem(THEME_KEY);
@@ -98,14 +98,14 @@
             }
             applyTheme(saved === 'dark');
           
-  /* CLICK: switch the theme and save it */
+  
             toggle.addEventListener('click', function () {
                 const nowDark = !root.classList.contains('dark-mode');
                 applyTheme(nowDark);
                 try {
                   localStorage.setItem(THEME_KEY, nowDark ? 'dark' : 'light');
                 } catch (error) {
-                  /* saving is optional, so the error is ignored */
+                  
                 }
               }
             );
@@ -121,10 +121,10 @@
           function setupHamburgerMenu() {
             const sourceLinks = document.querySelectorAll('.header-content nav a');
               if (sourceLinks.length === 0) {
-                return;   // no navigation found, nothing to build
+                return;   
               }
           
-/* ----- hamburger button = three lines ----- */
+
             const menuBtn = createEl('button', 'control-btn hamburger');
               menuBtn.type = 'button';
               menuBtn.setAttribute('aria-label', 'Open menu');
@@ -135,16 +135,16 @@
               menuBtn.appendChild(createEl('span', 'bar'));
             }
           
-/* Creates the invisible overlay to dim the page and catch outside clicks.  */
+
             const overlay = createEl('div', 'menu-overlay');
           
-/* ----- Builds the hidden navigation drawer and prepares it for screen readers. ----- */
+
             const drawer = createEl('nav', 'side-menu');
               drawer.id = 'side-menu';
               drawer.setAttribute('aria-label', 'Main menu');
               drawer.setAttribute('aria-hidden', 'true');
           
-/* Populates the drawer: adds the title and the 'X' close button to the header. */
+
             const top = createEl('div', 'side-menu-top');
               top.appendChild(createEl('span', 'side-menu-title', 'Terraza de Sukol'));
           
@@ -153,7 +153,7 @@
               closeBtn.setAttribute('aria-label', 'Close menu');
               top.appendChild(closeBtn);
           
-/* Auto-copies the header links into the drawer and adds them to the menu. */
+
             const list = createEl('ul', 'side-menu-list');
 
               sourceLinks.forEach(function (link) {
@@ -168,11 +168,11 @@
             drawer.appendChild(top);
             drawer.appendChild(list);
           
-/* ----- open - close  ===   Opens and closes the side drawer by toggling CSS classes and managing page scroll. ----- */
+
             function openMenu() {
               drawer.classList.add('open');
               overlay.classList.add('open');
-              document.body.classList.add('menu-open');   // stops the page behind from scrolling
+              document.body.classList.add('menu-open');   
               menuBtn.setAttribute('aria-expanded', 'true');
               drawer.setAttribute('aria-hidden', 'false');
               closeBtn.focus();
@@ -190,12 +190,12 @@
               }
             }
           
-/* ----- Event listeners: Trigger the open/close functions when clicking the buttons or overlay. ----- */
+
             menuBtn.addEventListener('click', openMenu);
             closeBtn.addEventListener('click', function () { closeMenu(true); });
             overlay.addEventListener('click', function () { closeMenu(true); });
           
-/* Closes the menu when a link is clicked, allowing the page to scroll to the section. */
+
               list.addEventListener('click', function (event) {
                     if (event.target.tagName === 'A') {
                       closeMenu(false);
@@ -203,7 +203,7 @@
                   }
               );
           
-/* pressing Esc closes the menu */
+
             document.addEventListener('keydown', function (event) {
                 if (event.key === 'Escape' && drawer.classList.contains('open')) {
                   closeMenu(true);
@@ -211,7 +211,7 @@
               }
             );
           
-/* -----  Final step: Attaches all created elements (button, overlay, drawer) to the web page so they are visible. ----- */
+
             getLeftControlsBar().appendChild(menuBtn);
             document.body.appendChild(overlay);
             document.body.appendChild(drawer);
@@ -223,7 +223,7 @@
 /*<=================================================================================================================================>*/
 
 
-/* Creates a scroll-down arrow in the header that smoothly scrolls to the Home section. */
+
           function setupScrollDownArrow() {
                 const header = document.querySelector('header');
                 const target = document.getElementById('home');
@@ -233,7 +233,7 @@
                   }
                 
                 const arrow = createEl('a', 'scroll-down');
-                  arrow.href = '#home';   // still works even if the JavaScript click fails
+                  arrow.href = '#home';   
                   arrow.setAttribute('aria-label', 'Scroll down to the Welcome section');
                   arrow.appendChild(createEl('span', 'scroll-down-icon'));
                   header.appendChild(arrow);
@@ -252,12 +252,12 @@
 /*<=================================================================================================================================>*/
 
  
-/* settings of the carousel ---> Carousel timing and swipe distance configurations.. */
-          const SLIDE_DELAY = 4500;    // auto change every 4.5 seconds
-          const MOVE_TIME = 600;       // same as the 0.6s transition in the CSS
-          const SWIPE_DISTANCE = 60;   // pixels you must drag to change the picture
+
+          const SLIDE_DELAY = 4500;    
+          const MOVE_TIME = 600;       
+          const SWIPE_DISTANCE = 60;   
           
-/* Safety check: Finds the gallery and stops if it doesn't exist on this page. */          
+          
           function setupGalleryCarousel() {
             const gallery = document.getElementById('gallery');
 
@@ -269,29 +269,29 @@
             const total = cards.length;
 
               if (total < 3) {
-                return;   // a carousel needs at least 3 pictures
+                return;   
               }
           
-/* ----- Restructures the DOM by wrapping the images in a track and placing them inside the stage.    build the carousel: stage > track > pictures ----- */
+
             const stage = createEl('div', 'coverflow');
             const track = createEl('div', 'coverflow-track');
               cards.forEach(function (card) {
-                card.draggable = false;   // stops the browser from dragging the image itself
+                card.draggable = false;   
                 track.appendChild(card);
               }
             );
             stage.appendChild(track);
             gallery.appendChild(stage);
           
-/* -----  State variables: tracks the active image, the timer, and if an animation is running. ----- */
-            let current = 0;        // index of the picture in the middle
-            let timerId = null;     // the auto-change timer
-            let locked = false;     // true while a picture is moving
+
+            let current = 0;        
+            let timerId = null;     
+            let locked = false;     
 
           
 /*<<< =============== 'position helpers - Positioning Logic: Handles loop wrap-arounds, offsets, and CSS spacing measurements' =============== >>> */
           
-/* Loops the index back to the start/end (e.g., from 6 to 1) so the carousel spins infinitely. */
+
             function wrap(value) {
               let result = ((value % total) + total) % total;
                 if (result > total / 2) {
@@ -300,12 +300,12 @@
               return result;
             }
           
-/* Calculates a picture's position relative to the center (0 = middle, -1 = one step left, 1 = one step right */
+
             function offsetOf(index) {
               return wrap(index - current);
             }
           
-/* Measures how many steps an image is away from the center (0 is center, -1 is left, 1 is right). */
+
             function getShifts() {
               const css = getComputedStyle(stage);
                   return {
@@ -315,23 +315,23 @@
                   };
             }
           
-/* Figures out the drag distance needed to move from one image to the next. */
+
             function getSlotWidth() {
               return cards[0].offsetWidth * (getShifts().s1 / 100);
             }
           
 /*<<< ===============  Renders the 3D effect: positions each image, applies tilt, resizes, and darkens the side images as they move away from the center.  =============== >>> */            
           
-/*  Measures the distance and direction (left or right) of every image from the center, including the user's drag amount. */
+
             function render(progress) {
               const shifts = getShifts();
           
                 cards.forEach(function (card, index) {
                   const off = wrap(index - current - progress);
-                  const abs = Math.min(Math.abs(off), 3);   // distance from the middle
-                  const sign = off < 0 ? -1 : 1;            // -1 = left side, 1 = right side
+                  const abs = Math.min(Math.abs(off), 3);   
+                  const sign = off < 0 ? -1 : 1;            
           
-/* Figures out the left/right position of the image using the spacing values from the CSS. */
+
                 let x;
 
                   if (abs <= 1) {
@@ -342,7 +342,7 @@
                     x = shifts.s2 + (shifts.s3 - shifts.s2) * (abs - 2);
                   }
           
-/*  Calculates the 3D rotation (tilt) for each image: 0° in the center, tilting up to 50° as it moves to the sides. */
+
                 let tilt;
 
                 if (abs <= 1) {
@@ -351,7 +351,7 @@
                   tilt = 40 + 10 * (Math.min(abs, 2) - 1);
                 }
           
-/*  Updates the actual CSS styles of each card (position, scale, brightness, opacity) to create the 3D coverflow effect. */
+
                   const scale = 1 - 0.1 * Math.min(abs, 2);
                   const bright = 1 - 0.25 * Math.min(abs, 1) - 0.2 * (Math.min(Math.max(abs, 1), 2) - 1);
                   const opacity = abs <= 1 ? 1 : Math.max(0, 2 - abs);
@@ -369,7 +369,7 @@
 /*<<< ===============   Handles all carousel interactions: auto-play timer, drag-to-swipe, touchpad scrolling, and click-to-center.   =============== >>> */
             
           
-/*  Moves the active image to the next/previous spot and locks the carousel for 0.6s to finish the slide. */
+
             function goTo(step) {
 
               if (locked) {
@@ -384,7 +384,7 @@
                 }, MOVE_TIME);
             }
           
-/*  Auto-play controller: starts an interval to slide the carousel every 4.5 seconds, and stops it when needed. */
+
             function startTimer() {
               stopTimer();
                 timerId = setInterval(function () {
@@ -396,17 +396,17 @@
               clearInterval(timerId);
             }
           
-/* ===== Pauses the auto-play timer when the mouse enters the carousel, and resumes it when the mouse leaves. ===== */
+
             stage.addEventListener('mouseenter', stopTimer);
             stage.addEventListener('mouseleave', startTimer);
           
-/* ===== Variables to track the pointer's starting position, drag status, and total distance moved. ===== */
+
             let startX = 0;         
             let dragging = false;    
             let didDrag = false;     
             let dragDistance = 0;    
           
-/*  Triggered when the user presses the mouse or touches the screen: records the start position and pauses the auto-play. */
+
             stage.addEventListener('pointerdown', function (event) {
 
                 if (locked) {
@@ -421,7 +421,7 @@
                 }
               );
           
-/*  Tracks the drag movement and moves the images in real-time, ignoring tiny accidental movements. */
+
             stage.addEventListener('pointermove', function (event) {
 
                   if (!dragging) {
@@ -434,12 +434,12 @@
                     stage.classList.add('is-dragging');
                   }
                   if (didDrag) {
-                    render(-dragDistance / getSlotWidth());   // drag left = next picture
+                    render(-dragDistance / getSlotWidth());   
                   }
                 }
               );
           
-/* When the user lets go of the mouse/finger, snaps the carousel to the nearest image based on drag distance. */
+
             function finishDrag(event) {
 
                 if (!dragging) {
@@ -449,9 +449,9 @@
                   stage.classList.remove('is-dragging');
             
                 const progress = -dragDistance / getSlotWidth();
-                  let steps = Math.round(progress);   // how many pictures you passed
+                  let steps = Math.round(progress);   
           
-/* Decides whether to snap to the next image or bounce back. A quick, short swipe still counts as a valid move. */
+
               if (didDrag && steps === 0 && Math.abs(dragDistance) > SWIPE_DISTANCE) {
                 steps = progress > 0 ? 1 : -1;
               }
@@ -459,10 +459,10 @@
               if (didDrag && steps !== 0) {
                 goTo(steps);
               } else {
-                render(0);   // not dragged enough: go back to the same picture
+                render(0);   
               }
           
-/* Restarts the auto-play timer immediately after swiping on touch devices, and ensures the drag ends properly even if the pointer is canceled or leaves the screen. */
+
               if (event && event.pointerType !== 'mouse') {
                 startTimer();
               }
@@ -472,7 +472,7 @@
             stage.addEventListener('pointercancel', finishDrag);
             stage.addEventListener('pointerleave', finishDrag);
           
-/* ===== Detects horizontal scroll gestures and prevents the page from scrolling down when interacting with the carousel. ===== */
+
             stage.addEventListener('wheel', function (event) {
               let delta = 0;
               if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
@@ -487,11 +487,11 @@
               goTo(delta > 0 ? 1 : -1);
             }, { passive: false });
           
-/* ===== Detects clicks on side images and rotates the carousel to bring them to the middle. ===== */
+
             stage.addEventListener('click', function (event) {
 
                 if (didDrag) {
-                  didDrag = false;   // it was a drag, not a click
+                  didDrag = false;   
                   return;
                 }
             const card = event.target.closest('img');
@@ -507,10 +507,10 @@
               }
             );
           
-/* ===== Initial setup: places all images instantly in their correct 3D positions without animation, then starts the auto-play timer. ===== */
-            stage.classList.add('is-dragging');   // turns the animation off for the first placing
+
+            stage.classList.add('is-dragging');   
             render(0);
-            void stage.offsetWidth;               // forces the browser to apply the position now
+            void stage.offsetWidth;               
             stage.classList.remove('is-dragging');
             startTimer();
           }
@@ -521,7 +521,7 @@
 /*<==================================================================================================================================================================>*/
 
 
-/* Mini-database: stores room details (prices, guest limits) to populate the dropdown and calculate rates. */
+
           const ROOMS = [
             { id: 'family',    group: 'Overnight Packages', name: 'Family Room', price: 1000, perPax: true,  minPax: 10, maxPax: 15 },
             { id: 'group',     group: 'Overnight Packages', name: 'Group Room',  price: 800,  perPax: true,  minPax: 4,  maxPax: 8 },
@@ -532,11 +532,11 @@
             { id: 'niyog',     group: 'Cottages',           name: 'Niyog',       price: 300,  perPax: false, minPax: 1,  maxPax: null }
           ];
           
-          const MESSAGE_LIMIT = 200;   // maximum letters in the message box
+          const MESSAGE_LIMIT = 200;   
           
 /*<<< ===============  Form Helpers & Setup: Utility functions to find rooms, format prices, get today's date, and initialize the form fields   =============== >>> */
           
-/* Searches the ROOMS list and returns the specific room object that matches the given ID. */
+
           function findRoom(id) {
             return ROOMS.find(function (room) {
               return room.id === id;
@@ -544,12 +544,12 @@
           );
         }
           
-/* 1500 -> "₱1,500" */
+
           function formatPeso(amount) {
             return '₱' + amount.toLocaleString('en-PH');
           }
           
-/* Today as YYYY-MM-DD (local time), used for the date field */
+
           function getTodayString() {
             const now = new Date();
             const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -557,14 +557,14 @@
             return now.getFullYear() + '-' + month + '-' + day;
           }
           
-/* ----- MAIN FUNCTION OF THE FORM ----- */
+
           function setupInquiryForm() {
             const form = document.getElementById('inquiry-form');
             if (!form) {
-              return;   // the form is not in the HTML
+              return;   
             }
           
-/* ----- get every field of the form ----- */
+
             const nameInput = document.getElementById('inq-name');
             const emailInput = document.getElementById('inq-email');
             const phoneInput = document.getElementById('inq-phone');
@@ -577,15 +577,15 @@
           
             if (!nameInput || !emailInput || !phoneInput || !roomSelect ||
                 !guestsInput || !dateInput || !messageInput || !estimate || !status) {
-              return;   // something is missing in the HTML
+              return;   
             }
           
-/* ----- fill the room dropdown from the ROOMS array ----- */
+
             let currentGroup = null;
             let groupEl = null;
             ROOMS.forEach(function (room) {
 
-/* Populates the dropdown menu: creates grouped categories (Overnight, Cottages) and adds each room with its formatted price. */
+
               if (room.group !== currentGroup) {
                 currentGroup = room.group;
                 groupEl = document.createElement('optgroup');
@@ -600,13 +600,13 @@
           );
 /*<<< ===============  Sets input rules: blocks past dates on the calendar, limits the message length, and adds a live character counter.   =============== >>> */        
 
-            dateInput.min = getTodayString();   // cannot pick a past date
+            dateInput.min = getTodayString();   
             messageInput.maxLength = MESSAGE_LIMIT;
           
             const counter = createEl('small', 'char-counter', '0 / ' + MESSAGE_LIMIT);
             messageInput.insertAdjacentElement('afterend', counter);
           
-/* ----- Name rule: requires a valid name (letters only, 2 to 60 characters) and returns an error message if invalid.  */
+
             const rules = [
               {
                 field: nameInput,
@@ -654,7 +654,7 @@
                       if (!Number.isInteger(guests) || guests < 1) {
                         return 'Guests must be a whole number, at least 1.';
                       }
-/* Validates if the guest count fits the selected room, showing an error if it's too low or too high. */
+
                   const room = findRoom(roomSelect.value);
                   if (room && guests < room.minPax) {
                     return room.name + ' is for at least ' + room.minPax + ' guests.';
@@ -678,7 +678,7 @@
               }
             ];
           
-/* make one empty error message under every field */
+
             rules.forEach(function (rule) {
                   rule.error = createEl('small', 'form-error');
                   rule.error.setAttribute('aria-live', 'polite');
@@ -686,7 +686,7 @@
                 }
             );
           
-/* Evaluates a field: updates the error message, toggles the red border, and returns true if the input is valid. */
+
             function validateRule(rule) {
               const message = rule.check(rule.field.value.trim());
               rule.error.textContent = message;
@@ -695,7 +695,7 @@
               return message === '';
             }
           
-/* ----- Live price calculator: computes and displays the estimated cost based on the selected room and guest count. ----- */
+
             function updateEstimate() {
               const room = findRoom(roomSelect.value);
                 const guests = parseInt(guestsInput.value, 10);
@@ -712,14 +712,14 @@
               estimate.textContent = 'Estimated rate: ' + formatPeso(total) + ' (' + how + '). For reference only.';
             }
           
-/* ----- Attaches live validation events (blur and input) to every field as the user types. ----- */
+
             rules.forEach(function (rule) {
-/* when the user leaves the field: check it */
+
               rule.field.addEventListener('blur', function () {
                 validateRule(rule);
                 }
               );
-/* while typing: remove the error as soon as the value becomes valid */
+
               rule.field.addEventListener('input', function () {
                     if (rule.field.classList.contains('invalid')) {
                       validateRule(rule);
@@ -729,35 +729,35 @@
             }
           );
           
-/* Input filter: blocks letters and symbols, allowing only numbers, +, spaces, and dashes in the phone field. */
+
             phoneInput.addEventListener('input', function () {
               phoneInput.value = phoneInput.value.replace(/[^0-9+\s-]/g, '');
               }
             );
           
-/* When a new room is selected, updates the price estimate and re-validates the guest count to ensure it still fits. */
+
             roomSelect.addEventListener('change', function () {
               updateEstimate();
                   if (guestsInput.value) {
-                    validateRule(rules[4]);   // rules[4] is the guests rule
+                    validateRule(rules[4]);   
                   }
                 }
               );
           
-/* guests changed: update the estimate */
+
             guestsInput.addEventListener('input', updateEstimate);
           
-/* live letter counter of the message */
+
             messageInput.addEventListener('input', function () {
                 counter.textContent = messageInput.value.length + ' / ' + MESSAGE_LIMIT;
               }
             );
           
-/* ----- EVENT: SUBMIT > When the user clicks "Send Inquiry < ----- */
+
             form.addEventListener('submit', function (event) {
-              event.preventDefault();   // no backend, so the page must not reload
+              event.preventDefault();   
           
-/*  Runs all validation checks and remembers the very first field that has an error. */
+
               let firstInvalid = null;
                 rules.forEach(function (rule) {
                     const ok = validateRule(rule);
@@ -767,7 +767,7 @@
                       }
                   );
           
-/* Displays the error banner and automatically focuses the user's cursor on the first invalid input. */
+
               if (firstInvalid) {
                 status.className = 'form-status error';
                 status.textContent = 'Please fix the highlighted fields and try again.';
@@ -776,7 +776,7 @@
                 return;
               }
           
-/* Formats the date into a friendly string and retrieves the room name to build the confirmation message. */
+
               const room = findRoom(roomSelect.value);
                 const niceDate = new Date(dateInput.value + 'T00:00:00').toLocaleDateString('en-PH', {
                     year: 'numeric', month: 'long', day: 'numeric'
@@ -789,7 +789,7 @@
                     ' on ' + niceDate + ' was received. We will contact you at ' +
                     phoneInput.value.trim() + '.';
           
-/* Clears the form fields, removes all red error borders, and resets the counters after a successful submission */
+
               form.reset();
               rules.forEach(function (rule) {
                   rule.error.textContent = '';
@@ -809,14 +809,14 @@
 /*           BACK-TO-TOP BUTTON  - Creates a floating button that appears after scrolling 400px and smoothly scrolls the page back to the top when clicked.           */
 /*<==================================================================================================================================================================>*/
 
-/*Creates the floating "Back to Top" button and adds it to the page with accessibility labels.*/
+
           function setupBackToTop() {
               const btn = createEl('button', 'back-to-top', '↑');
                 btn.type = 'button';
                 btn.setAttribute('aria-label', 'Back to top');
                 document.body.appendChild(btn);
               
-              /* shows the button only when the page is scrolled down */
+              
               function updateVisibility() {
                 btn.classList.toggle('show', window.scrollY > 400);
               }
