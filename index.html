@@ -8,6 +8,21 @@
 </head>
 
 
+<!--+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+    
+<!--
+     yun html na ito ay galing s branch na (*checking_Kay_Sir) 
+     para sa stracture kase same lang naman ang nakalagay peo iibahin ko pa ito 
+     para dagagan ng css at java script at dadagdagan kjoakung anoano ang ilalagay ko picture
+     para sa sturcture sa html tsak abago kpa lagyan ng css par as astyling at lagyan ng 
+     java script para s suntion at lagyan ng buhay ,para maging opisial na tunay na fornt end website ,
+    
+-->
+     
+<!--+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+
+
+
   <body>
 
 <!--==========  logo name and navigation bar  ==========-->
@@ -18,18 +33,18 @@
   </video>
 
   <div class="header-content">
-    <h1>Terraza de Sukol</h1>
     <img src="image/profile__picture_logo/TDS_LOGO_Header.png" alt="Terraza de Sukol logo" width="100">
 
     <nav>
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about_us.html">About Us</a></li>
-        <li><a href="rooms.html">Rooms &amp; Cottages</a></li>
-        <li><a href="amenities.html">Amenities</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li><a href="authors.html">About the Authors</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about_us">About Us</a></li>
+        <li><a href="#rooms">Rooms &amp; Cottages</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#authors">About the Authors</a></li>
       </ul>
     </nav>
   </div>
@@ -50,7 +65,7 @@
                 A cozy room perfect for couples and small families. <br>
                 Group Room 4 to 8 Pax A spacious room ideal for friends and small groups.<br>
                 Family Room 10 to 15 Pax A comfortable room perfect for families and large groups.</p>
-            <a href="rooms.html">Explore</a>
+            <a href="#rooms">Explore</a>
           </article>
 
           <br><br>
@@ -59,23 +74,23 @@
             <img src="image/event_re/event01.jpg" alt="Event" width = 100>
             <h3>Event</h3>
             <p>Versatile spaces where guests celebrate milestones,<br> host meaningful gatherings,<br>and create lasting memories amidst scenic views and modern comfort.</p>
-            <a href="#Even">Explore</a>
+            <a href="#gallery">Explore</a>
           </article>
 
-          <article class="amenities">
+          <article id="amenities"></article>
             <img src="image/gallery_navigstionVar/Picture.jpg" alt="Event" width = 100>
             <h3> Amenities</h3>
             <p>Versatile spaces where guests celebrate milestones, host meaningful gatherings, and create lasting memories amidst scenic views and modern comfort.</p>
-            <a href="amenities.html">Explore</a>
+            <a href="#gallery">Explore</a>
           </article>
           
         </section>
-    
+    </section>
 
 
           <section id="about_us">
             <h3> About us</h3>
-            <img src="" alt="About us " width = 100>
+            <img src="image/gallery_navigstionVar/piccc01.jpg" alt="About us " width = 100>
             <p>Terraza de Sukol Resort, established in 2023, offers guests a place to relax and enjoy<br>
                the stunning panoramic view of Taal Lake and Volcano. What was once a bukuhan has become<br>
                a resort where visitors can take a break from their daily routines and appreciate the <br>
@@ -118,7 +133,7 @@
           </section>
 
 
-        
+        </section>
 
         <section id="services">
           <h2>Services Offered</h2>
@@ -193,6 +208,69 @@
              <img src="image/gallery_navigstionVar/piiiiic01.jpg" alt="image06" width="100">
         </section>
 
+
+
+
+
+
+
+<!-- ========== Reservation Inquiry form input the fullname,email,,e,ber, e.g    --- for java script --- ==========--> 
+
+        <section id="inquiry">
+          <h2>Reservation Inquiry</h2>
+ 
+          <form id="inquiry-form" novalidate>
+ 
+            <div class="form-group">
+              <label for="inq-name">Full Name</label>
+              <input type="text" id="inq-name" name="name" placeholder="Your Full Name" autocomplete="name">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="Your Email Addres" autocomplete="email">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-phone">Mobile Number</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="Enter your 11-digit number" inputmode="numeric" maxlength="13" autocomplete="tel">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-room">Room or Cottage</label>
+              <select id="inq-room" name="room">
+                <option value="">Select room or cottage</option>
+              </select>
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-guests">Number of Guests</label>
+              <input type="number" id="inq-guests" name="guests" min="1" placeholder="2">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-date">Check-in Date</label>
+              <input type="date" id="inq-date" name="date">
+            </div>
+ 
+            <div class="form-group">
+              <label for="inq-message">Message (optional)</label>
+              <textarea id="inq-message" name="message" rows="4" placeholder="Anything we should know?"></textarea>
+            </div>
+ 
+            <p id="inquiry-estimate"></p>
+ 
+            <button type="submit">Send Inquiry</button>
+            <p id="inquiry-status" class="form-status" role="status"></p>
+ 
+          </form>
+        </section>
+
+
+
+
+
+
         
 
         <section id="authors">
@@ -204,7 +282,9 @@
                   Phone: Phone: <a href="tel:09562988086">09562988086</a><br>
                   Facebook: <a href="https://www.facebook.com/share/1EfQGkNgcH/?mibextid=wwXIfr" target="_blank"> Rhian Silang</a> <br>
                   Email: <a href="mailto:silangrhian@gmail.com">silangrhian@gmail.com</a>
-              </p>  
+
+              </p>    
+        </section>
 
 
               <!--bylle-->
@@ -214,7 +294,9 @@
                   Phone: Phone: <a href="tel:09267315244">09267315244</a><br>
                   Facebook: <a href="https://www.facebook.com/share/19WNs9T7GU/?mibextid=wwXIfr" target="_blank"> Brylle Kenneth Ritan</a> <br>
                   Email: <a href="mailto:bryllekenneth27@gmail.com">bryllekenneth27@gmail.com</a>
-              </p>
+
+              </p>    
+        </section>
 
               <!--Benedict-->
             <h3>Mendoza, John Benedict N. </h3>
@@ -223,7 +305,8 @@
                   Phone: Phone: <a href="tel:09502416128">09502416128</a><br>
                   Facebook: <a href="https://www.facebook.com/jbnavarromendoza" target="_blank"> John Benedict Navarro Mendoza</a> <br>
                   Email: <a href="mailto:https://mail.google.com/mail/u/4/#inbox">benziccc3@gmail.com</a>
-                </p>
+
+              </p>    
         </section>
 
 
@@ -231,66 +314,51 @@
           <h2>Location</h2>
           <p>Sitio Sukol, Poblacion East, Alitagtag, Batangas, Philippines 4205</p>
         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11801.627159676646!2d120.98886555740621!3d13.87773573618928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd0d9a7e283b77%3A0x4496e1e645510e3a!2sTerraza%20De%20Sukol!5e1!3m2!1sen!2sph!4v1791998311077!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </section>
+          <section></section>
 
 
       </main>
 
-<!-- ========== FOOTER ========== -->
-  <footer>
+<!--==========  Footer  ==========-->
+      <footer>
 
-    <div class="footer-contact">
-      <div>
-<!-- ========== Footer-Location_map ========== -->
-        <h2 class="footer-label">Location</h2>
-        <p><a href="https://maps.app.goo.gl/RdHfUZ7NvwLfyLT5A">Sitio Sukol, Poblacion East, Alitagtag, Philippines, 4205</a></p>
-      </div>
-      <div>
-<!-- ========== Email_terrazadesukol ========== -->
-        <h2 class="footer-label">Email Us</h2>
-        <p><a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a></p>
-      </div>
-      <div>
-<!-- ========== Number_terrazadesukol ========== -->        
-        <h2 class="footer-label">Phone</h2>
-        <a href="tel:09937263061">09937263061</a>
-      </div>
-    </div>
+<!--==========  Footer information  =========-->
+          <div class="footer_info">
+            <h3>Terraza de Sukol</h3>
+            <p>
+              Terraza de Sukol Resort offers total relaxation<br>
+              and freedom with the stunning panoramic view<br>
+              of Taal Lake &amp; Volcano.
+            </p>
+        </div>
 
-    <div class="footer-main">
-      <div class="footer-info">
-        <h2>Terraza de Sukol</h2>
-        <p>Terraza de Sukol Resort offers total relaxation and freedom with the stunning panoramic view of Taal Lake &amp; Volcano.</p>
-      </div>
-<!-- ========== Footer Navigation bar opsion  ==========-->
-      <div class="footer-links">
-        <h2>Quick Links</h2>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="rooms.html">Rooms &amp; Cottages</a></li>
-          <li><a href="amenities.html">Amenities</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-        </ul>
-      </div>
+<!--===========  Footer - contact_nummber,Address,email  ==========-->
+        <div id="contact" class="footer-contact">
+          <h3>Contact Us</h3>
+            <div class="address">
+                <p>
+                  Address: Sitio Sukol, Poblacion East, Alitagtag, Philippines, 4205<br>
+                  Phone: <a href="tel:09937263061">0993 726 3061</a><br>
+                  Email: <a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a>
+                </p>
+            </div>
+        </div>
 
-<!-- ========== Facebook page terrazadesukol  ==========-->
-      <div class="footer-social">
-        <h2>Follow Us</h2>
-        <p><a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" rel="noopener noreferrer">Terraza de Sukol</a></p>
-      </div>
-    </div>
+<!--==========  footer - socialmedia link  ==========-->
+        <div class="footer-social">
+          <h3>Follow Us</h3>
+            <p>
+              <a href="https://www.facebook.com/TerrazaDeSukol" target="_blank">Terraza de Sukol</a>
+            </p>
+        </div>
 
-    <p class="copyright">&copy; 2026 Terraza de Sukol. All rights reserved.</p>
-  
-  </footer>
+<!--==========  copyright  ==========-->        
+        <p class="copyright">&copy; 2026 Terraza de Sukol. All rights reserved.</p>
 
-</body>
+      </footer>
+
+    
+  </body>
+
+
 </html>
-
-
-
-
-
-
-
-
