@@ -4,7 +4,7 @@
   const dots     = document.querySelectorAll('.slide-dots button');
   const header   = document.querySelector('header');
   const navBar   = document.querySelector('.header-content');
-  const PIC_TIME = 3250;          // 3.25 segundo kada picture
+  const PIC_TIME = 3900;          // 3.25 segundo kada picture
   let current = 0;
   let timer = null;
 
