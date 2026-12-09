@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="image/icon_profile/Icon_TDS_PROFILE.png" type="image/png">
+  
+...
+<script src="script.js"></script>
   <title>Terraza de Sukol</title>
 </head>
 
@@ -26,28 +29,91 @@
   <body>
 
 <!--==========  logo name and navigation bar  ==========-->
-      <header>
-  <video autoplay muted loop playsinline class="header-video">
-    <source src="image/video_header/sample1.mp4" type="video/mp4" width = 100>
-    Your browser dous not support the background video
-  </video>
+      <!--==========  logo name and navigation bar  ==========-->
+<header id="top">
 
+  <!-- background slides: picture, video, picture, picture, picture -->
+  <div class="header-slides">
+    <div class="slide active">
+      <img src="image/gallery_navigstionVar/home_02.jpg" alt="Terraza de Sukol view 1">
+    </div>
+
+    <div class="slide">
+      <video muted playsinline preload="auto">
+        <source src="image/video_header/sample1.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <div class="slide">
+      <img src="image/gallery_navigstionVar/picc4.jpg" alt="Terraza de Sukol view 3">
+    </div>
+    <div class="slide">
+      <img src="image/gallery_navigstionVar/picctree.jpg" alt="Terraza de Sukol view 4">
+    </div>
+    <div class="slide">
+      <img src="image/gallery_navigstionVar/piiiiic01.jpg" alt="Terraza de Sukol view 5">
+    </div>
+  </div>
+
+  <!-- dark layer para mabasa ang text -->
+  <div class="header-overlay"></div>
+
+  <!-- logo + navigation (fixed sa taas) -->
   <div class="header-content">
-    <img src="image/profile__picture_logo/TDS_LOGO_Header.png" alt="Terraza de Sukol logo" width="100">
+    <a href="#top" class="logo">
+      <img src="image/profile__picture_logo/TDS_LOGO_Header.png" alt="Terraza de Sukol logo">
+    </a>
 
     <nav>
       <ul>
-        <li><a href="#home">Home</a></li>
+        <li><a href="#top">Home</a></li>
         <li><a href="#about_us">About Us</a></li>
         <li><a href="#rooms">Rooms &amp; Cottages</a></li>
         <li><a href="#amenities">Amenities</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
-        
       </ul>
     </nav>
   </div>
+
+  <!-- intro text -->
+  <div class="hero-text">
+    <p class="hero-eyebrow">Alitagtag, Batangas</p>
+    <h1>Relax with a View of <span>Taal Lake &amp; Volcano</span></h1>
+    <p class="hero-sub">A private resort where comfort and nature meet, perfect for getaways and celebrations.</p>
+  </div>
+
+  <!-- bilang ng slide (kaliwa) -->
+  <div class="slide-dots">
+    <button type="button" class="active" aria-label="Slide 1"></button>
+    <button type="button" aria-label="Slide 2"></button>
+    <button type="button" aria-label="Slide 3"></button>
+    <button type="button" aria-label="Slide 4"></button>
+    <button type="button" aria-label="Slide 5"></button>
+  </div>
+
+  <!-- V button papunta sa About -->
+  <a href="#about_us" class="scroll-down" aria-label="Scroll to About Us"><span></span></a>
+
 </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 <!--==========  Content of item  ==========-->
@@ -317,6 +383,20 @@
 
 
       </main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!--==========  Footer  ==========-->
       <footer>
