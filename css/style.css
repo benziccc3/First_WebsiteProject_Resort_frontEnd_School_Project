@@ -1,0 +1,174 @@
+/* ==========  container and variable of color  ========== */
+:root {
+  --olive: #4B5136;
+  --walnut: #6B4426;
+  --cream: #E8DCC5;
+  --card: #FFFDF9;
+  --text: #2F2A22;
+  --nav-h: 80px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--card); color: var(--text); font-family: 'Segoe UI', Arial, sans-serif; }
+
+/* para hindi matakpan ng nav ang section kapag pinindot ang link */
+section[id] { scroll-margin-top: var(--nav-h); }
+
+/* ==========  HEADER  ========== */
+header {
+  position: relative;
+  height: 100vh;
+  height: 100svh;          /* tama ang taas kahit sa phone browser */
+  min-height: 480px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* background slides */
+.header-slides { position: absolute; inset: 0; z-index: 0; }
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.slide.active { opacity: 1; }
+
+.slide img,
+.slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       /* walang labis o kulang kahit paliitin/palakihin */
+  object-position: center;
+  display: block;
+}
+
+.header-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(47,42,34,.55), rgba(47,42,34,.35) 50%, rgba(47,42,34,.65));
+}
+
+/* ==========  NAVIGATION  ========== */
+.header-content {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5%;
+  background: transparent;                 /* transparent sa pinakataas */
+  transition: background .4s ease, box-shadow .4s ease;
+}
+.header-content.scrolled {                 /* lalabas pagkababa */
+  background: var(--olive);
+  box-shadow: 0 2px 12px rgba(0,0,0,.25);
+}
+
+.header-content .logo img { height: 56px; width: auto; display: block; }
+
+nav ul { list-style: none; display: flex; gap: 2rem; }
+
+nav a {
+  position: relative;
+  color: var(--cream);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .85rem;
+  padding: .4rem 0;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--cream);
+  transition: width .3s ease;
+}
+nav a:hover::after { width: 100%; }
+
+/* ==========  HERO TEXT  ========== */
+.hero-text {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+  padding: 0 5%;
+  color: var(--cream);
+}
+.hero-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .35em;
+  font-size: .8rem;
+  margin-bottom: 1rem;
+}
+.hero-text h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.15;
+  color: #fff;
+}
+.hero-text h1 span { font-style: italic; color: var(--cream); }
+.hero-sub {
+  margin-top: 1.2rem;
+  font-size: clamp(.95rem, 1.6vw, 1.15rem);
+  opacity: .9;
+}
+
+/* ==========  SLIDE DOTS (kaliwa)  ========== */
+.slide-dots {
+  position: absolute;
+  left: 2.5%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.slide-dots button {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: transparent;
+  cursor: pointer;
+  transition: background .3s ease, transform .3s ease;
+}
+.slide-dots button.active { background: var(--cream); transform: scale(1.25); }
+
+/* ==========  SCROLL DOWN (V)  ========== */
+.scroll-down {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.scroll-down span {
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--cream);
+  border-bottom: 2px solid var(--cream);
+  transform: rotate(45deg);
+  margin-top: -4px;
+}

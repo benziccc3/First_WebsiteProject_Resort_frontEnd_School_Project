@@ -1,0 +1,16 @@
+/* pagpasok ng intro text */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-text > * { opacity: 0; animation: fadeUp 1s ease forwards; }
+.hero-eyebrow  { animation-delay: .3s; }
+.hero-text h1  { animation-delay: .6s; }
+.hero-sub      { animation-delay: .9s; }
+
+/* galaw ng V button */
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0) rotate(45deg); }
+  50%      { transform: translateY(8px) rotate(45deg); }
+}
+.scroll-down span { animation: bounceArrow 1.6s ease-in-out infinite; }
