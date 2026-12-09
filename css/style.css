@@ -52,7 +52,7 @@ header {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(rgba(47,42,34,.55), rgba(47,42,34,.35) 50%, rgba(47,42,34,.65));
+  background: linear-gradient(rgba(47,42,34,.55), rgba(30, 22, 22, 0.35) 50%, rgba(47,42,34,.65));
 }
 
 /* ==========  NAVIGATION  ========== */
@@ -104,7 +104,7 @@ nav a:hover::after { width: 100%; }
   position: relative;
   z-index: 2;
   max-width: 760px;
-  padding: 0 5% 0 8%;            /* may espasyo sa kaliwa para sa dots */
+  padding: 0 4% 0 10%;            /* may espasyo sa kaliwa para sa dots */
   color: var(--cream);
 }
 .hero-eyebrow {
@@ -112,11 +112,12 @@ nav a:hover::after { width: 100%; }
   letter-spacing: .35em;
   font-size: .8rem;
   margin-bottom: 1rem;
+  margin:0;
 }
 .hero-text h1 {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 400;
-  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-size: clamp(2.2rem, 4vw, 4.5rem);
   line-height: 1.15;
   color: #fff;
 }
