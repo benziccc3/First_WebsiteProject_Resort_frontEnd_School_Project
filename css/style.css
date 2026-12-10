@@ -116,12 +116,16 @@ nav a:hover::after { width: 100%; }
 }
 .hero-text h1 {
   font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(2.2rem, 4vw, 4.5rem);
   line-height: 1.15;
   color: #fff;
 }
+
+
 .hero-text h1 span { font-style: italic; color: var(--cream); }
+
+
 .hero-sub {
   margin-top: 1.2rem;
   font-size: clamp(.95rem, 1.6vw, 1.15rem);
@@ -136,7 +140,9 @@ nav a:hover::after { width: 100%; }
   margin-top: 2rem;
 }
 .btn {
-  display: inline-block;
+  display: inline-flex;           /* ← bago */
+  align-items: center;            /* ← bago */
+  gap: .6rem;                     /* ← bago */
   padding: .85rem 1.8rem;
   border-radius: 50px;
   border: 1px solid var(--cream);
@@ -146,6 +152,12 @@ nav a:hover::after { width: 100%; }
   text-decoration: none;
   transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
+
+.btn i { font-size: .95rem; }     /* ← bago, idikit sa ilalim ng .btn */
+
+
+
+
 .btn-primary { background: var(--cream); color: var(--text); }
 .btn-primary:hover { background: var(--walnut); border-color: var(--walnut); color: var(--cream); }
 .btn-outline { background: transparent; color: var(--cream); }
