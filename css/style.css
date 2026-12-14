@@ -89,15 +89,22 @@ nav a {
   font-weight: 600;
   padding: .4rem 0;
 }
-nav a::after {
+/* ===== hover: linya sa taas at baba ===== */
+.header-content nav a::before,
+.header-content nav a::after {
   content: "";
   position: absolute;
-  left: 0; bottom: 0;
-  width: 0; height: 2px;
+  left: 0;
+  width: 0;
+  height: 1px;
   background: var(--cream);
   transition: width .3s ease;
 }
-nav a:hover::after { width: 100%; }
+.header-content nav a::before { top: 0; }
+.header-content nav a::after  { bottom: 0; left: auto; right: 0; }
+
+.header-content nav a:hover::before,
+.header-content nav a:hover::after { width: 100%; }
 
 /* ==========  HERO TEXT  ========== */
 .hero-text {
