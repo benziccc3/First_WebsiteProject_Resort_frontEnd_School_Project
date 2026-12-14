@@ -231,13 +231,18 @@ nav a:hover::after { width: 100%; }
 }
 
 
-/* ==========  manipis na navbar pag nag-scroll  ========== */
+/* ==========  manipis na navbar + animation  ========== */
 .header-content {
-  transition: background .4s ease, box-shadow .4s ease, height .3s ease;
+  height: 76px;                      /* sa pinakataas (picture 1) */
+  padding: 0 72px;
+  transition: height .4s ease, background .4s ease, box-shadow .4s ease;
 }
-.header-content.scrolled { height: 68px; }
+.header-content.scrolled { height: 52px; }   /* pag nag-scroll (picture 2) */
 
-.header-content .logo img { transition: height .1.5s ease; }
-.header-content.scrolled .logo img { height: 64px; }
+.header-content .logo img { height: 100px; transition: height .4s ease; }
+.header-content.scrolled .logo img { height: 65px; }
 
-section[id] { scroll-margin-top: 68px; }
+.header-content nav ul { gap: 2rem; }
+.header-content nav a { font-size: .7rem; letter-spacing: .06em; }
+
+section[id] { scroll-margin-top: 52px; }
