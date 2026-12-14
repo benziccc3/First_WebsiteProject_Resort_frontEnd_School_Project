@@ -229,3 +229,15 @@ nav a:hover::after { width: 100%; }
   transform: rotate(45deg);
   margin-top: -6px;
 }
+
+
+/* ==========  manipis na navbar pag nag-scroll  ========== */
+.header-content {
+  transition: background .4s ease, box-shadow .4s ease, height .3s ease;
+}
+.header-content.scrolled { height: 68px; }
+
+.header-content .logo img { transition: height .1.5s ease; }
+.header-content.scrolled .logo img { height: 64px; }
+
+section[id] { scroll-margin-top: 68px; }

@@ -51,9 +51,8 @@
   showSlide(0);
 
   /* navbar: lalabas ang kulay kapag nasa ilalim na ng header */
-  function onScroll() {
-    const limit = header.offsetHeight - navBar.offsetHeight;
-    navBar.classList.toggle('scrolled', window.scrollY >= limit);
+    function onScroll() {
+    navBar.classList.toggle('scrolled', window.scrollY >= 90);
   }
   window.addEventListener('scroll', onScroll);
   window.addEventListener('resize', onScroll);
