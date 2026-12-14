@@ -106,6 +106,10 @@ nav a {
 .header-content nav a:hover::before,
 .header-content nav a:hover::after { width: 100%; }
 
+/* naka-stay ang linya sa active na link */
+.header-content nav a.active::before,
+.header-content nav a.active::after { width: 100%; }
+
 /* ==========  HERO TEXT  ========== */
 .hero-text {
   position: relative;
@@ -253,3 +257,7 @@ nav a {
 .header-content nav a { font-size: .7rem; letter-spacing: .06em; }
 
 section[id] { scroll-margin-top: 52px; }
+
+
+
+

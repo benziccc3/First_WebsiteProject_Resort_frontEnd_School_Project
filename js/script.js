@@ -58,3 +58,64 @@
   window.addEventListener('resize', onScroll);
   onScroll();
 })();
+
+/* ==========  ACTIVE LINK sa navbar  ========== */
+(function () {
+  const links = Array.from(document.querySelectorAll('.header-content nav a'))
+    .filter(function (a) { return a.getAttribute('href') !== '#top'; });   // walang active ang Home
+
+  function setActive() {
+    let current = null;
+    let best = -Infinity;
+
+    links.forEach(function (a) {
+      const section = document.querySelector(a.getAttribute('href'));
+      if (!section) return;
+      const top = section.getBoundingClientRect().top;
+      if (top <= 120 && top > best) { best = top; current = a; }
+    });
+
+    // pag nasa pinakababa na, Contact ang active
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+      current = links.find(function (a) { return a.getAttribute('href') === '#contact'; });
+    }
+
+    links.forEach(function (a) { a.classList.toggle('active', a === current); });
+  }
+
+  window.addEventListener('scroll', setActive);
+  window.addEventListener('resize', setActive);
+  setActive();
+})();
+
+
+
+
+/* ==========  ACTIVE LINK sa navbar  ========== */
+(function () {
+  const links = Array.from(document.querySelectorAll('.header-content nav a'))
+    .filter(function (a) { return a.getAttribute('href') !== '#top'; });   // walang active ang Home
+
+  function setActive() {
+    let current = null;
+    let best = -Infinity;
+
+    links.forEach(function (a) {
+      const section = document.querySelector(a.getAttribute('href'));
+      if (!section) return;
+      const top = section.getBoundingClientRect().top;
+      if (top <= 120 && top > best) { best = top; current = a; }
+    });
+
+    // pag nasa pinakababa na, Contact ang active
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+      current = links.find(function (a) { return a.getAttribute('href') === '#contact'; });
+    }
+
+    links.forEach(function (a) { a.classList.toggle('active', a === current); });
+  }
+
+  window.addEventListener('scroll', setActive);
+  window.addEventListener('resize', setActive);
+  setActive();
+})();
