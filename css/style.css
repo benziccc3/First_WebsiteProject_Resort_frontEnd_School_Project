@@ -259,88 +259,71 @@ nav a {
 section[id] { scroll-margin-top: 52px; }
 
 /* ==========================================================
-   LOCATION: NAV BUTTON, MODAL, MAP + RESPONSIVE STATES
+   LOCATION: FLOATING BUTTON, MODAL, MAP + RESPONSIVE STATES
    ========================================================== */
 
 
-/* ---------- location button sa navigation ---------- */
-.nav-location {
-  display: flex;
-  align-items: center;
-}
-
-.nav-location-btn {
-  position: relative;
+/* ---------- floating location button (sticky, kanan-baba) ---------- */
+.location-fab {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom, 0px));
+  z-index: 900;                        /* mas mababa sa modal (1000), mas mataas sa nav (100) */
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: .45rem;
-
-  padding: .48rem .85rem;
-
-  border: 1px solid rgba(232, 220, 197, .75);
-  border-radius: 50px;
-
-  background: rgba(47, 42, 34, .16);
+  gap: .65rem;
+  padding: .42rem 1.15rem .42rem .42rem;
+  border: 1px solid rgba(232, 220, 197, .7);
+  border-radius: 999px;
+  background: var(--olive);
   color: var(--cream);
-
   font-family: inherit;
   font-size: .7rem;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: .06em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .12em;
   text-transform: uppercase;
-
   cursor: pointer;
-
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-
-  box-shadow: inset 0 1px 2px rgba(255,255,255,.08);
-
-  transition:
-    background .3s ease,
-    border-color .3s ease,
-    color .3s ease,
-    box-shadow .3s ease;
+  box-shadow: 0 10px 26px rgba(47, 42, 34, .35);
+  transition: background .3s ease, border-color .3s ease,
+              transform .3s ease, box-shadow .3s ease;
 }
 
-/* Location icon */
-.nav-location-btn > svg {
-  width: 14px;
-  height: 14px;
+/* singsing na lumalaki at nawawala (tibok) - animation nasa animation.css */
+.location-fab__pulse {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--olive);
+  pointer-events: none;
+}
+
+/* bilog na may pin icon */
+.location-fab__icon {
+  display: grid;
   flex: none;
-}
-
-/* Dropdown arrow */
-.nav-location-btn .nav-location-chevron {
-  width: 11px;
-  height: 11px;
-  transition: transform .3s ease;
-}
-
-/* Hover effect */
-.nav-location-btn:hover {
-  background: rgba(232, 220, 197, .18);
-  border-color: var(--cream);
-  box-shadow: 0 4px 14px rgba(0,0,0,.15);
-}
-
-/* Dropdown open */
-.nav-location-btn.is-open {
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   background: var(--cream);
+  color: var(--walnut);
+}
+.location-fab__icon svg { width: 20px; height: 20px; }
+
+.location-fab:hover {
+  background: var(--walnut);
   border-color: var(--cream);
-  color: var(--olive);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(47, 42, 34, .4);
 }
+.location-fab:hover .location-fab__pulse { background: var(--walnut); }
+.location-fab:active { transform: translateY(0); }
 
-.nav-location-btn:hover .nav-location-chevron,
-.nav-location-btn.is-open .nav-location-chevron {
-  transform: rotate(180deg);
-}
-
-/* Keyboard focus */
-.nav-location-btn:focus-visible {
-  outline: 2px solid var(--cream);
+.location-fab:focus-visible {
+  outline: 2px solid var(--walnut);
   outline-offset: 4px;
 }
 
@@ -358,6 +341,14 @@ section[id] { scroll-margin-top: 52px; }
   transition: opacity .3s ease, visibility .3s ease;
 }
 .location-modal.is-open { visibility: visible; opacity: 1; }
+
+/* FIX: kapag sarado ang modal, walang dapat nakukuhang mouse/touch sa loob niya.
+   Kailangan ito dahil ang 3D map ay may "visibility: visible" (.is-3d), kaya
+   lumalabas pa rin ito at humaharang sa hover/cursor kahit sarado na ang modal. */
+.location-modal:not(.is-open),
+.location-modal:not(.is-open) * {
+  pointer-events: none !important;
+}
 
 body.location-open { overflow: hidden; }
 
@@ -1091,7 +1082,6 @@ body.location-open { overflow: hidden; }
 @media (max-width: 1180px) {
   .header-content { padding: 0 32px; }
   .header-content nav ul { gap: 1.15rem; }
-  .nav-location-btn { gap: .35rem; }
 }
 
 @media (max-width: 900px) {
@@ -1108,8 +1098,7 @@ body.location-open { overflow: hidden; }
   }
   .header-content nav::-webkit-scrollbar { display: none; }
   .header-content nav ul { gap: .9rem; padding: 4px 2px; }
-  .header-content nav a,
-  .nav-location-btn {
+  .header-content nav a {
     font-size: .62rem;
     letter-spacing: .05em;
     white-space: nowrap;
@@ -1138,11 +1127,11 @@ body.location-open { overflow: hidden; }
   .header-content .logo img { height: 60px; }
   .header-content.scrolled .logo img { height: 46px; }
   .header-content nav ul { gap: .72rem; }
-  .header-content nav a,
-  .nav-location-btn { font-size: .56rem; }
-  .nav-location { order: -1; }
-  .nav-location-label { display: none; }
-  .nav-location-btn { gap: .3rem; }
+  .header-content nav a { font-size: .56rem; }
+
+  /* floating location button: bilog na lang sa phone */
+  .location-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: .36rem; gap: 0; }
+  .location-fab__label { display: none; }
 
   .location-modal { padding: 0; align-items: stretch; }
   .location-modal__dialog {
@@ -1185,8 +1174,7 @@ body.location-open { overflow: hidden; }
   .location-modal__dialog,
   .location-map,
   .location-modal__close,
-  .nav-location-btn,
-  .nav-location-btn .nav-location-chevron,
+  .location-fab,
   .map-style-switch__btn,
   .location-map__retry,
   .location-map__spinner,
@@ -1198,7 +1186,3 @@ body.location-open { overflow: hidden; }
     animation: none;
   }
 }
-
-
-
-

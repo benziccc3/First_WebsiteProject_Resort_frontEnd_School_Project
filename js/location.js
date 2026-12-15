@@ -848,10 +848,25 @@
     );
   }
 
+  /* BAGO: itigil ang GPS tracking at ang nakabinbing route request */
+  function stopWatching() {
+    if (watchId !== null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchId);
+    }
+    watchId = null;
+    if (routeController) {
+      routeController.abort();
+      routeController = null;
+    }
+  }
+
   function onFirstFix(position) {
     setGpsLoading(false);
     setGpsLabel('Update My GPS');
     if (!map) return;
+
+    /* BAGO: kung isinara na ang modal habang naghihintay ng GPS, huwag nang mag-watch */
+    if (!isOpen) return;
 
     const fix = applyFix(position);
     map.setView([fix.lat, fix.lng], 14);
@@ -952,6 +967,9 @@
     document.body.classList.remove('location-open');
     openBtn.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
+
+    /* BAGO: itigil ang GPS tracking at OSRM requests pagsara ng modal */
+    stopWatching();
 
     if (lastFocused && typeof lastFocused.focus === 'function') {
       lastFocused.focus();
