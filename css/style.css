@@ -114,7 +114,7 @@ nav a {
 .hero-text {
   position: relative;
   z-index: 2;
-  max-width: 760px;
+  max-width: 850px;
   padding: 0 4% 0 10%;            /* may espasyo sa kaliwa para sa dots */
   color: var(--cream);
 }
@@ -131,6 +131,7 @@ nav a {
   font-size: clamp(2.2rem, 4vw, 4.5rem);
   line-height: 1.15;
   color: #fff;
+  text-wrap: balance;      /* ← idagdag ito */
 }
 
 
@@ -239,6 +240,35 @@ nav a {
   border-bottom: 1.5px solid var(--cream);
   transform: rotate(45deg);
   margin-top: -6px;
+}
+
+
+/* ==========  INQUIRE NOW sa dulo ng navbar  ========== */
+.header-content nav ul { align-items: center; }
+.header-content nav a.nav-inquire {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .45rem .75rem;
+  border-radius: 7px;
+  background: var(--cream);
+  color: var(--text);
+  white-space: nowrap;
+  transition: background .3s ease, color .3s ease;
+}
+.header-content nav a.nav-inquire { text-transform: none; }
+.header-content nav a.nav-inquire { left: 45px; }
+.header-content nav a.nav-inquire { font-size: .65rem; }
+.header-content nav a.nav-inquire:hover { background: var(--walnut); color: var(--cream); }
+/* walang linya sa taas at baba ang Inquire button */
+.header-content nav a.nav-inquire::before,
+.header-content nav a.nav-inquire::after { content: none; }
+
+/* ==========  FOLLOW US button (itsura muna)  ========== */
+.hero-buttons button.btn { font-family: inherit; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .header-content nav a.nav-inquire { padding: .25rem .6rem; }
 }
 
 
@@ -1185,3 +1215,4 @@ body.location-open { overflow: hidden; }
     animation: none;
   }
 }
+
