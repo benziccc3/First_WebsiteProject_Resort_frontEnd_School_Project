@@ -276,7 +276,7 @@ nav a {
   border-color: transparent;
   font-size: 1rem;
 }
-.header-content:not(.scrolled) nav a.nav-inquire:hover { background: var(--walnut); }
+.header-content:not(.scrolled) nav a.nav-inquire:hover { background: var(--olive); }
 /* walang linya sa taas at baba ang Inquire button */
 .header-content nav a.nav-inquire::before,
 .header-content nav a.nav-inquire::after { content: none; }
