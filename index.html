@@ -283,34 +283,45 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
 
 
 
- <h3>FAQ's</h3>
+<!-- ======================================================================== -->
+<!--=========== LOGO MARQUEE SECTION (sa baba ng Location/Footnote) =========-->
+<!-- ======================================================================== -->
+<section class="logo-marquee-section">
+  <div class="marquee-wrapper">
+    <div class="marquee-track">
+      
+      <!-- ===== SET 1 (12 Logos) ===== -->
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo1.png" alt="Logo 1"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo2.png" alt="Logo 2"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo3.png" alt="Logo 3"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo4.png" alt="Logo 4"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo5.png" alt="Logo 5"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo6.png" alt="Logo 6"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo7.png" alt="Logo 7"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo8.png" alt="Logo 8"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo9.png" alt="Logo 9"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo10.png" alt="Logo 10"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo11.png" alt="Logo 11"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo12.png" alt="Logo 12"></a>
 
-          <h2>Frequently Asked Questions</h2>
+      <!-- ===== SET 2 (Kopya ng Set 1 — para walang butas sa loop) ===== -->
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo1.png" alt="Logo 1"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo2.png" alt="Logo 2"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo3.png" alt="Logo 3"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo4.png" alt="Logo 4"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo5.png" alt="Logo 5"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo6.png" alt="Logo 6"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo7.png" alt="Logo 7"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo8.png" alt="Logo 8"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo9.png" alt="Logo 9"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo10.png" alt="Logo 10"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo11.png" alt="Logo 11"></a>
+      <a href="#" target="_blank" class="logo-item"><img src="images/logos/logo12.png" alt="Logo 12"></a>
 
-          <details>
-            <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
-            <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
-          </details>
-
-          <details>
-            <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
-            <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
-          </details>
-
-          <details>
-            <summary>Are pets allowed?</summary>
-            <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
-          </details>
-
-          <details>
-            <summary>Is the pool open for both kids and adults? How deep is it?</summary>
-            <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
-          </details>
-
-          <details>
-            <summary>What time is check-in and check-out for overnight stay?</summary>
-            <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
-          </details>
+    </div>
+  </div>
+  <p class="marquee-label">Our Community / Followed Pages</p>
+</section>
 
 
 
@@ -320,7 +331,57 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
 
 
 
+<!-- ========== Reservation Inquiry form input the fullname,email,,e,ber, e.g    --- for java script --- ==========-->
 
+        <section id="inquiry">
+          <h2>Reservation Inquiry</h2>
+
+          <form id="inquiry-form" novalidate>
+
+            <div class="form-group">
+              <label for="inq-name">Full Name</label>
+              <input type="text" id="inq-name" name="name" placeholder="Your Full Name" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-email">Email</label>
+              <input type="email" id="inq-email" name="email" placeholder="Your Email Address" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-phone">Mobile Number</label>
+              <input type="tel" id="inq-phone" name="phone" placeholder="Enter your 11-digit number" inputmode="numeric" maxlength="13" autocomplete="tel">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-room">Room or Cottage</label>
+              <select id="inq-room" name="room">
+                <option value="">Select room or cottage</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="inq-guests">Number of Guests</label>
+              <input type="number" id="inq-guests" name="guests" min="1" placeholder="2">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-date">Check-in Date</label>
+              <input type="date" id="inq-date" name="date">
+            </div>
+
+            <div class="form-group">
+              <label for="inq-message">Message (optional)</label>
+              <textarea id="inq-message" name="message" rows="4" placeholder="Anything we should know?"></textarea>
+            </div>
+
+            <p id="inquiry-estimate"></p>
+
+            <button type="submit">Send Inquiry</button>
+            <p id="inquiry-status" class="form-status" role="status"></p>
+
+          </form>
+        </section>
 
 
 
@@ -340,13 +401,13 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
           <h3>About us</h3>
           <img src="image_V2/about_picture_TDZ/About_picture.png" alt="About us" width="100">
           <img src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png" alt="About us" width="100">
-          <p>Terraza de Sukol Resort, established in 2023, offers guests a place to relax and enjoy<br>
-             the stunning panoramic view of Taal Lake and Volcano. What was once a bukuhan has become<br>
-             a resort where visitors can take a break from their daily routines and appreciate the <br>
-             beauty of nature.<br><br>With its swimming pools and scenic surroundings, Terraza de Sukol Resort<br>
-             provides a place to spend quality time with family and friends. Whether you're looking for a <br>
-             relaxing day or a place to create memorable moments, the resort welcomes you to enjoy a refreshing<br>
-             experience with a beautiful view.</p>
+          <p>
+
+Established in 2023, ( Terraza de Sukol Resort ) offers guests a place to relax and enjoy the stunning panoramic views of Taal Lake and Volcano. What was once a bukuhan has transformed into a welcoming destination where visitors can take a break from their daily routines and appreciate the beauty of nature.
+
+With its swimming pools and scenic surroundings, Terraza de Sukol Resort provides an ideal setting for spending quality time with family and friends. Beyond relaxation, the resort also offers a beautiful venue for gatherings, celebrations, and special occasions, bringing people together to create meaningful memories.
+
+Whether it's a peaceful getaway, a memorable celebration, or a special gathering, Terraza de Sukol Resort welcomes every guest to enjoy a refreshing experience surrounded by nature and beautiful views.</p>
 
          
 
@@ -440,57 +501,34 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
         </section>
 
 
-<!-- ========== Reservation Inquiry form input the fullname,email,,e,ber, e.g    --- for java script --- ==========-->
+<h3>FAQ's</h3>
 
-        <section id="inquiry">
-          <h2>Reservation Inquiry</h2>
+          <h2>Frequently Asked Questions</h2>
 
-          <form id="inquiry-form" novalidate>
+          <details>
+            <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
+            <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
+          </details>
 
-            <div class="form-group">
-              <label for="inq-name">Full Name</label>
-              <input type="text" id="inq-name" name="name" placeholder="Your Full Name" autocomplete="name">
-            </div>
+          <details>
+            <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
+            <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
+          </details>
 
-            <div class="form-group">
-              <label for="inq-email">Email</label>
-              <input type="email" id="inq-email" name="email" placeholder="Your Email Address" autocomplete="email">
-            </div>
+          <details>
+            <summary>Are pets allowed?</summary>
+            <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
+          </details>
 
-            <div class="form-group">
-              <label for="inq-phone">Mobile Number</label>
-              <input type="tel" id="inq-phone" name="phone" placeholder="Enter your 11-digit number" inputmode="numeric" maxlength="13" autocomplete="tel">
-            </div>
+          <details>
+            <summary>Is the pool open for both kids and adults? How deep is it?</summary>
+            <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
+          </details>
 
-            <div class="form-group">
-              <label for="inq-room">Room or Cottage</label>
-              <select id="inq-room" name="room">
-                <option value="">Select room or cottage</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="inq-guests">Number of Guests</label>
-              <input type="number" id="inq-guests" name="guests" min="1" placeholder="2">
-            </div>
-
-            <div class="form-group">
-              <label for="inq-date">Check-in Date</label>
-              <input type="date" id="inq-date" name="date">
-            </div>
-
-            <div class="form-group">
-              <label for="inq-message">Message (optional)</label>
-              <textarea id="inq-message" name="message" rows="4" placeholder="Anything we should know?"></textarea>
-            </div>
-
-            <p id="inquiry-estimate"></p>
-
-            <button type="submit">Send Inquiry</button>
-            <p id="inquiry-status" class="form-status" role="status"></p>
-
-          </form>
-        </section>
+          <details>
+            <summary>What time is check-in and check-out for overnight stay?</summary>
+            <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
+          </details>
 
 
        
