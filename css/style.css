@@ -249,17 +249,34 @@ nav a {
   display: inline-flex;
   align-items: center;
   gap: .35rem;
+  left: 45px;                          /* pwesto pakanan */
   padding: .45rem .75rem;
-  border-radius: 7px;
+  border: 1px solid var(--cream);
+  border-radius: 12px;
+  background: transparent;             /* transparent habang nasa header */
+  color: var(--cream);
+  font-size: .65rem;
+  text-transform: none;
+  white-space: nowrap;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+/* pagbaba: may background na */
+.header-content.scrolled nav a.nav-inquire {
   background: var(--cream);
   color: var(--text);
-  white-space: nowrap;
-  transition: background .3s ease, color .3s ease;
 }
-.header-content nav a.nav-inquire { text-transform: none; }
-.header-content nav a.nav-inquire { left: 45px; }
-.header-content nav a.nav-inquire { font-size: .65rem; }
-.header-content nav a.nav-inquire:hover { background: var(--walnut); color: var(--cream); }
+.header-content nav a.nav-inquire:hover,
+.header-content.scrolled nav a.nav-inquire:hover {
+  background: var(--walnut);
+  border-color: var(--walnut);
+  color: var(--cream);
+}
+/* sa header lang: walang guhit at mas malaki ang letra */
+.header-content:not(.scrolled) nav a.nav-inquire {
+  border-color: transparent;
+  font-size: 1rem;
+}
+.header-content:not(.scrolled) nav a.nav-inquire:hover { background: var(--walnut); }
 /* walang linya sa taas at baba ang Inquire button */
 .header-content nav a.nav-inquire::before,
 .header-content nav a.nav-inquire::after { content: none; }
@@ -1216,3 +1233,5 @@ body.location-open { overflow: hidden; }
   }
 }
 
+/* para walang scrollbar na pahalang dahil sa malalaking picture */
+main img { max-width: 100%; height: auto; }
