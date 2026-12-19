@@ -119,3 +119,135 @@
   window.addEventListener('resize', setActive);
   setActive();
 })();
+
+
+
+/* ==========================================================
+   LOGO MARQUEE: Smooth Slow on Hover (No Jump/Reset)
+   ========================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const track = document.querySelector(".marquee-track");
+  const wrapper = document.querySelector(".marquee-wrapper");
+
+  if (!track || !wrapper) return;
+
+  // >>> PALITAN ANG DALAWANG BILIS NA ITO KUNG GUSTO <<<
+  const NORMAL_SPEED = 76;   // normal (segundo)
+  const HOVER_SPEED  = 240;  // hover (mas mataas = mas mabagal)
+
+  // Alisin ang CSS animation para JS lang ang may kontrol
+  track.style.animation = "none";
+
+  // Kunin ang kabuuang lapad ng isang group (kalahati ng track)
+  const totalWidth = () => track.scrollWidth / 2;
+
+  // Gumawa ng bagong animation mula sa kasalukuyang progress
+  let anim = null;
+  let currentProgress = 0; // 0 to 1 (kung saan na sa loop)
+
+  function play(remainingDuration) {
+    // Itigil ang lumang animation (pero naka-save na ang progress)
+    if (anim) anim.cancel();
+
+    const width = totalWidth();
+    const startX = -currentProgress * width;
+
+    // Keyframes: mula sa kasalukuyang posisyon hanggang dulo ng isang loop
+    anim = track.animate(
+      [
+        { transform: `translate3d(${startX}px, 0, 0)` },
+        { transform: `translate3d(-${width}px, 0, 0)` }
+      ],
+      {
+        duration: remainingDuration * 1000,
+        easing: "linear",
+        fill: "forwards"
+      }
+    );
+
+    // Kapag natapos ang loop, ulitin mula 0 (seamless dahil 2 groups)
+    anim.onfinish = () => {
+      currentProgress = 0;
+      play(NORMAL_SPEED * (isHover ? HOVER_SPEED / NORMAL_SPEED : 1));
+    };
+  }
+
+  let isHover = false;
+
+  // Simulan sa normal speed
+  currentProgress = 0;
+  play(NORMAL_SPEED);
+
+  // Kapag hover: i-save ang progress, tapos magpatuloy sa mas mabagal na bilis
+  wrapper.addEventListener("mouseenter", () => {
+    if (isHover) return;
+    isHover = true;
+
+    // Kunin ang kasalukuyang progress mula sa animation
+    if (anim && anim.currentTime !== null) {
+      const elapsed = anim.currentTime / 1000; // seconds
+      const duration = anim.effect.getTiming().duration / 1000;
+      const ratio = Math.min(elapsed / duration, 1);
+      // Dahil ang animation ay mula startX papuntang -width, i-convert sa progress
+      currentProgress = currentProgress + ratio * (1 - currentProgress);
+    }
+
+    // Itigil, tapos magpatuloy sa HOVER_SPEED mula sa kasalukuyang posisyon
+    if (anim) anim.cancel();
+    const width = totalWidth();
+    const startX = -currentProgress * width;
+    const remaining = (1 - currentProgress) * HOVER_SPEED;
+
+    anim = track.animate(
+      [
+        { transform: `translate3d(${startX}px, 0, 0)` },
+        { transform: `translate3d(-${width}px, 0, 0)` }
+      ],
+      {
+        duration: remaining * 1000,
+        easing: "linear",
+        fill: "forwards"
+      }
+    );
+
+    anim.onfinish = () => {
+      currentProgress = 0;
+      play(HOVER_SPEED);
+    };
+  });
+
+  // Kapag tinanggal ang cursor: ituloy sa NORMAL_SPEED mula sa kasalukuyang posisyon
+  wrapper.addEventListener("mouseleave", () => {
+    if (!isHover) return;
+    isHover = false;
+
+    if (anim && anim.currentTime !== null) {
+      const elapsed = anim.currentTime / 1000;
+      const duration = anim.effect.getTiming().duration / 1000;
+      const ratio = Math.min(elapsed / duration, 1);
+      currentProgress = currentProgress + ratio * (1 - currentProgress);
+    }
+
+    if (anim) anim.cancel();
+    const width = totalWidth();
+    const startX = -currentProgress * width;
+    const remaining = (1 - currentProgress) * NORMAL_SPEED;
+
+    anim = track.animate(
+      [
+        { transform: `translate3d(${startX}px, 0, 0)` },
+        { transform: `translate3d(-${width}px, 0, 0)` }
+      ],
+      {
+        duration: remaining * 1000,
+        easing: "linear",
+        fill: "forwards"
+      }
+    );
+
+    anim.onfinish = () => {
+      currentProgress = 0;
+      play(NORMAL_SPEED);
+    };
+  });
+});
