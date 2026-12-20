@@ -1240,10 +1240,10 @@ main img { max-width: 100%; height: auto; }
 
 
 /* ==========================================================
-   LOGO MARQUEE SECTION (Smooth Slow on Hover - No Jump)
+   LOGO MARQUEE SECTION (Full Original Color + Hover Brightness)
    ========================================================== */
 .logo-marquee-section {
-  background: var(--card); /* #FFFDF9 */
+  background: var(--card);
   padding: 36px 0 28px;
   text-align: center;
   border-top: 1px solid rgba(75, 81, 54, .10);
@@ -1260,7 +1260,7 @@ main img { max-width: 100%; height: auto; }
   display: flex;
 }
 
-/* Soft fade sa magkabilang gilid (Beeline/Dropbox style) */
+/* Soft fade sa magkabilang gilid */
 .marquee-wrapper::before,
 .marquee-wrapper::after {
   content: "";
@@ -1285,19 +1285,17 @@ main img { max-width: 100%; height: auto; }
   display: flex;
   align-items: center;
   width: max-content;
-  /* Default speed (76s). Ang JS ang magbabago nito kapag hover para walang jump */
   animation: logoScrollLeft 76s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   transform: translateZ(0);
 }
 
-/* Dalawang eksaktong magkaparehong grupo (huwag aalisin para seamless loop) */
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: 90px;            /* >>> DISTANSYA NG BAWAT LOGO <<< */
-  padding-right: 90px;  /* >>> DAPAT EKSAKTONG KAPAREHO NG GAP <<< */
+  gap: 90px;
+  padding-right: 90px;
   flex-shrink: 0;
 }
 
@@ -1306,15 +1304,15 @@ main img { max-width: 100%; height: auto; }
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 120px;         /* >>> FIXED WIDTH NG BAWAT SLOT NG LOGO <<< */
-  height: 60px;         /* >>> TAAS NG SLOT <<< */
+  width: 120px;
+  height: 60px;
   text-decoration: none;
 }
 
-/* Default: Gray / Black & White, transparent, steady (walang border/shadow) */
+/* DEFAULT: Full original color na agad, transparent, steady */
 .logo-item img {
-  max-height: 54px;     /* >>> MAX TAAS NG LOGO <<< */
-  max-width: 120px;     /* >>> MAX LAPAD NG LOGO <<< */
+  max-height: 54px;
+  max-width: 120px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -1322,26 +1320,25 @@ main img { max-width: 100%; height: auto; }
   border: none;
   border-radius: 0;
   box-shadow: none;
-  filter: grayscale(100%) contrast(1.35) brightness(0.78); /* >>> DEFAULT NA KULAY <<< */
-  opacity: .80;
+  filter: none;
+  opacity: .90;
   display: block;
-  transition: filter .45s ease, opacity .45s ease;
+  transition: filter .4s ease, opacity .4s ease;
 }
 
-/* HOVER: color reveal + brightness lang, WALANG galaw/shadow/border */
+/* HOVER: bahagyang liliwanag, WALANG galaw/shadow/border */
 .logo-item:hover img {
-  filter: grayscale(0%) contrast(1) brightness(1);
+  filter: brightness(1.08) saturate(1.08);
   opacity: 1;
 }
 
 .logo-item:focus-visible img {
   outline: 2px solid var(--walnut);
   outline-offset: 4px;
-  filter: grayscale(0%) contrast(1) brightness(1);
+  filter: brightness(1.08) saturate(1.08);
   opacity: 1;
 }
 
-/* Label sa ibaba ng carousel */
 .marquee-label {
   margin: 18px 0 0;
   color: rgba(47, 42, 34, .48);
@@ -1351,13 +1348,11 @@ main img { max-width: 100%; height: auto; }
   text-transform: uppercase;
 }
 
-/* Keyframes para sa seamless loop (huwag galawin) */
 @keyframes logoScrollLeft {
   0%   { transform: translate3d(0, 0, 0); }
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* ===== RESPONSIVE (Tablet) ===== */
 @media (max-width: 900px) {
   .marquee-wrapper::before,
   .marquee-wrapper::after { width: 80px; }
@@ -1367,7 +1362,6 @@ main img { max-width: 100%; height: auto; }
   .marquee-track { animation-duration: 60s; }
 }
 
-/* ===== RESPONSIVE (Phone) ===== */
 @media (max-width: 560px) {
   .logo-marquee-section { padding: 24px 0 18px; }
   .marquee-wrapper::before,
@@ -1379,7 +1373,6 @@ main img { max-width: 100%; height: auto; }
   .marquee-label { font-size: .54rem; letter-spacing: .2em; }
 }
 
-/* Accessibility: kung naka-reduce motion ang user */
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
