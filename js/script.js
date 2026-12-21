@@ -251,3 +251,49 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 });
+
+
+
+
+
+
+/* ===== ABOUT US: lilitaw kapag na-scroll ===== */
+(function () {
+  const about = document.querySelector('.ab');
+  if (!about || !('IntersectionObserver' in window)) return;
+  about.classList.add('ab-anim');
+
+  const watcher = new IntersectionObserver(function (entries) {
+    let order = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (order++ * 0.15) + 's';   // sunod-sunod
+      e.target.classList.add('show');
+      watcher.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+
+  about.querySelectorAll('.ab-rv').forEach(function (el) { watcher.observe(el); });
+})();
+
+
+
+
+/* ===== ROOMS: lilitaw habang nag-i-scroll ===== */
+(function () {
+  const rooms = document.querySelector('.rc');
+  if (!rooms || !('IntersectionObserver' in window)) return;
+  rooms.classList.add('rc-anim');
+
+  const watcher = new IntersectionObserver(function (entries) {
+    let order = 0;
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.transitionDelay = (order++ * 0.18) + 's';
+      e.target.classList.add('show');
+      watcher.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -10% 0px' });
+
+  rooms.querySelectorAll('.rc-rv').forEach(function (el) { watcher.observe(el); });
+})();
