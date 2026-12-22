@@ -297,3 +297,83 @@ document.addEventListener("DOMContentLoaded", () => {
 
   rooms.querySelectorAll('.rc-rv').forEach(function (el) { watcher.observe(el); });
 })();
+
+
+
+
+/* ===== REVIEW POP-UP ===== */
+(function () {
+  const FIRST_DELAY = 40000;   // 40 segundo bago lumabas ang una (palitan ng 3000 para mabilis i-test)
+  const GAP_DELAY   = 40000;   // 40 segundo bago ang susunod
+
+  // >>> ILAGAY DITO ANG MISMONG LINK NG BAWAT REVIEW SA GOOGLE MAPS <<<
+  const FALLBACK = 'https://www.google.com/maps/place/Terraza+De+Sukol/';
+  const reviews = [
+    { name: 'Amaley Chavez',   date: '2026-09-22',
+      text: 'Our wedding was held here last June 8, 2026, was perfect. The view, how the management entertained us as we have stayed 3d2n. Napakadaling kausap ng OM as well as the other staff. Looking forward to holding again our future occasions.',
+      link: 'https://maps.app.goo.gl/2N24717Zv9CDhdYY7' },
+    { name: 'Rodirico Williams', date: '2024-12-22',
+      text: 'A place out of the busy Manila traffic. Spectacular view of Mount Taal...breathtaking scenery of the batangas area. A place so good and quiet. You\u2019ll get a good nights rest only the crickets and the bamboo trees that are rustling by the wind will be your only noise.',
+      link: 'https://maps.app.goo.gl/YNvJm9DmarDG3Ly99' },
+    { name: 'Doods Dayto',     date: '2024-12-22',
+      text: 'Excellent view. Place has a beautiful infinity pool with great Taal lake and volcano view. Lush greenery and mini forest at the back. Well developed with many options for activity. With day tour options. Great for staycation and family outing!',
+      link: 'https://maps.app.goo.gl/xkuqJ9EFA45ZJDsk8' }
+  ];
+
+
+// kinukwenta ang "ilang araw/buwan/taon na"
+function timeAgo(dateStr) {
+  const then = new Date(dateStr), now = new Date();
+  let months = (now.getFullYear() - then.getFullYear()) * 12 + (now.getMonth() - then.getMonth());
+  if (now.getDate() < then.getDate()) months--;
+  if (months >= 12) { const y = Math.floor(months / 12); return y === 1 ? 'a year ago' : y + ' years ago'; }
+  if (months >= 1) return months === 1 ? 'a month ago' : months + ' months ago';
+  const days = Math.floor((now - then) / 86400000);
+  if (days >= 7) { const w = Math.floor(days / 7); return w === 1 ? 'a week ago' : w + ' weeks ago'; }
+  return days <= 0 ? 'today' : (days === 1 ? 'yesterday' : days + ' days ago');
+}
+
+
+  const pop = document.getElementById('rv-pop');
+  if (!pop) return;
+  const closeBtn = document.getElementById('rv-close');
+  const ring = pop.querySelector('.rv-ring-fg');
+  const KEY = 'tds-review-dismissed';
+
+  try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+
+  let index = 0;
+  let timer = null;
+
+  function schedule(ms) {
+    clearTimeout(timer);
+    timer = setTimeout(show, ms);
+  }
+
+  function show() {
+    const r = reviews[index];
+    document.getElementById('rv-name').textContent = r.name;
+    document.getElementById('rv-time').textContent = timeAgo(r.date);
+    document.getElementById('rv-text').textContent = '\u201C' + r.text + '\u201D';
+    document.getElementById('rv-more').href = r.link;
+    pop.classList.add('show');
+  }
+
+  function hide() { pop.classList.remove('show'); }
+
+  // natapos ang 5 segundo: itago, tapos 40 segundo ulit para sa susunod
+  ring.addEventListener('animationend', function () {
+    hide();
+    index = (index + 1) % reviews.length;
+    schedule(GAP_DELAY);
+  });
+
+  // pinindot ang X: hindi na lalabas ulit
+  closeBtn.addEventListener('click', function () {
+    clearTimeout(timer);
+    hide();
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  });
+
+  schedule(FIRST_DELAY);
+})();
