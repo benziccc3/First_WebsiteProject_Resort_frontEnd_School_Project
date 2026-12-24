@@ -1411,6 +1411,7 @@ main img { max-width: 100%; height: auto; }
   font: italic .85rem/1.5 'Barlow', 'Segoe UI', sans-serif;
   display: -webkit-box;
   -webkit-line-clamp: 6;              /* hanggang 6 linya */
+   line-clamp: 6;          /* remove the error of the  ( -webkit-line-clamp: 6;)       */
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
