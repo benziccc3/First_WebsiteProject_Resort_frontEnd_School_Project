@@ -377,3 +377,118 @@ function timeAgo(dateStr) {
 
   schedule(FIRST_DELAY);
 })();
+
+
+
+
+/* ===== GALLERY: 3D coverflow ===== */
+(function () {
+  const gallery = document.querySelector('.gl');
+  if (!gallery) return;
+
+  const DELAY = 4000;   // bilis ng auto-slide (milliseconds)
+  const G = 'image/gallery_navigstionVar/';
+  const R = 'image_V2/Cottages_Picture/overnight_stay_packages/';
+
+  // >>> DITO KA MAGDADAGDAG NG PICTURE. Ang unang picture ang cover ng card. <<<
+  const categories = [
+    { name: 'Weddings', text: 'Say “I do” with Taal as your backdrop.',
+      photos: [G + 'picctree.jpg'] },
+    { name: 'Birthdays', text: 'Celebrate another year with family and friends.',
+      photos: [G + 'piiiiic01.jpg'] },
+    { name: 'Sunset View', text: 'Golden hour over the lake.',
+      photos: [G + 'home_02.jpg'] },
+    { name: 'Infinity Pool', text: 'Swim with a view of the volcano.',
+      photos: [G + 'piccc01.jpg', G + 'picc4.jpg', G + 'Picture.jpg'] },
+    { name: 'Rooms', text: 'Comfortable stays for every group size.',
+      photos: [R + 'family_room.png', R + 'group_room.png', R + 'couple_room.png'] },
+    { name: 'Reunions & Gatherings', text: 'Room for the whole barkada and family.',
+      photos: [G + 'picctree.jpg', G + 'piiiiic01.jpg'] }
+  ];
+
+  const track = gallery.querySelector('.gl-track');
+  const modal = document.querySelector('.gl-modal');
+  const grid = modal.querySelector('.gl-grid');
+  let current = 0, timer = null;
+
+  const cards = categories.map(function (c, i) {
+    const card = document.createElement('article');
+    card.className = 'gl-card';
+    card.innerHTML = '<img src="' + c.photos[0] + '" alt="' + c.name + '">' +
+      '<h3>' + c.name + '</h3><p>' + c.text + '</p>' +
+      '<button type="button" class="gl-btn">View Gallery</button>';
+    card.addEventListener('click', function (e) {
+      if (i !== current) { go(i); return; }          // gilid: igitna muna
+      if (e.target.closest('.gl-btn')) open(c);
+    });
+    track.appendChild(card);
+    return card;
+  });
+
+  function render() {
+    const n = cards.length;
+    const step = Math.min(370, window.innerWidth * 0.7);
+    cards.forEach(function (card, i) {
+      let d = (i - current + n) % n;
+      if (d > n / 2) d -= n;                          // para paikot (loop)
+      const far = Math.abs(d);
+      card.style.transform = 'translateX(' + d * step + 'px) translateZ(' + (far ? -60 : 0) +
+        'px) rotateY(' + (-Math.sign(d) * 35) + 'deg)';
+      card.style.opacity = far > 1 ? 0 : 1;
+      card.style.filter = far ? 'brightness(.8)' : 'none';
+      card.style.zIndex = 10 - far;
+      card.style.pointerEvents = far > 1 ? 'none' : 'auto';
+      card.inert = far > 1;
+      card.querySelector('.gl-btn').tabIndex = far ? -1 : 0;
+    });
+  }
+
+  function go(i) {
+    current = (i + cards.length) % cards.length;
+    render();
+    play();
+  }
+
+  function stop() { clearInterval(timer); }
+  function play() {
+    stop();
+    if (!modal.hidden || gallery.matches(':hover') ||
+        matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    timer = setInterval(function () { go(current + 1); }, DELAY);
+  }
+
+    function open(c) {
+    window.location.href = 'gallery.html#' + encodeURIComponent(c.name);
+  }
+
+  gallery.querySelector('.gl-prev').addEventListener('click', function () { go(current - 1); });
+  gallery.querySelector('.gl-next').addEventListener('click', function () { go(current + 1); });
+  gallery.addEventListener('mouseenter', stop);
+  gallery.addEventListener('mouseleave', play);
+  modal.querySelector('.gl-close').addEventListener('click', function () { modal.hidden = true; play(); });
+
+  // swipe sa phone
+  let startX = 0;
+  track.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', function (e) {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+  });
+
+  window.addEventListener('resize', render);
+  render();
+  play();
+})();
+
+/* ===== GALLERY TITLE: lilitaw pag na-scroll ===== */
+(function () {
+  const gl = document.querySelector('.gl');
+  if (!gl || !('IntersectionObserver' in window)) return;
+  gl.classList.add('gl-anim');
+
+  new IntersectionObserver(function (entries, watcher) {
+    if (!entries[0].isIntersecting) return;
+    gl.classList.add('show');
+    watcher.disconnect();
+  }, { threshold: 0.3 }).observe(gl);
+})();
