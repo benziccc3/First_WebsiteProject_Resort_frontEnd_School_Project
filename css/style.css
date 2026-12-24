@@ -168,8 +168,6 @@ nav a {
 .btn i { font-size: .95rem; }     /* ← bago, idikit sa ilalim ng .btn */
 
 
-
-
 .btn-primary { background: var(--cream); color: var(--text); }
 .btn-primary:hover { background: var(--walnut); border-color: var(--walnut); color: var(--cream); }
 .btn-outline { background: transparent; color: var(--cream); }
@@ -283,10 +281,6 @@ nav a {
 
 /* ==========  FOLLOW US button (itsura muna)  ========== */
 .hero-buttons button.btn { font-family: inherit; cursor: pointer; }
-
-@media (max-width: 900px) {
-  .header-content nav a.nav-inquire { padding: .25rem .6rem; }
-}
 
 
 /* ==========  manipis na navbar + animation  ========== */
@@ -1125,118 +1119,9 @@ body.location-open { overflow: hidden; }
   animation: locUserPulse 2s ease-out infinite;
 }
 
-/* ---------- responsive header navigation ---------- */
-@media (max-width: 1180px) {
-  .header-content { padding: 0 32px; }
-  .header-content nav ul { gap: 1.15rem; }
-}
-
-@media (max-width: 900px) {
-  .header-content { padding: 0 18px; gap: 12px; }
-  .header-content .logo img { height: 76px; }
-  .header-content.scrolled .logo img { height: 56px; }
-
-  .header-content nav {
-    flex: 0 1 auto;
-    min-width: 0;
-    overflow-x: auto;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .header-content nav::-webkit-scrollbar { display: none; }
-  .header-content nav ul { gap: .9rem; padding: 4px 2px; }
-  .header-content nav a {
-    font-size: .62rem;
-    letter-spacing: .05em;
-    white-space: nowrap;
-  }
-
-  .location-modal { padding: 16px; }
-  .location-modal__dialog {
-    max-height: calc(100vh - 32px);
-    max-height: calc(100svh - 32px);
-  }
-  .location-modal__head { padding: 22px 22px 18px; }
-  .location-modal__content { padding: 20px 22px 24px; }
-  .location-modal__layout { grid-template-columns: 1fr; }
-  .location-map-wrap { height: clamp(320px, 46vh, 420px); }
-  .location-panel { padding: 20px; }
-  .location-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2px;
-  }
-  #location-gps-btn { grid-column: 1 / -1; }
-}
-
-@media (max-width: 560px) {
-  .header-content { padding: 0 12px; gap: 8px; }
-  .header-content .logo img { height: 60px; }
-  .header-content.scrolled .logo img { height: 46px; }
-  .header-content nav ul { gap: .72rem; }
-  .header-content nav a { font-size: .56rem; }
-
-  /* floating location button: medyo maliit sa phone */
-  .location-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: .36rem; }
-
-  .location-modal { padding: 0; align-items: stretch; }
-  .location-modal__dialog {
-    width: 100%;
-    height: 100%;
-    min-height: 100%;
-    max-height: 100%;
-    border: 0;
-    border-radius: 0;
-  }
-  .location-modal__head { gap: 10px; padding: 18px 16px 16px; }
-  .location-brand { gap: 11px; }
-  .location-brand__mark { width: 48px; padding: 3px; }
-  .location-modal__eyebrow { margin-bottom: .28rem; font-size: .52rem; letter-spacing: .24em; }
-  .location-modal__intro h2 { font-size: 1.5rem; }
-  .location-modal__intro p:last-child { margin-top: .28rem; font-size: .78rem; line-height: 1.45; }
-  .location-modal__close { width: 38px; height: 38px; }
-  .location-modal__content { padding: 16px 16px 26px; }
-  .location-modal__layout { gap: 14px; }
-  .location-map-wrap { height: 300px; border-radius: 14px; }
-  .map-style-switch { top: 12px; left: 12px; padding: 3px; }
-  .map-style-switch__btn { min-height: 32px; padding: 0 11px; }
-  .location-panel { gap: 16px; padding: 16px; border-radius: 14px; }
-  .location-route__stats > span { padding: 9px 10px; }
-  .location-actions { display: flex; flex-direction: column; margin-top: 2px; }
-  #location-gps-btn { grid-column: auto; }
-  .location-actions .loc-btn { width: 100%; }
-}
-
-@media (max-width: 400px) {
-  .location-brand__mark { width: 42px; }
-  .location-modal__intro h2 { font-size: 1.38rem; }
-  .location-modal__intro p:last-child { display: none; }
-  .location-modal__close { width: 34px; height: 34px; }
-  .location-map-wrap { height: 270px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .location-modal,
-  .location-modal__dialog,
-  .location-map,
-  .location-modal__close,
-  .location-fab,
-  .map-style-switch__btn,
-  .location-map__retry,
-  .location-map__spinner,
-  .loc-btn,
-  .map-user__pulse,
-  .map-3d-user__pulse,
-  .loc-btn.is-loading .loc-btn__icon {
-    transition-duration: .01ms;
-    animation: none;
-  }
-}
 
 /* para walang scrollbar na pahalang dahil sa malalaking picture */
 main img { max-width: 100%; height: auto; }
-
-
 
 
 /* ==========================================================
@@ -1388,43 +1273,6 @@ main img { max-width: 100%; height: auto; }
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
-/* ===== RESPONSIVE (Tablet) ===== */
-@media (max-width: 1024px) {
-  .marquee-heading { margin-bottom: 18px; gap: 12px; }
-  .marquee-heading__title { letter-spacing: .18em; }
-  .marquee-group { gap: 85px; padding-right: 85px; }
-  .logo-item { width: 95px; height: 60px; }
-  .logo-item img { max-height: 52px; max-width: 95px; }
-  .marquee-track { animation-duration: 65s; }
-  .marquee-wrapper::before,
-  .marquee-wrapper::after { width: 90px; }
-}
-
-/* ===== RESPONSIVE (Mobile) ===== */
-@media (max-width: 600px) {
-  .logo-marquee-section { padding: 22px 0 18px; }
-  .marquee-heading { gap: 8px; margin-bottom: 16px; padding: 0 12px; }
-  .marquee-heading__title { font-size: .68rem; letter-spacing: .14em; }
-  .marquee-group { gap: 60px; padding-right: 60px; }
-  .logo-item { width: 75px; height: 48px; }
-  .logo-item img { max-height: 40px; max-width: 75px; }
-  .marquee-track { animation-duration: 55s; }
-  .marquee-wrapper::before,
-  .marquee-wrapper::after { width: 50px; }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
-
-
-
-
-
-
-
 
 /* ===== ABOUT US ===== */
 .ab { padding: 110px 24px; background: #F9F6F0; font-family: 'Barlow', 'Segoe UI', sans-serif; }
@@ -1451,15 +1299,6 @@ main img { max-width: 100%; height: auto; }
 .ab-anim .ab-rv.show { opacity: 1; translate: 0 0; }
 @keyframes abZoom { to { transform: scale(1.08); } }
 
-@media (max-width: 900px) {
-  .ab-wrap { grid-template-columns: 1fr; gap: 50px; }
-  .ab-year { left: 0; }
-  .ab-small { right: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ab-main { animation: none; }
-  .ab-anim .ab-rv { opacity: 1; translate: none; transition: none; }
-}
 
 .ab-tags {
   display: flex;
@@ -1477,7 +1316,6 @@ main img { max-width: 100%; height: auto; }
   margin-right: 18px;
   color: #A8A89C;
 }
-
 
 
 /* ===== ROOMS AND COTTAGES ===== */
@@ -1499,15 +1337,6 @@ main img { max-width: 100%; height: auto; }
 
 .rc-anim .rc-rv { opacity: 0; translate: 0 90px; transition: opacity 1s ease, translate 1s cubic-bezier(.22,1,.36,1); }
 .rc-anim .rc-rv.show { opacity: 1; translate: 0 0; }
-
-@media (max-width: 900px) { .rc-grid, .rc-four { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) {
-  .rc-grid, .rc-four { grid-template-columns: 1fr; }
-  .rc-card, .rc-card:nth-child(even) { margin: 0; }
-}
-@media (hover: none) { .rc-info p { max-height: 160px; opacity: 1; margin-top: 8px; } }
-
-
 
 
 /* ===== REVIEW POP-UP ===== */
@@ -1593,6 +1422,3 @@ main img { max-width: 100%; height: auto; }
 .rv-pop:hover .rv-ring-fg,
 .rv-pop:focus-within .rv-ring-fg { animation-play-state: paused; }   /* hihinto kapag binabasa */
 @keyframes rvCount { to { stroke-dashoffset: 106.8; } }
-
-@media (max-width: 560px) { .rv-pop { left: 16px; bottom: 16px; } }
-@media (prefers-reduced-motion: reduce) { .rv-pop { transition: none; } }
