@@ -1476,3 +1476,40 @@ main img { max-width: 100%; height: auto; }
 .gl-grid img.big { grid-column: 1 / -1; height: auto; max-height: 70vh; object-fit: contain; cursor: zoom-out; }
 
 @media (prefers-reduced-motion: reduce) { .gl-card { transition: none; } }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== FOOTER ===== */
+footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f3222; text-align: left; }
+.ft-wrap { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr; gap: 50px;
+           max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
+.ft-logo { width: 140px; height: auto; }
+.ft p { line-height: 1.7; }
+.ft h3 { margin: 0 0 20px; font: 700 1.3rem Georgia, serif; }
+.ft h4 { margin: 0 0 4px; font: 400 1rem Georgia, serif; }
+.ft a { color: #4b5136; text-decoration: none; }
+.ft a:hover { text-decoration: underline; }
+.ft-item { display: flex; align-items: center; gap: 16px; padding: 16px 0;
+           border-bottom: 1px solid rgba(75, 81, 54, .25); }
+.ft-item > i { width: 36px; font-size: 2.2rem; text-align: center; color: #4b5136; }
+.ft-social { font-size: 2rem; }
+.ft p.ft-copy { max-width: none; width: 100%; margin: 0; padding: 24px; box-sizing: border-box; background: #1d1f14; color: #fff; text-align: center; }
+
+
+.ft-icons { display: flex; gap: 24px; }
+.ft a.ft-social:hover { text-decoration: none; opacity: .7; }
+
+@media (max-width: 768px) {
+  .ft-wrap { grid-template-columns: 1fr; gap: 30px; }
+}
