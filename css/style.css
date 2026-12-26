@@ -345,7 +345,7 @@ header {
   background: var(--cream);
   color: var(--text);
   text-decoration: none;
-  text-transform: uppercase;
+  text-transform: none;                /* dati: uppercase (INQUIRE NOW) -> ngayon: Inquire Now */
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -427,7 +427,10 @@ body.nav-open { overflow: hidden; }
   bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom, 0px));
   z-index: 900;                        /* mas mababa sa modal (1000), mas mataas sa nav (100) */
   isolation: isolate;
-  display: grid;
+  /* FIX (location sticky pin): desktop/laptop (>1140px) = HIDDEN.
+     Tablet/mobile (<=1140px) lang ito lumalabas, kasabay ng hamburger menu
+     (tingnan ang css/mobile_view.css @media max-width: 1140px). */
+  display: none;
   place-items: center;
   padding: .42rem;                     /* bilog: icon lang ang laman */
   border: 2px solid var(--fab-border);

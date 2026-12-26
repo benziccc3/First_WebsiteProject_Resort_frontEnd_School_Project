@@ -1,9 +1,19 @@
 /* ==========  MOBILE VIEW: lahat ng @media mula sa style.css  ==========
    Huwag baguhin ang pagkakasunod-sunod.  */
 
+/* ===== FIX NOTE: Location sticky pin (#location-btn / .location-fab) =====
+   - Desktop/laptop (>1140px): HIDDEN -> css/style.css, .location-fab { display: none; }
+   - Tablet/mobile (<=1140px): SHOWN  -> dito sa @media (max-width: 1140px) sa baba,
+     kasabay ng hamburger menu (.location-fab { display: grid; }).
+   - Bago ito: nakikita sa lahat ng view; ngayon tablet/mobile na lang.
+   - Inquire Now text: css/style.css .nav-inquire (text-transform: none na, dati uppercase). */
+
 /* ---------- responsive header navigation (tablet + mobile drawer) ---------- */
 @media (max-width: 1140px) {
   :root { --nav-h: 72px; }
+
+  /* FIX (location sticky pin): show sa tablet/mobile, kasabay ng hamburger menu */
+  .location-fab { display: grid; }
 
   .header-content {
     --nav-top: 92px;

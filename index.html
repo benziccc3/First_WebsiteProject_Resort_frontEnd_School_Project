@@ -153,7 +153,10 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
 
 </header>
 
-<!--==========  FLOATING LOCATION BUTTON (sticky sa kanan-baba)  ==========-->
+<!--==========  FLOATING LOCATION BUTTON (sticky sa kanan-baba)  ==========
+     Tablet/mobile (<=1140px) lang ito lumalabas, kasabay ng hamburger menu.
+     Desktop/laptop (>1140px): HIDDEN -> css/style.css (.location-fab)
+     Show sa tablet/mobile: css/mobile_view.css (@media max-width: 1140px)  ==========-->
 <button type="button" class="location-fab" id="location-btn"
         aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
         aria-label="Open location map and directions">
@@ -290,7 +293,7 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
             </a>
 
             <a class="loc-btn loc-btn--ghost" id="location-google-link"
-               href="https://www.google.com/maps/search/?api=1&amp;query=13.8779510,120.9961281"
+               href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6"
                target="_blank" rel="noopener noreferrer">
               <span class="loc-btn__icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -567,13 +570,7 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
        
 
 
-        <section id="location">
-          <h2>Location</h2>
-          <p>Sitio Sukol, Poblacion East, Alitagtag, Batangas, Philippines 4205</p>
-          <!-- FIX (mobile view): ang fixed width="600" dito ay ni-override sa css/mobile_view.css (<=640px) para 100% width at 4:3 ratio, walang horizontal scroll/blanko sa kanan -->
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11801.627159676646!2d120.98886555740621!3d13.87773573618928!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd0d9a7e283b77%3A0x4496e1e645510e3a!2sTerraza%20De%20Sukol!5e1!3m2!1sen!2sph!4v1791998311077!5m2!1sen!2sph" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="Terraza de Sukol on Google Maps"></iframe>
-        </section>
-
+        
       </main>
 
 
@@ -600,7 +597,7 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
       </div>
       <div class="ft-item">
         <i class="fa-solid fa-location-dot"></i>
-        <div><h4>Location</h4><a href="https://www.google.com/maps/search/?api=1&amp;query=13.8779510,120.9961281" target="_blank" rel="noopener noreferrer">Sitio Sukol, Poblacion East, Alitagtag, Batangas 4205</a></div>
+        <div><h4>Location</h4><a href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6" target="_blank" rel="noopener noreferrer">Sitio Sukol, Poblacion East, Alitagtag, Batangas 4205</a></div>
       </div>
     </div>
 
@@ -610,9 +607,9 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
       <div class="ft-icons">
         <a class="ft-social" href="https://www.facebook.com/TerrazaDeSukol" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         <!-- INSTAGRAM URL DITO -->
-        <a class="ft-social" href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a class="ft-social" href="https://www.instagram.com/terrazadesukolresort/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
         <!-- TIKTOK URL DITO -->
-        <a class="ft-social" href="#" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a class="ft-social" href="https://www.tiktok.com/@terrazadesukolresort" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
       </div>
     </div>
 
