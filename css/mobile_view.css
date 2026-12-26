@@ -319,3 +319,20 @@
 @media (max-width: 560px) { .rv-pop { left: 16px; bottom: 16px; } }
 
 @media (prefers-reduced-motion: reduce) { .rv-pop { transition: none; } }
+
+/* ==========  FIX (mobile view): horizontal scroll + blankong espasyo sa kanan  ==========
+   SANHI: ang Google Map iframe sa #location (index.html) ay may inline na
+          width="600" height="450" — pag mas maliit sa 600px ang viewport, lumalampas
+          ito sa kanan kaya may scroll pakanan at blankong espasyo.
+   BINAGO (<=640px lang): hindi na sinusunod ang fixed 600px na lapad — 100% na lang
+          ng screen at 4:3 ang ratio (dating 600 x 450).
+   HINDI GINALAW: desktop/tablet na mas malaki sa 640px (600 x 450 pa rin). */
+@media (max-width: 640px) {
+  #location iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
