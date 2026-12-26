@@ -95,6 +95,15 @@ header {
 }
 .header-content.scrolled::before { opacity: 0; }
 
+/* FIX (desktop/laptop lang, >1140px, naka-scroll):
+   Ang grid row ay 100px (height ng logo img sa .scrolled) pero ang green bar ay 84px,
+   kaya dati ay ~8px na mas mababa sa gitna ang letters, logo, location at Inquire Now
+   (naka-center sila sa 100px row = 50px, samantalang gitna ng bar ay 42px).
+   Ito ang nagse-center ng buong row sa loob ng 84px bar kaya pantay na silang lahat. */
+@media (min-width: 1141px) {
+  .header-content.scrolled { align-content: center; }
+}
+
 .header-content .nav-collapse { display: contents; }
 .header-content .nav-collapse__head { display: none; }
 
