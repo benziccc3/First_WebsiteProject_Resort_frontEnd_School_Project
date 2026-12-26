@@ -133,7 +133,7 @@
       return;
     }
 
-    if (event.target.closest('.nav-collapse a, .nav-collapse .nav-location, .logo')) {
+    if (event.target.closest('.nav-collapse a, .nav-inquire, .logo')) {
       closeDrawer(false);
     }
   });

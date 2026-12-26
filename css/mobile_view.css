@@ -8,23 +8,36 @@
   .header-content {
     --nav-top: 92px;
     --nav-scrolled: 72px;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
+    column-gap: 8px;
     padding: 0 clamp(16px, 4vw, 28px);
   }
   .header-content .logo img { height: 108px; }
   .header-content.scrolled .logo img { height: 78px; }
 
-  .header-content .nav-toggle { display: inline-flex; }
+  /* kaliwa: hamburger | gitna: logo | kanan: Inquire Now */
+  .header-content .nav-toggle {
+    display: inline-flex;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+  .header-content .logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
   .header-content .logo,
   .header-content .nav-toggle { z-index: 1; }   /* sa ilalim ng scrim + drawer */
 
-  /* links + actions = slide-out drawer */
+  /* links = slide-out drawer mula sa kaliwa (dun nakalagay ang hamburger) */
   .header-content .nav-collapse {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
+    right: auto;
     z-index: 3;
     width: min(400px, 86vw);
     height: 100vh;
@@ -33,11 +46,11 @@
     flex-direction: column;
     padding: 22px 26px calc(28px + env(safe-area-inset-bottom, 0px));
     background: linear-gradient(180deg, #4B5136 0%, #3E442C 100%);
-    box-shadow: -18px 0 48px rgba(16, 15, 10, .35);
+    box-shadow: 18px 0 48px rgba(16, 15, 10, .35);
     overflow-y: auto;
     overscroll-behavior: contain;
     visibility: hidden;
-    transform: translateX(102%);
+    transform: translateX(-102%);
     transition: transform .5s var(--nav-ease), visibility 0s linear .5s;
   }
   .header-content.is-nav-open .nav-collapse {
@@ -100,30 +113,28 @@
     letter-spacing: .14em;
   }
 
+  /* kanan sa bar: Inquire Now lang (location icon = FAB sa tablet/phone) */
   .header-content .nav-actions {
-    width: 100%;
-    margin-top: auto;
-    padding-top: 24px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  .header-content .nav-location {
-    width: 100%;
-    height: 48px;
-    display: inline-flex;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
-    border-radius: 999px;
-    font: inherit;
-    font-size: .74rem;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+    gap: 0;
   }
-  .header-content .nav-location > span { display: inline; }
-  .header-content .nav-inquire { width: 100%; height: 48px; }
+  .header-content .nav-location { display: none; }
+  .header-content .nav-inquire {
+    width: auto;
+    height: 42px;
+    padding: 0 1.05rem;
+    gap: .42rem;
+    font-size: .68rem;
+    letter-spacing: .08em;
+  }
+  .header-content .nav-inquire i { font-size: .78rem; }
 
   .header-content .nav-scrim {
     display: block;
@@ -175,6 +186,14 @@
     padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .header-content nav a { padding: 14px 2px; font-size: .8rem; }
+  .header-content .nav-inquire {
+    height: 38px;
+    padding: 0 .78rem;
+    gap: 0;
+    font-size: .62rem;
+    letter-spacing: .06em;
+  }
+  .header-content .nav-inquire i { display: none; }
 
   /* floating location button: medyo maliit sa phone */
   .location-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: .36rem; }
@@ -205,6 +224,20 @@
   .location-actions { display: flex; flex-direction: column; margin-top: 2px; }
   #location-gps-btn { grid-column: auto; }
   .location-actions .loc-btn { width: 100%; }
+}
+
+/* maliit na phone (<= 360px): siksikan ang bar pero sentro pa rin ang logo */
+@media (max-width: 360px) {
+  .header-content { padding: 0 12px; column-gap: 6px; }
+  .header-content .logo img { height: 96px; }
+  .header-content.scrolled .logo img { height: 70px; }
+  .header-content .nav-toggle { width: 42px; height: 42px; }
+  .header-content .nav-inquire {
+    height: 36px;
+    padding: 0 .62rem;
+    font-size: .58rem;
+    letter-spacing: .04em;
+  }
 }
 
 @media (max-width: 400px) {
