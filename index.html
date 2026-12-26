@@ -69,22 +69,55 @@
       <img src="image_V2/profile__picture_logoTDZ/TDS_LOGO_Header.png" alt="Terraza de Sukol logo">
     </a>
 
-    <nav>
-      <ul>
-        <li><a href="#top">Home</a></li>
-        <li><a href="#about_us">About Us</a></li>
-        <li><a href="#rooms">Rooms &amp; Cottages</a></li>
-        <li><a href="#amenities">Amenities</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li>
-          <a href="#inquiry" class="nav-inquire">
-            <i class="fa-regular fa-paper-plane"></i>
-            <span data-en="Inquire Now" data-tl="Mag-inquire Na">Inquire Now</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
+    <div class="nav-collapse" id="nav-collapse">
+      <div class="nav-collapse__head">
+        <span class="nav-collapse__label">Menu</span>
+        <button type="button" class="nav-drawer-close" data-nav-close aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" aria-hidden="true">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about_us">About Us</a></li>
+          <li><a href="#rooms">Rooms &amp; Cottages</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#rates">Rates</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-location" data-location-open
+                aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
+                aria-label="Open location map and directions" title="Location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          <span>Location</span>
+        </button>
+
+        <a href="#contact" class="nav-inquire">
+          <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+          <span data-en="Inquire Now" data-tl="Mag-inquire Na">Inquire Now</span>
+        </a>
+      </div>
+    </div>
+
+    <button type="button" class="nav-toggle" aria-label="Open navigation menu"
+            aria-expanded="false" aria-controls="nav-collapse">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="nav-scrim" data-nav-close aria-hidden="true"></div>
   </div>
 
   <!-- intro text -->

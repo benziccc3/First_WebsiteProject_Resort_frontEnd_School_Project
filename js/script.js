@@ -61,8 +61,8 @@
 
 /* ==========  ACTIVE LINK sa navbar  ========== */
 (function () {
-  const links = Array.from(document.querySelectorAll('.header-content nav a'))
-    .filter(function (a) { return a.getAttribute('href') !== '#top'; });   // walang active ang Home
+  const links = Array.from(document.querySelectorAll('.header-content nav a[href^="#"]'));
+  const homeLink = links.find(function (a) { return a.getAttribute('href') === '#top'; });
 
   function setActive() {
     let current = null;
@@ -75,49 +75,103 @@
       if (top <= 120 && top > best) { best = top; current = a; }
     });
 
-    // pag nasa pinakababa na, Contact ang active
+    if (!current) current = homeLink;
+
+    // pag nasa pinakababa na, Contact ang active (kung nasa nav pa ito)
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
-      current = links.find(function (a) { return a.getAttribute('href') === '#contact'; });
+      current = links.find(function (a) { return a.getAttribute('href') === '#contact'; }) || current;
     }
 
     links.forEach(function (a) { a.classList.toggle('active', a === current); });
   }
 
-  window.addEventListener('scroll', setActive);
+  window.addEventListener('scroll', setActive, { passive: true });
   window.addEventListener('resize', setActive);
   setActive();
 })();
 
-
-
-
-/* ==========  ACTIVE LINK sa navbar  ========== */
+/* ==========  NAVBAR: tablet / mobile slide-out drawer  ========== */
 (function () {
-  const links = Array.from(document.querySelectorAll('.header-content nav a'))
-    .filter(function (a) { return a.getAttribute('href') !== '#top'; });   // walang active ang Home
+  const navBar = document.querySelector('.header-content');
+  const toggle = navBar ? navBar.querySelector('.nav-toggle') : null;
+  const collapse = navBar ? navBar.querySelector('.nav-collapse') : null;
+  if (!navBar || !toggle || !collapse) return;
 
-  function setActive() {
-    let current = null;
-    let best = -Infinity;
+  const drawerQuery = window.matchMedia('(max-width: 1140px)');
+  const closeBtn = collapse.querySelector('.nav-drawer-close');
 
-    links.forEach(function (a) {
-      const section = document.querySelector(a.getAttribute('href'));
-      if (!section) return;
-      const top = section.getBoundingClientRect().top;
-      if (top <= 120 && top > best) { best = top; current = a; }
-    });
-
-    // pag nasa pinakababa na, Contact ang active
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
-      current = links.find(function (a) { return a.getAttribute('href') === '#contact'; });
-    }
-
-    links.forEach(function (a) { a.classList.toggle('active', a === current); });
+  function isOpen() {
+    return navBar.classList.contains('is-nav-open');
   }
 
-  window.addEventListener('scroll', setActive);
-  window.addEventListener('resize', setActive);
-  setActive();
+  function openDrawer() {
+    navBar.classList.add('is-nav-open');
+    document.body.classList.add('nav-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close navigation menu');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeDrawer(returnFocus) {
+    if (!isOpen()) return;
+    navBar.classList.remove('is-nav-open');
+    document.body.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    if (returnFocus) toggle.focus();
+  }
+
+  toggle.addEventListener('click', function () {
+    if (isOpen()) closeDrawer(true);
+    else openDrawer();
+  });
+
+  navBar.addEventListener('click', function (event) {
+    if (!(event.target instanceof Element) || !isOpen()) return;
+    if (event.target.closest('.nav-toggle')) return;
+
+    if (event.target.closest('.nav-scrim, .nav-drawer-close')) {
+      closeDrawer(true);
+      return;
+    }
+
+    if (event.target.closest('.nav-collapse a, .nav-collapse .nav-location, .logo')) {
+      closeDrawer(false);
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!isOpen()) return;
+
+    if (event.key === 'Escape') {
+      closeDrawer(true);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+    const focusables = collapse.querySelectorAll('a[href], button:not([disabled])');
+    if (!focusables.length) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  function onBreakpointChange(event) {
+    if (!event.matches) closeDrawer(false);
+  }
+  if (typeof drawerQuery.addEventListener === 'function') {
+    drawerQuery.addEventListener('change', onBreakpointChange);
+  } else if (typeof drawerQuery.addListener === 'function') {
+    drawerQuery.addListener(onBreakpointChange);
+  }
 })();
 
 

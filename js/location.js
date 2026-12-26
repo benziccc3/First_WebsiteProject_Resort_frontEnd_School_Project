@@ -6,7 +6,7 @@
   'use strict';
 
   const modal       = document.getElementById('location-modal');
-  const openBtn     = document.getElementById('location-btn');
+  const openBtns    = Array.from(document.querySelectorAll('#location-btn, [data-location-open]'));
   const closeBtn    = modal ? modal.querySelector('.location-modal__close') : null;
   const dialog      = modal ? modal.querySelector('.location-modal__dialog') : null;
   const mapEl       = document.getElementById('location-map');
@@ -27,7 +27,7 @@
   const retryBtn    = document.getElementById('location-3d-retry');
   const creditEl    = document.getElementById('location-map-credit');
 
-  if (!modal || !openBtn || !mapEl || !map3dEl || !gpsBtn) return;
+  if (!modal || !openBtns.length || !mapEl || !map3dEl || !gpsBtn) return;
 
   const DEST = {
     lat: 13.8779510,
@@ -939,8 +939,10 @@
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('location-open');
-    openBtn.classList.add('is-open');
-    openBtn.setAttribute('aria-expanded', 'true');
+    openBtns.forEach(function (btn) {
+      btn.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    });
 
     updateGoogleLinks(lastFix);
 
@@ -965,8 +967,10 @@
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('location-open');
-    openBtn.classList.remove('is-open');
-    openBtn.setAttribute('aria-expanded', 'false');
+    openBtns.forEach(function (btn) {
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
 
     /* BAGO: itigil ang GPS tracking at OSRM requests pagsara ng modal */
     stopWatching();
@@ -976,7 +980,9 @@
     }
   }
 
-  openBtn.addEventListener('click', openModal);
+  openBtns.forEach(function (btn) {
+    btn.addEventListener('click', openModal);
+  });
   gpsBtn.addEventListener('click', locateUser);
 
   switchBtns.forEach(function (btn) {

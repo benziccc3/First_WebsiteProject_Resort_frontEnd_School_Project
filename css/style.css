@@ -5,7 +5,7 @@
   --cream: #E8DCC5;
   --card: #FFFDF9;
   --text: #2F2A22;
-  --nav-h: 100px;
+  --nav-h: 84px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -57,58 +57,110 @@ header {
 
 /* ==========  NAVIGATION  ========== */
 .header-content {
+  --nav-ease: cubic-bezier(.22, 1, .36, 1);
+  --nav-top: 124px;
+  --nav-scrolled: 84px;
+
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: var(--nav-h);
+  height: var(--nav-top);
   z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 0 clamp(24px, 3vw, 52px);
+  background-color: transparent;                 /* transparent sa pinakataas */
+  transition: height .5s var(--nav-ease), background-color .45s ease, box-shadow .45s ease;
+}
+
+/* bahagyang pagpapadilim sa taas para mabasa ang text sa hero */
+.header-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(24, 23, 16, .52) 0%, rgba(24, 23, 16, .22) 60%, rgba(24, 23, 16, 0) 100%);
+  opacity: 1;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+
+.header-content.scrolled {                 /* lalabas pagkababa */
+  height: var(--nav-scrolled);
+  background-color: var(--olive);
+  box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
+}
+.header-content.scrolled::before { opacity: 0; }
+
+.header-content .nav-collapse { display: contents; }
+.header-content .nav-collapse__head { display: none; }
+
+.header-content .logo {
+  grid-column: 1;
+  justify-self: start;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+}
+.header-content .logo img {
+  height: 144px;
+  width: auto;
+  display: block;
+  transition: height .5s var(--nav-ease);
+}
+.header-content.scrolled .logo img { height: 100px; }
+
+.header-content nav {
+  grid-column: 2;
+  justify-self: center;
+  z-index: 2;
+}
+.header-content nav ul {
+  list-style: none;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 5%;
-  background: transparent;                 /* transparent sa pinakataas */
-  transition: background .4s ease, box-shadow .4s ease;
+  gap: clamp(1.2rem, 2vw, 2.25rem);
 }
-.header-content.scrolled {                 /* lalabas pagkababa */
-  background: var(--olive);
-  box-shadow: 0 2px 12px rgba(0,0,0,.25);
-}
-
-.header-content .logo img { height: 100px; width: auto; display: block; }
-
-nav ul { list-style: none; display: flex; gap: 2rem; }
-
-nav a {
+.header-content nav a {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: .55rem 0;
   color: var(--cream);
   text-decoration: none;
   text-transform: uppercase;
-  letter-spacing: .14em;
-  font-size: .8rem;
+  font-size: clamp(.78rem, .7vw, .86rem);
   font-weight: 600;
-  padding: .4rem 0;
+  letter-spacing: .11em;
+  white-space: nowrap;
+  transition: color .3s ease;
 }
-/* ===== hover: linya sa taas at baba ===== */
-.header-content nav a::before,
+/* ===== hover / active: manipis na linya sa ilalim ===== */
 .header-content nav a::after {
   content: "";
   position: absolute;
-  left: 0;
-  width: 0;
-  height: 1px;
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
   background: var(--cream);
-  transition: width .3s ease;
+  transform: translateX(-50%) scaleX(0);
+  opacity: .9;
+  transition: transform .35s var(--nav-ease);
 }
-.header-content nav a::before { top: 0; }
-.header-content nav a::after  { bottom: 0; left: auto; right: 0; }
-
-.header-content nav a:hover::before,
-.header-content nav a:hover::after { width: 100%; }
-
-/* naka-stay ang linya sa active na link */
-.header-content nav a.active::before,
-.header-content nav a.active::after { width: 100%; }
+.header-content nav a:hover { color: #fff; }
+.header-content nav a:hover::after,
+.header-content nav a.active::after { transform: translateX(-50%) scaleX(1); }
+.header-content nav a.active { color: #fff; }
+.header-content nav a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
 
 /* ==========  HERO TEXT  ========== */
 .hero-text {
@@ -172,6 +224,9 @@ nav a {
 .btn-primary:hover { background: var(--walnut); border-color: var(--walnut); color: var(--cream); }
 .btn-outline { background: transparent; color: var(--cream); }
 .btn-outline:hover { background: var(--cream); color: var(--text); }
+
+/* ==========  FOLLOW US button (itsura muna)  ========== */
+.hero-buttons button.btn { font-family: inherit; cursor: pointer; }
 
 /* ==========  SLIDE DOTS (kaliwa)  ========== */
 .slide-dots {
@@ -241,63 +296,116 @@ nav a {
 }
 
 
-/* ==========  INQUIRE NOW sa dulo ng navbar  ========== */
-.header-content nav ul { align-items: center; }
-.header-content nav a.nav-inquire {
+/* ==========  NAV ACTIONS: location icon + inquire button  ========== */
+.header-content .nav-actions {
+  grid-column: 3;
+  justify-self: end;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* location icon (bukas ng location map modal) */
+.header-content .nav-location {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid rgba(232, 220, 197, .45);
+  border-radius: 50%;
+  background: rgba(255, 253, 249, .06);
+  color: var(--cream);
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease,
+              transform .3s ease, box-shadow .3s ease;
+}
+.header-content .nav-location svg { width: 19px; height: 19px; display: block; }
+.header-content .nav-location > span { display: none; }
+.header-content .nav-location:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--olive);
+  transform: translateY(-1px);
+}
+
+/* inquiry button */
+.header-content .nav-inquire {
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
-  left: 45px;                          /* pwesto pakanan */
-  padding: .45rem .75rem;
+  justify-content: center;
+  gap: .55rem;
+  height: 44px;
+  padding: 0 1.4rem;
   border: 1px solid var(--cream);
-  border-radius: 12px;
-  background: transparent;             /* transparent habang nasa header */
-  color: var(--cream);
-  font-size: .65rem;
-  text-transform: none;
-  white-space: nowrap;
-  transition: background .3s ease, color .3s ease, border-color .3s ease;
-}
-/* pagbaba: may background na */
-.header-content.scrolled nav a.nav-inquire {
+  border-radius: 999px;
   background: var(--cream);
   color: var(--text);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  transition: background .3s ease, border-color .3s ease, color .3s ease,
+              transform .3s ease, box-shadow .3s ease;
 }
-.header-content nav a.nav-inquire:hover,
-.header-content.scrolled nav a.nav-inquire:hover {
+.header-content .nav-inquire i { font-size: .82rem; line-height: 1; }
+.header-content .nav-inquire:hover {
   background: var(--walnut);
   border-color: var(--walnut);
   color: var(--cream);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(24, 23, 16, .22);
 }
-/* sa header lang: walang guhit at mas malaki ang letra */
-.header-content:not(.scrolled) nav a.nav-inquire {
-  border-color: transparent;
-  font-size: 1rem;
+
+.header-content .nav-inquire:focus-visible,
+.header-content .nav-location:focus-visible,
+.header-content .nav-toggle:focus-visible,
+.header-content .nav-drawer-close:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
 }
-.header-content:not(.scrolled) nav a.nav-inquire:hover { background: var(--olive); }
-/* walang linya sa taas at baba ang Inquire button */
-.header-content nav a.nav-inquire::before,
-.header-content nav a.nav-inquire::after { content: none; }
 
-/* ==========  FOLLOW US button (itsura muna)  ========== */
-.hero-buttons button.btn { font-family: inherit; cursor: pointer; }
-
-
-/* ==========  manipis na navbar + animation  ========== */
-.header-content {
-  height: 76px;                      /* sa pinakataas (picture 1) */
-  padding: 0 72px;
-  transition: height .4s ease, background .4s ease, box-shadow .4s ease;
+/* ==========  HAMBURGER + SCRIM (tablet / mobile lang)  ========== */
+.header-content .nav-toggle {
+  display: none;
+  grid-column: 3;
+  justify-self: end;
+  z-index: 4;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(232, 220, 197, .45);
+  border-radius: 50%;
+  background: rgba(255, 253, 249, .06);
+  color: var(--cream);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background .3s ease, border-color .3s ease;
 }
-.header-content.scrolled { height: 52px; }   /* pag nag-scroll (picture 2) */
+.header-content .nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform .35s var(--nav-ease), opacity .25s ease;
+}
+.header-content .nav-toggle:hover { background: rgba(255, 253, 249, .14); }
+.header-content.is-nav-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.header-content.is-nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.header-content.is-nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-.header-content .logo img { height: 100px; transition: height .4s ease; }
-.header-content.scrolled .logo img { height: 65px; }
+.header-content .nav-scrim { display: none; }
 
-.header-content nav ul { gap: 2rem; }
-.header-content nav a { font-size: .7rem; letter-spacing: .06em; }
-
-section[id] { scroll-margin-top: 52px; }
+/* habang bukas ang drawer: nasa itaas ng floating location button */
+.header-content.is-nav-open { z-index: 950; }
+body.nav-open { overflow: hidden; }
 
 /* ==========================================================
    LOCATION: FLOATING BUTTON, MODAL, MAP + RESPONSIVE STATES
