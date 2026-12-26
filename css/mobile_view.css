@@ -99,17 +99,6 @@
     font-size: .84rem;
     letter-spacing: .14em;
   }
-  .header-content nav a::after {
-    left: auto;
-    right: 2px;
-    bottom: 50%;
-    width: 18px;
-    height: 1px;
-    transform: translateY(50%) scaleX(0);
-    transform-origin: right center;
-  }
-  .header-content nav a:hover::after,
-  .header-content nav a.active::after { transform: translateY(50%) scaleX(1); }
 
   .header-content .nav-actions {
     width: 100%;

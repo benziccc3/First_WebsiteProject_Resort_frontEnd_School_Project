@@ -136,26 +136,28 @@ header {
   font-weight: 600;
   letter-spacing: .11em;
   white-space: nowrap;
-  transition: color .3s ease;
 }
-/* ===== hover / active: manipis na linya sa ilalim ===== */
+/* ===== hover: linya sa taas at baba (original animation) ===== */
+.header-content nav a::before,
 .header-content nav a::after {
   content: "";
   position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 100%;
-  height: 2px;
-  border-radius: 2px;
+  left: 0;
+  width: 0;
+  height: 1px;
   background: var(--cream);
-  transform: translateX(-50%) scaleX(0);
-  opacity: .9;
-  transition: transform .35s var(--nav-ease);
+  transition: width .3s ease;
 }
-.header-content nav a:hover { color: #fff; }
-.header-content nav a:hover::after,
-.header-content nav a.active::after { transform: translateX(-50%) scaleX(1); }
-.header-content nav a.active { color: #fff; }
+.header-content nav a::before { top: 0; }
+.header-content nav a::after  { bottom: 0; left: auto; right: 0; }
+
+.header-content nav a:hover::before,
+.header-content nav a:hover::after { width: 100%; }
+
+/* naka-stay ang linya sa active na link */
+.header-content nav a.active::before,
+.header-content nav a.active::after { width: 100%; }
+
 .header-content nav a:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 4px;
