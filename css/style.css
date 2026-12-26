@@ -324,21 +324,28 @@ header {
   padding: 0;
   display: inline-grid;
   place-items: center;
-  border: 1px solid rgba(232, 220, 197, .45);
+  border: 0;                            /* tinanggal ang border (hindi na gusto ang bordered na icon) */
   border-radius: 50%;
-  background: rgba(255, 253, 249, .06);
+  background: transparent;              /* transparent ang background (dating rgba(255,253,249,.1)) */
   color: var(--cream);
   cursor: pointer;
-  transition: background .3s ease, border-color .3s ease, color .3s ease,
+  transition: background .3s ease, color .3s ease,
               transform .3s ease, box-shadow .3s ease;
 }
-.header-content .nav-location svg { width: 19px; height: 19px; display: block; }
+/* FIX (desktop location icon): pinalaki ang icon (19px -> 26px) para kitang-kita,
+   at may tibok (locFabBeat, 3.5s) na nasa css/Animation.css */
+.header-content .nav-location svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  filter: drop-shadow(0 1px 4px rgba(16, 15, 10, .35));
+}
 .header-content .nav-location > span { display: none; }
+/* FIX (desktop location icon hover): transparent pa rin, WALANG background/border/blur.
+   Sa hover: ang pin icon mismo ang gagalaw nang kaunti (navPinHover sa css/Animation.css). */
 .header-content .nav-location:hover {
-  background: var(--cream);
-  border-color: var(--cream);
-  color: var(--olive);
-  transform: translateY(-1px);
+  background: transparent;
+  color: var(--cream);
 }
 
 /* inquiry button */
@@ -349,7 +356,7 @@ header {
   gap: .55rem;
   height: 44px;
   padding: 0 1.4rem;
-  border: 1px solid var(--cream);
+  border: 0;                           /* tinanggal ang border sa Inquire Now */
   border-radius: 999px;
   background: var(--cream);
   color: var(--text);
@@ -359,16 +366,40 @@ header {
   font-weight: 700;
   letter-spacing: .1em;
   white-space: nowrap;
-  transition: background .3s ease, border-color .3s ease, color .3s ease,
-              transform .3s ease, box-shadow .3s ease;
+  transition: background .3s ease, color .3s ease,
+              transform .3s ease, box-shadow .3s ease,
+              -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease;
 }
 .header-content .nav-inquire i { font-size: .82rem; line-height: 1; }
 .header-content .nav-inquire:hover {
   background: var(--walnut);
-  border-color: var(--walnut);
   color: var(--cream);
   transform: translateY(-1px);
   box-shadow: 0 8px 20px rgba(24, 23, 16, .22);
+}
+
+/* FIX (Inquire Now, top state / hindi pa naka-scroll, LAHAT ng view: desktop, tablet, phone):
+   frosted glass = transparent + blurred ang background, cream ang text.
+   Hover = blured pa rin pero MAS MALAKAS ang blur (hindi na nagiging solid).
+   Scrolled state (>90px) = solid cream pa rin gaya ng dati.
+   Border: tinanggal (nasa base .nav-inquire na ang border: 0). */
+.header-content:not(.scrolled) .nav-inquire {
+  background: rgba(255, 253, 249, .14);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: 0 6px 18px rgba(16, 15, 10, .16);
+}
+.header-content:not(.scrolled) .nav-inquire:hover {
+  background: rgba(255, 253, 249, .22);
+  color: var(--cream);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 10px 24px rgba(16, 15, 10, .22);
+}
+/* fallback: browser na walang backdrop-filter -> medyo mas solid na olive-glass */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header-content:not(.scrolled) .nav-inquire { background: rgba(75, 81, 54, .5); }
 }
 
 .header-content .nav-inquire:focus-visible,
@@ -388,16 +419,18 @@ header {
   width: 46px;
   height: 46px;
   padding: 0;
-  border: 1px solid rgba(232, 220, 197, .45);
+  border: 0;                            /* tinanggal ang border (dating 1px cream) */
   border-radius: 50%;
-  background: rgba(255, 253, 249, .06);
+  /* FIX (hamburger): tanggal na rin ang blur/background — transparent talaga.
+     Ang tatlong hamburger lines na lang ang nakikita; hover = kaunting galaw lang. */
+  background: transparent;
   color: var(--cream);
   cursor: pointer;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  transition: background .3s ease, border-color .3s ease;
+  transition: background .3s ease, transform .3s ease;
 }
 .header-content .nav-toggle span {
   display: block;
@@ -407,7 +440,14 @@ header {
   background: currentColor;
   transition: transform .35s var(--nav-ease), opacity .25s ease;
 }
-.header-content .nav-toggle:hover { background: rgba(255, 253, 249, .14); }
+/* FIX (hamburger hover): transparent pa rin, walang background/border/blur change.
+   Sa hover: kaunting galaw lang — lumalaki nang bahagya at naghihiwalay ang taas/baba na linya. */
+.header-content .nav-toggle:hover {
+  background: transparent;
+  transform: scale(1.04);
+}
+.header-content .nav-toggle:hover span:nth-child(1) { transform: translateY(-2px); }
+.header-content .nav-toggle:hover span:nth-child(3) { transform: translateY(2px); }
 .header-content.is-nav-open .nav-toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .header-content.is-nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
 .header-content.is-nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
@@ -442,20 +482,20 @@ body.nav-open { overflow: hidden; }
   display: none;
   place-items: center;
   padding: .42rem;                     /* bilog: icon lang ang laman */
-  border: 2px solid var(--fab-border);
+  border: 0;                           /* tinanggal ang border (dating 2px sage) */
   border-radius: 50%;
   background: var(--fab-bg);
   color: var(--fab-icon);
   cursor: pointer;
   box-shadow: 0 10px 26px rgba(47, 42, 34, .3);
-  transition: background .3s ease, border-color .3s ease, color .3s ease,
+  transition: background .3s ease, color .3s ease,
               transform .3s ease, box-shadow .3s ease;
 }
 
 /* singsing na lumalaki at nawawala (tibok) - animation nasa animation.css */
 .location-fab__pulse {
   position: absolute;
-  inset: -2px;                         /* sumasakto sa labas ng border */
+  inset: -2px;                         /* dating border: kaya sumasakto sa labas */
   z-index: -1;
   border-radius: inherit;
   background: var(--fab-border);       /* sage green: kita sa maliwanag at madilim na background */
@@ -479,7 +519,6 @@ body.nav-open { overflow: hidden; }
 .location-fab:hover {
   background: var(--fab-icon);
   color: var(--fab-bg);
-  border-color: var(--fab-border);
   transform: translateY(-3px);
   box-shadow: 0 16px 32px rgba(47, 42, 34, .38);
 }

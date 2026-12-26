@@ -90,17 +90,16 @@
     padding: 0;
     display: inline-grid;
     place-items: center;
-    border: 1px solid rgba(232, 220, 197, .35);
+    border: 0;                         /* tinanggal ang border (dating 1px cream); hover hindi ginawa */
     border-radius: 50%;
     background: transparent;
     color: var(--cream);
     cursor: pointer;
-    transition: background .3s ease, border-color .3s ease, color .3s ease;
+    transition: background .3s ease, color .3s ease;
   }
   .header-content .nav-drawer-close svg { width: 16px; height: 16px; display: block; }
   .header-content .nav-drawer-close:hover {
     background: var(--cream);
-    border-color: var(--cream);
     color: var(--olive);
   }
 

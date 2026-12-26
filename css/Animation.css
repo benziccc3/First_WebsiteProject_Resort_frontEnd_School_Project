@@ -45,10 +45,26 @@
 .location-fab:hover .location-fab__icon,
 .location-fab:hover .location-fab__pulse { animation-play-state: paused; }
 
+/* FIX (desktop location icon sa navbar): tibok din tuwing 3.5s (locFabBeat),
+   kahit transparent ang background. Base size/style nasa css/style.css. */
+.header-content .nav-location svg { animation: locFabBeat 3.5s ease-in-out infinite; }
+
+/* FIX (desktop location icon HOVER): kaunting galaw lang habang naka-hover
+   (pumapalit sa tibok habang hover; walang background/border na lumalabas). */
+@keyframes navPinHover {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25%      { transform: translateY(-2px) rotate(-5deg); }
+  50%      { transform: translateY(0) rotate(0); }
+  75%      { transform: translateY(-2px) rotate(5deg); }
+}
+.header-content .nav-location:hover svg { animation: navPinHover 1.2s ease-in-out infinite; }
+
 /* para sa mga taong naka-reduce motion ang settings */
 @media (prefers-reduced-motion: reduce) {
   .location-fab__icon,
-  .location-fab__pulse { animation: none; }
+  .location-fab__pulse,
+  .header-content .nav-location svg,
+  .header-content .nav-location:hover svg { animation: none; }
 }
 
 /* ==========  NAVBAR: link drop-in kapag naka-scroll  ========== */
