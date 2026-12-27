@@ -110,3 +110,74 @@
 .gl-anim.show .gl-title, .gl-anim.show .gl-sub { opacity: 1; transform: none; }
 .gl-anim.show .gl-sub { transition-delay: .25s; }
 .gl-anim.show .gl-title::after { width: 80px; }
+
+/* ==========================================================
+   FOLLOW US: HOVER SHEEN + SOCIAL ICON ANIMATIONS
+   (ang design/layout ng button ay nasa css/style.css)
+   ========================================================== */
+.follow-us__toggle {
+  transition: border-color .3s ease, background-color .3s ease, color .3s ease;
+}
+
+.follow-us__arrow { transition: transform .3s ease; }
+
+/* Pagka-pindot: lalabas agad ang 3 icons, tapos sunod-sunod na 1.5s jump
+   ang FB -> IG -> TikTok, tapos sunod-sunod din ang 2s na pag-angat. */
+.follow-us__check:checked ~ .follow-us__socials .follow-us__social:nth-of-type(1) {
+  animation:
+    followUsJump 1.5s cubic-bezier(.22, 1, .36, 1) 0s forwards,
+    followUsFloat 2s ease-in-out 4.5s infinite;
+}
+
+.follow-us__check:checked ~ .follow-us__socials .follow-us__social:nth-of-type(2) {
+  animation:
+    followUsJump 1.5s cubic-bezier(.22, 1, .36, 1) 1.5s forwards,
+    followUsFloat 2s ease-in-out 4.8s infinite;
+}
+
+.follow-us__check:checked ~ .follow-us__socials .follow-us__social:nth-of-type(3) {
+  animation:
+    followUsJump 1.5s cubic-bezier(.22, 1, .36, 1) 3s forwards,
+    followUsFloat 2s ease-in-out 5.1s infinite;
+}
+
+@keyframes followUsSheen {
+  0% { opacity: 0; transform: translateX(-170%) skewX(-20deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(300%) skewX(-20deg); }
+}
+
+@keyframes followUsJump {
+  0% { transform: translateY(0) scale(1); }
+  22% { transform: translateY(-9px) scale(1.06); }
+  42% { transform: translateY(0) scale(.98); }
+  58% { transform: translateY(-4px) scale(1.02); }
+  76%, 100% { transform: translateY(0) scale(1); }
+}
+
+@keyframes followUsFloat {
+  0%, 55%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-5px); }
+}
+
+@media (hover: hover) {
+  .follow-us__toggle:hover::before {
+    animation: followUsSheen .9s ease both;
+  }
+
+  .follow-us__toggle:hover .follow-us__arrow {
+    transform: translateX(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .follow-us__toggle,
+  .follow-us__arrow { transition: none; }
+
+  .follow-us__toggle:hover::before,
+  .follow-us__check:checked ~ .follow-us__socials .follow-us__social:nth-of-type(n) {
+    animation: none;
+  }
+
+  .follow-us__toggle:hover .follow-us__arrow { transform: none; }
+}
