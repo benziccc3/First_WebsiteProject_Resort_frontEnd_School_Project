@@ -564,15 +564,49 @@ function timeAgo(dateStr) {
 (function () {
   const fab    = document.getElementById('faq-fab');
   const panel  = document.getElementById('faq-panel');
+  const about  = document.getElementById('about_us');
   if (!fab || !panel) return;
 
   const minBtn = panel.querySelector('.faq-min');
+  const APPEAR_TIME = 1500;
+  let appearTimer = null;
+  let inAbout = null;
 
   function setOpen(open) {
+    if (open) {
+      clearTimeout(appearTimer);
+      fab.classList.remove('is-appearing');
+    }
     panel.classList.toggle('is-open', open);
     panel.inert = !open;
     fab.classList.toggle('is-hidden', open);
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function revealFab() {
+    clearTimeout(appearTimer);
+    fab.classList.remove('is-at-top', 'is-appearing');
+    void fab.offsetWidth;
+    fab.classList.add('is-appearing');
+    appearTimer = setTimeout(function () {
+      fab.classList.remove('is-appearing');
+    }, APPEAR_TIME);
+  }
+
+  function hideFab() {
+    clearTimeout(appearTimer);
+    fab.classList.remove('is-appearing');
+    if (panel.classList.contains('is-open')) setOpen(false);
+    fab.classList.add('is-at-top');
+  }
+
+  function syncAboutVisibility() {
+    if (!about) return;
+    const reachedAbout = about.getBoundingClientRect().top <= window.innerHeight * 0.5;
+    if (reachedAbout === inAbout) return;
+    inAbout = reachedAbout;
+    if (reachedAbout) revealFab();
+    else hideFab();
   }
 
   fab.addEventListener('click', function () {
@@ -591,4 +625,12 @@ function timeAgo(dateStr) {
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && panel.classList.contains('is-open')) close();
   });
+
+  if (about) {
+    window.addEventListener('scroll', syncAboutVisibility, { passive: true });
+    window.addEventListener('resize', syncAboutVisibility);
+    syncAboutVisibility();
+  } else {
+    fab.classList.remove('is-at-top');
+  }
 })();

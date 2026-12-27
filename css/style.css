@@ -1673,21 +1673,69 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
   z-index: 850;                 /* mas mababa sa location modal (1000) */
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  height: 48px;
-  padding: 0 22px;
+  justify-content: center;
+  gap: .32rem;
+  height: 32px;
+  padding: 0 14px;
+  overflow: hidden;
+  isolation: isolate;
   border: 1px solid var(--cream);
   border-radius: 999px;
   background: var(--olive);
   color: var(--cream);
-  font: 700 .9rem 'Segoe UI', Arial, sans-serif;
-  letter-spacing: .08em;
+  font: 700 .72rem 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .06em;
   cursor: pointer;
-  box-shadow: 0 10px 26px rgba(47, 42, 34, .3);
-  transition: background .3s ease, transform .3s ease, opacity .3s ease, visibility .3s ease;
+  box-shadow: 0 8px 20px rgba(47, 42, 34, .24);
+  transition: background .3s ease, color .3s ease, border-color .3s ease,
+              transform .3s ease, opacity .3s ease, visibility .3s ease;
 }
-.faq-fab:hover { background: var(--walnut); transform: translateY(-3px); }
+.faq-fab > * { position: relative; z-index: 2; }
+.faq-fab::before,
+.faq-fab::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.faq-fab::before {
+  inset: 0;
+  background: var(--faq-hover-wash, rgba(255, 255, 255, .16));
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+.faq-fab::after {
+  top: 0;
+  bottom: 0;
+  left: 15%;
+  width: 70%;
+  background: linear-gradient(90deg, transparent,
+              var(--faq-hover-sheen, rgba(255, 255, 255, .42)) 50%, transparent);
+  opacity: 0;
+  transform: translateX(0);
+  transition: opacity 2.5s ease, transform 0s linear 2.5s;
+}
+.faq-fab i { font-size: .72rem; }
+.faq-fab:hover { transform: translateY(-2px); }
+.faq-fab:hover::before { opacity: 1; }
+.faq-fab:hover::after {
+  opacity: .85;
+  transform: translateX(72%);
+  transition: opacity .15s ease, transform .9s cubic-bezier(.22, 1, .36, 1);
+}
 .faq-fab.is-hidden { opacity: 0; visibility: hidden; }
+.faq-fab.is-at-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility 0s linear .25s;
+}
+.faq-fab.is-appearing { animation: faqAppear 1.5s ease both; }
+
+@keyframes faqAppear {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
 
 /* ---------- panel ---------- */
 .faq-panel {
@@ -1811,5 +1859,8 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq-fab, .faq-panel, .faq-item summary::after { transition: none; }
+  .faq-fab, .faq-fab.is-at-top, .faq-panel, .faq-item summary::after,
+  .faq-fab::before, .faq-fab::after,
+  .faq-fab:hover::before, .faq-fab:hover::after { transition: none; }
+  .faq-fab.is-appearing { animation: none; }
 }

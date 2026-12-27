@@ -383,3 +383,71 @@
     aspect-ratio: 4 / 3;
   }
 }
+
+/* ==========  FAQ: tablet/mobile (<=1140px)  ==========
+   Kanan-baba = location sticky icon (siya ang pumalit sa puwesto ng FAQ button).
+   FAQ = vertical edge tab sa kaliwa-baba, kapantay ng location icon.
+   Pag pinindot, ang FAQ panel ay bumubukas mula sa kaliwa. */
+@media (max-width: 1140px) {
+  .faq-old { display: none; }
+
+  .faq-fab {
+    --faq-hover-wash: rgba(75, 81, 54, .07);
+    --faq-hover-sheen: rgba(75, 81, 54, .18);
+    left: 0;
+    right: auto;
+    bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom, 0px));
+    z-index: 790;                 /* sa ilalim ng rv-pop (800) habang nakalabas ito */
+    display: flex;                /* override: display:none sa style.css */
+    flex-direction: column;
+    gap: 6px;
+    width: 26px;
+    height: auto;
+    padding: 12px 0;
+    border-left: 0;
+    border-color: rgba(75, 81, 54, .28);
+    border-radius: 0 10px 10px 0;
+    background: #fff;
+    color: var(--olive);
+    font-size: .66rem;
+    letter-spacing: .1em;
+    box-shadow: 6px 10px 22px rgba(47, 42, 34, .28);
+  }
+  .faq-fab i { display: none; }
+  .faq-fab__label {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    line-height: 1;
+    letter-spacing: .04em;
+  }
+  .faq-fab:hover { transform: none; }
+
+  .faq-panel {
+    display: block;               /* override: display:none sa style.css */
+    right: auto;
+    left: 12px;
+    bottom: calc(clamp(16px, 3vw, 32px) + env(safe-area-inset-bottom, 0px));
+    width: min(275px, calc(100vw - 84px));
+    height: min(375px, calc(100vh - 150px));
+    transform-origin: bottom left;
+  }
+}
+
+@media (max-width: 560px) {
+  .faq-fab {
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: 24px;
+    gap: 5px;
+    padding: 10px 0;
+    border-radius: 0 8px 8px 0;
+    font-size: .62rem;
+  }
+
+  .faq-panel {
+    left: 10px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    width: min(275px, calc(100vw - 78px));
+    height: min(360px, calc(100vh - 140px));
+    height: min(360px, calc(100dvh - 140px));
+  }
+}
