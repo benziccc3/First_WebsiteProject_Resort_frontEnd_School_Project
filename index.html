@@ -131,10 +131,26 @@ data-tl='Magpahinga na may Tanawin<br>ng <span>Lawa at Bulkang<br>Taal</span>'>R
        data-tl="Isang pribadong resort kung saan nagtatagpo ang ginhawa at kalikasan, perpekto para sa bakasyon at selebrasyon.">A private resort where comfort and nature meet,<br> perfect for getaways and celebrations.</p>
 
     <div class="hero-buttons">
-      <button type="button" class="btn btn-primary">
-        <i class="fa-solid fa-share-nodes"></i>
-        <span data-en="Follow Us" data-tl="I-follow Kami">Follow Us</span>
-      </button>
+      <div class="follow-us">
+        <input type="checkbox" id="follow-us-toggle" class="follow-us__check">
+        <label for="follow-us-toggle" class="follow-us__toggle">
+          <span data-en="Follow Us" data-tl="I-follow Kami">Follow Us</span>
+          <i class="fa-solid fa-arrow-right follow-us__arrow" aria-hidden="true"></i>
+        </label>
+
+        <div class="follow-us__socials" id="follow-us-socials">
+          <span class="follow-us__divider" aria-hidden="true"></span>
+          <a href="#" class="follow-us__social" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="follow-us__social" aria-label="Instagram">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="follow-us__social" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
