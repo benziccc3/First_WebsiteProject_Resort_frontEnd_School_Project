@@ -325,7 +325,45 @@
 
 @media (hover: none) { .rc-info p { max-height: 160px; opacity: 1; margin-top: 8px; } }
 
-@media (max-width: 560px) { .rv-pop { left: 16px; bottom: 16px; } }
+/* REVIEW POP-UP: mas maliit at mas mababa sa tablet (<=1024px) */
+@media (max-width: 1024px) {
+  .rv-pop {
+    width: min(250px, calc(100vw - 32px));
+    padding: 10px 13px 9px;
+    border-radius: 14px;
+    grid-template-columns: 34px 1fr;
+    column-gap: 9px;
+  }
+  .rv-close { width: 34px; height: 34px; }
+  .rv-close span { font-size: 1.15rem; line-height: 34px; }
+  .rv-pop h4 { font-size: .98rem; }
+  .rv-time { font-size: .72rem; }
+  .rv-stars { margin-top: 2px; font-size: .9rem; letter-spacing: 1.4px; }
+  .rv-text {
+    margin: 7px 0 5px;
+    font-size: .75rem;
+    line-height: 1.42;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .rv-more { font-size: .76rem; }
+  .rv-pop::before { height: 34px; }
+}
+
+@media (max-width: 560px) {
+  .rv-pop {
+    left: 16px;
+    bottom: 16px;
+    width: min(225px, calc(100vw - 32px));
+    padding: 9px 11px 8px;
+    border-radius: 13px;
+  }
+  .rv-pop h4 { font-size: .93rem; }
+  .rv-time { font-size: .68rem; }
+  .rv-stars { font-size: .85rem; }
+  .rv-text { font-size: .71rem; }
+  .rv-more { font-size: .72rem; }
+}
 
 @media (prefers-reduced-motion: reduce) { .rv-pop { transition: none; } }
 
