@@ -569,6 +569,7 @@ function timeAgo(dateStr) {
 
   const minBtn = panel.querySelector('.faq-min');
   const APPEAR_TIME = 1500;
+  const ABOUT_LINE = 120;
   let appearTimer = null;
   let inAbout = null;
 
@@ -583,9 +584,10 @@ function timeAgo(dateStr) {
     fab.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
-  function revealFab() {
+  function fadeFabIn() {
     clearTimeout(appearTimer);
     fab.classList.remove('is-at-top', 'is-appearing');
+    if (panel.classList.contains('is-open')) return;
     void fab.offsetWidth;
     fab.classList.add('is-appearing');
     appearTimer = setTimeout(function () {
@@ -596,17 +598,21 @@ function timeAgo(dateStr) {
   function hideFab() {
     clearTimeout(appearTimer);
     fab.classList.remove('is-appearing');
-    if (panel.classList.contains('is-open')) setOpen(false);
     fab.classList.add('is-at-top');
   }
 
-  function syncAboutVisibility() {
+  function syncAboutVisibility(force) {
     if (!about) return;
-    const reachedAbout = about.getBoundingClientRect().top <= window.innerHeight * 0.5;
-    if (reachedAbout === inAbout) return;
-    inAbout = reachedAbout;
-    if (reachedAbout) revealFab();
-    else hideFab();
+    const reachedAbout = about.getBoundingClientRect().top <= ABOUT_LINE;
+    if (!force && reachedAbout === inAbout) return;
+    if (!reachedAbout) {
+      inAbout = false;
+      hideFab();
+      return;
+    }
+    if (inAbout === true) return;
+    inAbout = true;
+    fadeFabIn();
   }
 
   fab.addEventListener('click', function () {
@@ -616,8 +622,12 @@ function timeAgo(dateStr) {
 
   function close() {
     setOpen(false);
+    syncAboutVisibility(true);
+    if (fab.classList.contains('is-at-top')) return;
     // hintayin munang lumitaw ulit ang button bago i-focus
-    setTimeout(function () { fab.focus({ preventScroll: true }); }, 50);
+    setTimeout(function () {
+      if (!fab.classList.contains('is-at-top')) fab.focus({ preventScroll: true });
+    }, 50);
   }
 
   minBtn.addEventListener('click', close);
@@ -627,9 +637,9 @@ function timeAgo(dateStr) {
   });
 
   if (about) {
-    window.addEventListener('scroll', syncAboutVisibility, { passive: true });
-    window.addEventListener('resize', syncAboutVisibility);
-    syncAboutVisibility();
+    window.addEventListener('scroll', function () { syncAboutVisibility(false); }, { passive: true });
+    window.addEventListener('resize', function () { syncAboutVisibility(false); });
+    syncAboutVisibility(false);
   } else {
     fab.classList.remove('is-at-top');
   }
