@@ -1850,6 +1850,10 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 /* ---------- desktop/laptop: itago ang lumang FAQ sa baba ng page ---------- */
 @media (min-width: 1141px) {
   .faq-old { display: none; }
+  .faq-fab {
+    border: 0;
+    background: #5E6942;
+  }
 }
 
 /* ---------- tablet/mobile: wala munang floating FAQ (ikaw na bahala dito) ---------- */

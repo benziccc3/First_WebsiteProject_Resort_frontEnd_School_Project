@@ -570,6 +570,9 @@ function timeAgo(dateStr) {
   const minBtn = panel.querySelector('.faq-min');
   const APPEAR_TIME = 1500;
   const ABOUT_LINE = 120;
+  const WHEEL_NOTCH_PX = 100;
+  const DESKTOP_SHOW_NOTCHES = 4;
+  const desktopQuery = window.matchMedia('(min-width: 1141px)');
   let appearTimer = null;
   let inAbout = null;
 
@@ -603,9 +606,11 @@ function timeAgo(dateStr) {
 
   function syncAboutVisibility(force) {
     if (!about) return;
-    const reachedAbout = about.getBoundingClientRect().top <= ABOUT_LINE;
-    if (!force && reachedAbout === inAbout) return;
-    if (!reachedAbout) {
+    const reachedTrigger = desktopQuery.matches
+      ? window.scrollY >= WHEEL_NOTCH_PX * DESKTOP_SHOW_NOTCHES
+      : about.getBoundingClientRect().top <= ABOUT_LINE;
+    if (!force && reachedTrigger === inAbout) return;
+    if (!reachedTrigger) {
       inAbout = false;
       hideFab();
       return;
