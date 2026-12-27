@@ -544,3 +544,51 @@ function timeAgo(dateStr) {
     watcher.disconnect();
   }, { threshold: 0.3 }).observe(gl);
 })();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== FLOATING FAQ: bukas at sara ===== */
+(function () {
+  const fab    = document.getElementById('faq-fab');
+  const panel  = document.getElementById('faq-panel');
+  if (!fab || !panel) return;
+
+  const minBtn = panel.querySelector('.faq-min');
+
+  function setOpen(open) {
+    panel.classList.toggle('is-open', open);
+    panel.inert = !open;
+    fab.classList.toggle('is-hidden', open);
+    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  fab.addEventListener('click', function () {
+    setOpen(true);
+    minBtn.focus({ preventScroll: true });
+  });
+
+  function close() {
+    setOpen(false);
+    // hintayin munang lumitaw ulit ang button bago i-focus
+    setTimeout(function () { fab.focus({ preventScroll: true }); }, 50);
+  }
+
+  minBtn.addEventListener('click', close);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.classList.contains('is-open')) close();
+  });
+})();
