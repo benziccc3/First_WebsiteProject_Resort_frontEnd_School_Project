@@ -1724,7 +1724,7 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 10px 14px;
-  background: linear-gradient(180deg, #5e672bfa 0, #829234c1 110px, #d3dda7 220px, #EEF0E2 330px);
+  background: linear-gradient(180deg, #5e672bfa 0, #829234fc 110px, #d3dda7 220px, #EEF0E2 330px);
   scrollbar-width: thin;
 }
 
