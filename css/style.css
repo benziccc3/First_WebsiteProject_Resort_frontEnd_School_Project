@@ -348,7 +348,7 @@ header {
   color: var(--cream);
 }
 
-/* inquiry button */
+/* inquiry button: transparent + 3px border, 5px radius; hover = slight frosted blur lang */
 .header-content .nav-inquire {
   display: inline-flex;
   align-items: center;
@@ -356,50 +356,28 @@ header {
   gap: .55rem;
   height: 44px;
   padding: 0 1.4rem;
-  border: 0;                           /* tinanggal ang border sa Inquire Now */
-  border-radius: 999px;
-  background: var(--cream);
-  color: var(--text);
+  border: 1px solid var(--cream);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cream);
   text-decoration: none;
-  text-transform: none;                /* dati: uppercase (INQUIRE NOW) -> ngayon: Inquire Now */
+  text-transform: none;
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .1em;
   white-space: nowrap;
-  transition: background .3s ease, color .3s ease,
-              transform .3s ease, box-shadow .3s ease,
-              -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  transition: background .3s ease, color .3s ease, border-color .3s ease,
+              transform .3s ease, -webkit-backdrop-filter .35s ease, backdrop-filter .35s ease;
 }
 .header-content .nav-inquire i { font-size: .82rem; line-height: 1; }
 .header-content .nav-inquire:hover {
-  background: var(--walnut);
+  background: transparent;
   color: var(--cream);
+  -webkit-backdrop-filter: blur(8px) saturate(115%);
+  backdrop-filter: blur(8px) saturate(115%);
   transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(24, 23, 16, .22);
-}
-
-/* FIX (Inquire Now, top state / hindi pa naka-scroll, LAHAT ng view: desktop, tablet, phone):
-   frosted glass = transparent + blurred ang background, cream ang text.
-   Hover = blured pa rin pero MAS MALAKAS ang blur (hindi na nagiging solid).
-   Scrolled state (>90px) = solid cream pa rin gaya ng dati.
-   Border: tinanggal (nasa base .nav-inquire na ang border: 0). */
-.header-content:not(.scrolled) .nav-inquire {
-  background: rgba(255, 253, 249, .14);
-  color: var(--cream);
-  -webkit-backdrop-filter: blur(10px) saturate(140%);
-  backdrop-filter: blur(10px) saturate(140%);
-  box-shadow: 0 6px 18px rgba(16, 15, 10, .16);
-}
-.header-content:not(.scrolled) .nav-inquire:hover {
-  background: rgba(255, 253, 249, .22);
-  color: var(--cream);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  backdrop-filter: blur(22px) saturate(150%);
-  box-shadow: 0 10px 24px rgba(16, 15, 10, .22);
-}
-/* fallback: browser na walang backdrop-filter -> medyo mas solid na olive-glass */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .header-content:not(.scrolled) .nav-inquire { background: rgba(75, 81, 54, .5); }
 }
 
 .header-content .nav-inquire:focus-visible,
