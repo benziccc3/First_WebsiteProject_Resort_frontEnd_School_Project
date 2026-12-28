@@ -279,6 +279,7 @@ header {
   isolation: isolate;
   -webkit-user-select: none;
   user-select: none;
+  transition: border-color .3s ease, background-color .3s ease, color .3s ease;
 }
 
 .follow-us__toggle::before {
@@ -304,16 +305,68 @@ header {
   display: inline-block;
   font-size: .8rem;
   line-height: 1;
+  transition: transform .3s ease;
 }
 
+/* --- Reveal animation (pure CSS, walang JS) ---
+   Click ang Follow Us: lalabas ang divider + FB -> IG -> TikTok, dudulas pakanan
+   nang sunod-sunod (staggered) habang lumalawak ang row.
+   Click ulit: sasara sila gamit ang kabaliktarang animation (TikTok muna -> divider). */
 .follow-us__socials {
-  display: none;
+  --reveal-size: 40px;
+  --reveal-gap: .65rem;
+  --reveal-ml: 1rem;
+  --reveal-ease: cubic-bezier(.22, 1, .36, 1);
+  --reveal-dur: .55s;
+
+  display: flex;
   align-items: center;
-  gap: .65rem;
-  margin-left: 1rem;
+  gap: var(--reveal-gap);
+  width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    width var(--reveal-dur) var(--reveal-ease),
+    margin-left var(--reveal-dur) var(--reveal-ease),
+    visibility 0s linear var(--reveal-dur);
 }
 
-.follow-us__check:checked ~ .follow-us__socials { display: flex; }
+.follow-us__check:checked ~ .follow-us__socials {
+  width: calc(1px + 3 * var(--reveal-size) + 3 * var(--reveal-gap));
+  margin-left: var(--reveal-ml);
+  overflow: visible;
+  visibility: visible;
+  transition:
+    width var(--reveal-dur) var(--reveal-ease),
+    margin-left var(--reveal-dur) var(--reveal-ease),
+    visibility 0s linear 0s;
+}
+
+.follow-us__socials > * {
+  opacity: 0;
+  transform: translateX(-18px) scale(.85);
+  transition:
+    opacity .26s ease,
+    transform .45s var(--reveal-ease);
+}
+
+.follow-us__check:checked ~ .follow-us__socials > * {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* pagsara (unchecked): TikTok muna, tapos IG -> FB -> divider */
+.follow-us__socials > *:nth-child(4) { transition-delay: 0s; }
+.follow-us__socials > *:nth-child(3) { transition-delay: .05s; }
+.follow-us__socials > *:nth-child(2) { transition-delay: .1s; }
+.follow-us__socials > *:nth-child(1) { transition-delay: .15s; }
+
+/* pagbubukas (checked): divider -> FB -> IG -> TikTok, pakanan ang pasok */
+.follow-us__check:checked ~ .follow-us__socials > *:nth-child(1) { transition-delay: .06s; }
+.follow-us__check:checked ~ .follow-us__socials > *:nth-child(2) { transition-delay: .12s; }
+.follow-us__check:checked ~ .follow-us__socials > *:nth-child(3) { transition-delay: .19s; }
+.follow-us__check:checked ~ .follow-us__socials > *:nth-child(4) { transition-delay: .26s; }
 
 .follow-us__divider {
   flex: 0 0 1px;
@@ -323,11 +376,12 @@ header {
 }
 
 .follow-us__social {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: var(--reveal-size);
+  height: var(--reveal-size);
   border: 1px solid rgba(232, 220, 197, .55);
   border-radius: 50%;
   background: transparent;
@@ -344,6 +398,14 @@ header {
     color: #fff;
   }
 
+  .follow-us__toggle:hover::before {
+    animation: followUsSheen .9s ease both;
+  }
+
+  .follow-us__toggle:hover .follow-us__arrow {
+    transform: translateX(4px);
+  }
+
   .follow-us__social:hover {
     border-color: var(--cream);
     background: rgba(232, 220, 197, .14);
@@ -351,10 +413,27 @@ header {
   }
 }
 
+@keyframes followUsSheen {
+  0% { opacity: 0; transform: translateX(-170%) skewX(-20deg); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(300%) skewX(-20deg); }
+}
+
 .follow-us__check:focus-visible + .follow-us__toggle,
 .follow-us__social:focus-visible {
   outline: 2px solid var(--cream);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .follow-us__toggle,
+  .follow-us__arrow,
+  .follow-us__socials,
+  .follow-us__check:checked ~ .follow-us__socials,
+  .follow-us__socials > * { transition: none; }
+
+  .follow-us__toggle:hover::before { animation: none; }
+  .follow-us__toggle:hover .follow-us__arrow { transform: none; }
 }
 
 @media (max-width: 768px) {
@@ -366,17 +445,14 @@ header {
   }
 
   .follow-us__socials {
-    gap: .5rem;
-    margin-left: .8rem;
+    --reveal-size: 36px;
+    --reveal-gap: .5rem;
+    --reveal-ml: .8rem;
   }
 
   .follow-us__divider { height: 1.5rem; }
 
-  .follow-us__social {
-    width: 36px;
-    height: 36px;
-    font-size: .78rem;
-  }
+  .follow-us__social { font-size: .78rem; }
 }
 
 @media (max-width: 560px) {
@@ -393,17 +469,14 @@ header {
   .follow-us__arrow { font-size: .72rem; }
 
   .follow-us__socials {
-    gap: .4rem;
-    margin-left: .65rem;
+    --reveal-size: 32px;
+    --reveal-gap: .4rem;
+    --reveal-ml: .65rem;
   }
 
   .follow-us__divider { height: 1.35rem; }
 
-  .follow-us__social {
-    width: 32px;
-    height: 32px;
-    font-size: .72rem;
-  }
+  .follow-us__social { font-size: .72rem; }
 }
 
 @media (max-width: 360px) {
@@ -414,15 +487,12 @@ header {
   }
 
   .follow-us__socials {
-    gap: .3rem;
-    margin-left: .5rem;
+    --reveal-size: 29px;
+    --reveal-gap: .3rem;
+    --reveal-ml: .5rem;
   }
 
-  .follow-us__social {
-    width: 29px;
-    height: 29px;
-    font-size: .66rem;
-  }
+  .follow-us__social { font-size: .66rem; }
 }
 
 /* ==========  SLIDE DOTS (kaliwa)  ========== */
