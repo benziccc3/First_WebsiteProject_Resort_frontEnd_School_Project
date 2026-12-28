@@ -59,6 +59,17 @@
 }
 .header-content .nav-location:hover svg { animation: navPinHover 1.2s ease-in-out infinite; }
 
+/* ==========  LOCATION FAB (mobile lang): slide-in mula sa kanan  ========== */
+@keyframes locFabSlideIn {
+  from { transform: translateX(calc(100% + 28px)); }
+  to   { transform: translateX(0); }
+}
+@media (max-width: 560px) {
+  .location-fab {
+    animation: locFabSlideIn .9s cubic-bezier(.22, 1, .36, 1) .35s backwards;
+  }
+}
+
 /* para sa mga taong naka-reduce motion ang settings */
 @media (prefers-reduced-motion: reduce) {
   .location-fab__icon,

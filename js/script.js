@@ -325,7 +325,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }, { rootMargin: '0px 0px -12% 0px' });
 
-  about.querySelectorAll('.ab-rv').forEach(function (el) { watcher.observe(el); });
+  const items = about.querySelectorAll('.ab-rv');
+  const WHEEL_NOTCH_PX = 100;
+  const GATE_NOTCHES = 1;   // isang notch (1 scroll) lang bago mag-animate ang About
+
+  function startWatching() {
+    items.forEach(function (el) { watcher.observe(el); });
+  }
+
+  // Sa mobile, 3/4 na lang ang header kaya kita agad ang background ng About.
+  // Isang scroll notch lang muna bago mag-animate ang laman ng About.
+  if (window.scrollY >= WHEEL_NOTCH_PX * GATE_NOTCHES) {
+    startWatching();
+    return;
+  }
+
+  function onGateScroll() {
+    if (window.scrollY < WHEEL_NOTCH_PX * GATE_NOTCHES) return;
+    window.removeEventListener('scroll', onGateScroll);
+    startWatching();
+  }
+  window.addEventListener('scroll', onGateScroll, { passive: true });
 })();
 
 

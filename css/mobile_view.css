@@ -234,6 +234,31 @@
   #location-gps-btn { grid-column: auto; }
   .location-actions .loc-btn { width: 100%; }
 
+  /* NAV (MOBILE VIEW LANG — hindi kasama ang desktop/laptop/tablet):
+     gawing HINDI transparent ang nav bar — solid olive agad kahit nasa pinakataas,
+     at ilagay sa TAAS ng hero video (ang video/overlay ay nagsisimula sa ilalim ng bar). */
+  .header-content {
+    height: var(--nav-h);            /* 72px, compact agad — hindi na lumiliit sa scroll */
+    align-content: center;
+    background-color: var(--olive);
+    box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
+  }
+  .header-content::before { opacity: 0; }        /* tanggalin ang dark scrim sa likod ng nav */
+  .header-content .logo img { height: 78px; }
+  .header-slides,
+  .header-overlay { inset: var(--nav-h) 0 0 0; }
+
+  /* HERO (mobile): 3/4 lang ng screen ang header (bawas ~1/4) para hindi
+     siksik ang picture/video at makikita ang background ng About sa ibaba.
+     Ang padding-top (var(--nav-h)) ay lugar ng nav bar na nasa itaas na ng video;
+     ang padding-bottom ay lugar para sa dots (104px) at V (52px). */
+  header {
+    height: 75vh;
+    height: 75svh;
+    padding-top: var(--nav-h);
+    padding-bottom: 144px;
+  }
+
   /* HERO (mobile): centered heading; paragraph at Follow Us button ay parehong naka-left-align */
   .hero-text {
     width: 100%;
@@ -266,8 +291,7 @@
 /* maliit na phone (<= 360px): siksikan ang bar pero sentro pa rin ang logo */
 @media (max-width: 360px) {
   .header-content { padding: 0 12px; column-gap: 6px; }
-  .header-content .logo img { height: 96px; }
-  .header-content.scrolled .logo img { height: 70px; }
+  .header-content .logo img { height: 70px; }
   .header-content .nav-toggle { width: 42px; height: 42px; }
   .header-content .nav-inquire {
     height: 36px;
