@@ -233,6 +233,34 @@
   .location-actions { display: flex; flex-direction: column; margin-top: 2px; }
   #location-gps-btn { grid-column: auto; }
   .location-actions .loc-btn { width: 100%; }
+
+  /* HERO (mobile): centered heading; paragraph at Follow Us button ay parehong naka-left-align */
+  .hero-text {
+    width: 100%;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: fit-content(100%);
+    justify-content: center;
+  }
+  .hero-eyebrow { margin-bottom: .9rem; text-align: center; }
+  .hero-text h1 { font-size: 2.1rem; text-align: center; }
+  .hero-text h1 span { font-size: .88em; }
+  .hero-sub { font-size: .93rem; text-align: left; }
+  .hero-buttons { justify-content: flex-start; }
+  .hero-text h1 .h1-br-wide { display: none; }
+  .hero-text h1 .h1-br-mobile { display: inline; }
+
+  /* slide dots: horizontal na sa ilalim ng hero (para hindi tapakan ang centered text) */
+  .slide-dots {
+    top: auto;
+    bottom: 104px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+  }
+
+  /* V scroll arrow: itaas nang kaunti */
+  .scroll-down { bottom: 52px; }
 }
 
 /* maliit na phone (<= 360px): siksikan ang bar pero sentro pa rin ang logo */
@@ -247,6 +275,10 @@
     font-size: .68rem;
     letter-spacing: .04em;
   }
+
+  .hero-text { padding: 0 12px; }
+  .hero-text h1 { font-size: 1.9rem; }
+  .hero-sub { font-size: .84rem; }
 }
 
 @media (max-width: 400px) {
