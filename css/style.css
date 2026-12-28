@@ -2124,3 +2124,58 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
   .faq-fab:hover::before, .faq-fab:hover::after { transition: none; }
   .faq-fab.is-appearing { animation: none; }
 }
+
+/* ==========  CONTACT (footer): hindi matakpan ng nav kapag pinindot ang #contact link  ========== */
+#contact { scroll-margin-top: var(--nav-h); }
+
+/* ==========  HERO CARDS  ========== */
+.hc {
+  position: relative;
+  padding: 44px 24px;
+  /* mga alon sa likod, gamit ang kulay ng site */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300C250 260 330 90 560 0H900C620 70 560 240 330 300Z' fill='%23E8DCC5' opacity='.45'/%3E%3Cpath d='M520 300C700 100 1000 20 1300 0H1600V60C1200 80 900 160 760 300Z' fill='%23E8DCC5' opacity='.65'/%3E%3Cpath d='M880 300C1050 170 1300 130 1600 170V300Z' fill='%234B5136' opacity='.10'/%3E%3Cpath d='M300 300C600 250 900 250 1200 300Z' fill='%234B5136' opacity='.14'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    #F9F6F0;
+}
+.hc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 23px;
+  max-width: 812px;
+  margin: 0 auto;
+}
+.hc-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 195px;
+  padding: 36px 22px 24px;
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 0 24px rgba(47, 42, 34, .10);
+}
+.hc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--olive);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .4s ease;
+}
+.hc-card i  { display: block; font-size: 1.6rem; line-height: 1; color: var(--olive); }
+.hc-card h3 { margin: 14px 0 12px; font-size: .94rem; }
+.hc-card p  { font-size: .8rem; line-height: 1.75; }
+.hc-card i, .hc-card h3, .hc-card p { transition: color .4s ease; }
+.hc-card:hover::before,
+.hc-card:focus-visible::before { transform: scaleY(1); }
+.hc-card:hover, .hc-card:hover i,
+.hc-card:focus-visible, .hc-card:focus-visible i { color: #fff; }
+
+@media (max-width: 860px) { .hc-grid { grid-template-columns: repeat(2, 1fr); max-width: 420px; } }
+@media (max-width: 440px) {
+  .hc-grid { grid-template-columns: 1fr; max-width: 280px; }
+  .hc-card { min-height: 0; }
+}

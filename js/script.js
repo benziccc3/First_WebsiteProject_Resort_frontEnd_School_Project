@@ -669,3 +669,18 @@ function timeAgo(dateStr) {
     fab.classList.remove('is-at-top');
   }
 })();
+
+
+/* ===== HERO CARDS: isa-isang lilitaw ===== */
+(function () {
+  const section = document.querySelector('.hc');
+  if (!section || !('IntersectionObserver' in window)) return;
+  section.classList.add('hc-anim');
+  const cards = section.querySelectorAll('.hc-card');
+  const observer = new IntersectionObserver(function (entries) {
+    if (!entries[0].isIntersecting) return;
+    cards.forEach(function (card) { card.classList.add('show'); });
+    observer.disconnect();
+  }, { threshold: 0.35 });
+  observer.observe(section.querySelector('.hc-grid'));
+})();

@@ -507,3 +507,6 @@
     height: min(360px, calc(100dvh - 140px));
   }
 }
+
+/* ==========  HERO CARDS (mobile): itaas ang V scroll-down para hindi matakpan ng cards  ========== */
+@media (max-width: 560px) { .scroll-down { bottom: 72px; } }
