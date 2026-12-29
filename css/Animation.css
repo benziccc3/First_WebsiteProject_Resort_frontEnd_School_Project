@@ -1,3 +1,11 @@
+/* ==========================================================
+   TERRAZA DE SUKOL - ANIMATIONS (section order follows index.html)
+   ========================================================== */
+
+/* ==========================================================
+   HEADER (hero intro text, V scroll arrow, hero buttons)
+   ========================================================== */
+
 /* pagpasok ng intro text */
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(30px); }
@@ -17,33 +25,9 @@
 
 .hero-buttons { animation-delay: 1.2s; }
 
-
 /* ==========================================================
-   FLOATING LOCATION BUTTON: TIBOK TUWING 3.5 SECONDS
-   (ang design ng button ay nasa style.css)
+   NAVIGATION BAR (location icon beat, link drop-in kapag naka-scroll)
    ========================================================== */
-
-/* ang pin na bilog ay "tumitibok" (lub-dub), tapos pahinga hanggang sa susunod */
-@keyframes locFabBeat {
-  0%        { transform: scale(1); }
-  8%        { transform: scale(1.22); }
-  16%       { transform: scale(1); }
-  22%       { transform: scale(1.14); }
-  30%, 100% { transform: scale(1); }
-}
-
-/* singsing na lumalawak palabas habang nawawala */
-@keyframes locFabRing {
-  0%        { opacity: .55; transform: scale(1); }
-  42%, 100% { opacity: 0;   transform: scale(1.5); }
-}
-
-.location-fab__icon  { animation: locFabBeat 3.5s ease-in-out infinite; }
-.location-fab__pulse { animation: locFabRing 3.5s ease-out infinite; }
-
-/* titigil ang tibok kapag naka-hover para hindi magulo */
-.location-fab:hover .location-fab__icon,
-.location-fab:hover .location-fab__pulse { animation-play-state: paused; }
 
 /* FIX (desktop location icon sa navbar): tibok din tuwing 3.5s (locFabBeat),
    kahit transparent ang background. Base size/style nasa css/style.css. */
@@ -58,25 +42,6 @@
   75%      { transform: translateY(-2px) rotate(5deg); }
 }
 .header-content .nav-location:hover svg { animation: navPinHover 1.2s ease-in-out infinite; }
-
-/* ==========  LOCATION FAB (mobile lang): slide-in mula sa kanan  ========== */
-@keyframes locFabSlideIn {
-  from { transform: translateX(calc(100% + 28px)); }
-  to   { transform: translateX(0); }
-}
-@media (max-width: 560px) {
-  .location-fab {
-    animation: locFabSlideIn .9s cubic-bezier(.22, 1, .36, 1) .35s backwards;
-  }
-}
-
-/* para sa mga taong naka-reduce motion ang settings */
-@media (prefers-reduced-motion: reduce) {
-  .location-fab__icon,
-  .location-fab__pulse,
-  .header-content .nav-location svg,
-  .header-content .nav-location:hover svg { animation: none; }
-}
 
 /* ==========  NAVBAR: link drop-in kapag naka-scroll  ========== */
 @keyframes navDrop {
@@ -108,7 +73,76 @@
   .header-content.scrolled nav li { animation: none; }
 }
 
-/* ===== GALLERY TITLE ===== */
+/* ==========================================================
+   LOCATION (floating button beat + mobile slide-in)
+   ========================================================== */
+
+/* ==========================================================
+   FLOATING LOCATION BUTTON: TIBOK TUWING 3.5 SECONDS
+   (ang design ng button ay nasa style.css)
+   ========================================================== */
+
+/* ang pin na bilog ay "tumitibok" (lub-dub), tapos pahinga hanggang sa susunod */
+@keyframes locFabBeat {
+  0%        { transform: scale(1); }
+  8%        { transform: scale(1.22); }
+  16%       { transform: scale(1); }
+  22%       { transform: scale(1.14); }
+  30%, 100% { transform: scale(1); }
+}
+
+/* singsing na lumalawak palabas habang nawawala */
+@keyframes locFabRing {
+  0%        { opacity: .55; transform: scale(1); }
+  42%, 100% { opacity: 0;   transform: scale(1.5); }
+}
+
+.location-fab__icon  { animation: locFabBeat 3.5s ease-in-out infinite; }
+.location-fab__pulse { animation: locFabRing 3.5s ease-out infinite; }
+
+/* titigil ang tibok kapag naka-hover para hindi magulo */
+.location-fab:hover .location-fab__icon,
+.location-fab:hover .location-fab__pulse { animation-play-state: paused; }
+
+/* ==========  LOCATION FAB (mobile lang): slide-in mula sa kanan  ========== */
+@keyframes locFabSlideIn {
+  from { transform: translateX(calc(100% + 28px)); }
+  to   { transform: translateX(0); }
+}
+@media (max-width: 560px) {
+  .location-fab {
+    animation: locFabSlideIn .9s cubic-bezier(.22, 1, .36, 1) .35s backwards;
+  }
+}
+
+/* para sa mga taong naka-reduce motion ang settings */
+@media (prefers-reduced-motion: reduce) {
+  .location-fab__icon,
+  .location-fab__pulse,
+  .header-content .nav-location svg,
+  .header-content .nav-location:hover svg { animation: none; }
+}
+
+/* ==========================================================
+   HERO CARDS (isa-isang lilitaw)
+   ========================================================== */
+
+/* ==========  HERO CARDS: isa-isang lilitaw  ========== */
+.hc-anim .hc-card { opacity: 0; translate: 0 50px; transition: opacity .6s ease, translate .6s ease; }
+.hc-anim .hc-card.show { opacity: 1; translate: 0 0; }
+.hc-anim .hc-card:nth-child(2) { transition-delay: .25s; }
+.hc-anim .hc-card:nth-child(3) { transition-delay: .5s; }
+.hc-anim .hc-card:nth-child(4) { transition-delay: .75s; }
+@media (prefers-reduced-motion: reduce) {
+  .hc-card, .hc-card::before, .hc-card i, .hc-card h3, .hc-card p { transition: none !important; }
+}
+
+/* ==========================================================
+   COMMENTED OUT (HINDI NA GINAGAMIT) - lumang 3D gallery title
+   ========================================================== */
+
+/*
+===== GALLERY TITLE =====
 .gl-title::after {
   content: ""; display: block; width: 80px; height: 3px;
   margin: 10px auto 0; background: #4b5136;
@@ -121,13 +155,4 @@
 .gl-anim.show .gl-title, .gl-anim.show .gl-sub { opacity: 1; transform: none; }
 .gl-anim.show .gl-sub { transition-delay: .25s; }
 .gl-anim.show .gl-title::after { width: 80px; }
-
-/* ==========  HERO CARDS: isa-isang lilitaw  ========== */
-.hc-anim .hc-card { opacity: 0; translate: 0 50px; transition: opacity .6s ease, translate .6s ease; }
-.hc-anim .hc-card.show { opacity: 1; translate: 0 0; }
-.hc-anim .hc-card:nth-child(2) { transition-delay: .25s; }
-.hc-anim .hc-card:nth-child(3) { transition-delay: .5s; }
-.hc-anim .hc-card:nth-child(4) { transition-delay: .75s; }
-@media (prefers-reduced-motion: reduce) {
-  .hc-card, .hc-card::before, .hc-card i, .hc-card h3, .hc-card p { transition: none !important; }
-}
+*/

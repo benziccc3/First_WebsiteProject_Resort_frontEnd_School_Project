@@ -1,19 +1,165 @@
-/* ==========  MOBILE VIEW: lahat ng @media mula sa style.css  ==========
-   Huwag baguhin ang pagkakasunod-sunod.  */
+/* ==========================================================
+   TERRAZA DE SUKOL - MOBILE / RESPONSIVE VIEW (all @media rules)
+   ========================================================== */
 
-/* ===== FIX NOTE: Location sticky pin (#location-btn / .location-fab) =====
-   - Desktop/laptop (>1140px): HIDDEN -> css/style.css, .location-fab { display: none; }
-   - Tablet/mobile (<=1140px): SHOWN  -> dito sa @media (max-width: 1140px) sa baba,
-     kasabay ng hamburger menu (.location-fab { display: grid; }).
-   - Bago ito: nakikita sa lahat ng view; ngayon tablet/mobile na lang.
-   - Inquire Now text: css/style.css .nav-inquire (text-transform: none na, dati uppercase). */
+/* All responsive @media rules from style.css + mobile_view.css.
+   Section order follows index.html. Do not reorder rules inside a section. */
 
-/* ---------- responsive header navigation (tablet + mobile drawer) ---------- */
+/* ==========================================================
+   HEADER (hero, follow us, slide dots, scroll down)
+   ========================================================== */
+
+@media (hover: hover) {
+  .follow-us__toggle:hover {
+    border-color: var(--cream);
+    background: rgba(232, 220, 197, .14);
+    color: #fff;
+  }
+
+  .follow-us__toggle:hover::before {
+    animation: followUsSheen .9s ease both;
+  }
+
+  .follow-us__toggle:hover .follow-us__arrow {
+    transform: translateX(4px);
+  }
+
+  .follow-us__social:hover {
+    border-color: var(--cream);
+    background: rgba(232, 220, 197, .14);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .follow-us__toggle,
+  .follow-us__arrow,
+  .follow-us__socials,
+  .follow-us__check:checked ~ .follow-us__socials,
+  .follow-us__socials > * { transition: none; }
+
+  .follow-us__toggle:hover::before { animation: none; }
+  .follow-us__toggle:hover .follow-us__arrow { transform: none; }
+}
+
+@media (max-width: 768px) {
+  .follow-us__toggle {
+    gap: .55rem;
+    height: 42px;
+    padding: 0 1.25rem;
+    font-size: .82rem;
+  }
+
+  .follow-us__socials {
+    --reveal-size: 36px;
+    --reveal-gap: .5rem;
+    --reveal-ml: .8rem;
+  }
+
+  .follow-us__divider { height: 1.5rem; }
+
+  .follow-us__social { font-size: .78rem; }
+}
+
+@media (max-width: 560px) {
+  .follow-us { row-gap: .65rem; }
+
+  .follow-us__toggle {
+    gap: .45rem;
+    height: 40px;
+    padding: 0 1rem;
+    font-size: .78rem;
+    letter-spacing: .1em;
+  }
+
+  .follow-us__arrow { font-size: .72rem; }
+
+  .follow-us__socials {
+    --reveal-size: 32px;
+    --reveal-gap: .4rem;
+    --reveal-ml: .65rem;
+  }
+
+  .follow-us__divider { height: 1.35rem; }
+
+  .follow-us__social { font-size: .72rem; }
+}
+
+@media (max-width: 360px) {
+  .follow-us__toggle {
+    padding: 0 .85rem;
+    font-size: .74rem;
+    letter-spacing: .08em;
+  }
+
+  .follow-us__socials {
+    --reveal-size: 29px;
+    --reveal-gap: .3rem;
+    --reveal-ml: .5rem;
+  }
+
+  .follow-us__social { font-size: .66rem; }
+}
+
+@media (max-width: 560px) {
+  .header-slides,
+  .header-overlay { inset: var(--nav-h) 0 0 0; }
+
+  /* HERO (mobile): 3/4 lang ng screen ang header (bawas ~1/4) para hindi
+     siksik ang picture/video at makikita ang background ng About sa ibaba.
+     Ang padding-top (var(--nav-h)) ay lugar ng nav bar na nasa itaas na ng video;
+     ang padding-bottom ay lugar para sa dots (104px) at V (52px). */
+  header {
+    height: 75vh;
+    height: 75svh;
+    padding-top: var(--nav-h);
+    padding-bottom: 144px;
+  }
+
+  /* HERO (mobile): centered heading; paragraph at Follow Us button ay parehong naka-left-align */
+  .hero-text {
+    width: 100%;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: fit-content(100%);
+    justify-content: center;
+  }
+  .hero-eyebrow { margin-bottom: .9rem; text-align: center; }
+  .hero-text h1 { font-size: 2.1rem; text-align: center; }
+  .hero-text h1 span { font-size: .88em; }
+  .hero-sub { font-size: .93rem; text-align: left; }
+  .hero-buttons { justify-content: flex-start; }
+  .hero-text h1 .h1-br-wide { display: none; }
+  .hero-text h1 .h1-br-mobile { display: inline; }
+
+  /* slide dots: horizontal na sa ilalim ng hero (para hindi tapakan ang centered text) */
+  .slide-dots {
+    top: auto;
+    bottom: 104px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+  }
+
+  /* V scroll arrow: itaas nang kaunti */
+  .scroll-down { bottom: 52px; }
+}
+
+@media (max-width: 360px) {
+  .hero-text { padding: 0 12px; }
+  .hero-text h1 { font-size: 1.9rem; }
+  .hero-sub { font-size: .84rem; }
+}
+
+@media (max-width: 560px) { .scroll-down { bottom: 72px; } }
+
+/* ==========================================================
+   NAVIGATION BAR (desktop scrolled fix + tablet/mobile drawer)
+   ========================================================== */
+
 @media (max-width: 1140px) {
   :root { --nav-h: 72px; }
 
-  /* FIX (location sticky pin): show sa tablet/mobile, kasabay ng hamburger menu */
-  .location-fab { display: grid; }
 
   .header-content {
     --nav-top: 92px;
@@ -170,6 +316,63 @@
   .header-content .nav-scrim { transition: none; }
 }
 
+@media (max-width: 560px) {
+  .header-content .nav-collapse {
+    width: min(360px, 86vw);
+    padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+  .header-content nav a { padding: 14px 2px; font-size: .8rem; }
+  .header-content .nav-inquire {
+    height: 38px;
+    padding: 0 .78rem;
+    gap: 0;
+    font-size: .74rem;
+    letter-spacing: .06em;
+  }
+  .header-content .nav-inquire i { display: none; }
+
+  /* NAV (MOBILE VIEW LANG — hindi kasama ang desktop/laptop/tablet):
+     gawing HINDI transparent ang nav bar — solid olive agad kahit nasa pinakataas,
+     at ilagay sa TAAS ng hero video (ang video/overlay ay nagsisimula sa ilalim ng bar). */
+  .header-content {
+    height: var(--nav-h);            /* 72px, compact agad — hindi na lumiliit sa scroll */
+    align-content: center;
+    background-color: var(--olive);
+    box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
+  }
+  .header-content::before { opacity: 0; }        /* tanggalin ang dark scrim sa likod ng nav */
+  .header-content .logo img { height: 78px; }
+}
+
+@media (max-width: 360px) {
+  .header-content { padding: 0 12px; column-gap: 6px; }
+  .header-content .logo img { height: 70px; }
+  .header-content .nav-toggle { width: 42px; height: 42px; }
+  .header-content .nav-inquire {
+    height: 36px;
+    padding: 0 .62rem;
+    font-size: .68rem;
+    letter-spacing: .04em;
+  }
+}
+
+/* FIX (desktop/laptop lang, >1140px, naka-scroll):
+   Ang grid row ay 100px (height ng logo img sa .scrolled) pero ang green bar ay 84px,
+   kaya dati ay ~8px na mas mababa sa gitna ang letters, logo, location at Inquire Now
+   (naka-center sila sa 100px row = 50px, samantalang gitna ng bar ay 42px).
+   Ito ang nagse-center ng buong row sa loob ng 84px bar kaya pantay na silang lahat. */
+@media (min-width: 1141px) {
+  .header-content.scrolled { align-content: center; }
+}
+
+/* ==========================================================
+   LOCATION (floating button, modal, maps)
+   ========================================================== */
+
+@media (max-width: 1140px) {
+  .location-fab { display: grid; }
+}
+
 @media (max-width: 900px) {
   .location-modal { padding: 16px; }
   .location-modal__dialog {
@@ -190,20 +393,6 @@
 }
 
 @media (max-width: 560px) {
-  .header-content .nav-collapse {
-    width: min(360px, 86vw);
-    padding: 18px 20px calc(24px + env(safe-area-inset-bottom, 0px));
-  }
-  .header-content nav a { padding: 14px 2px; font-size: .8rem; }
-  .header-content .nav-inquire {
-    height: 38px;
-    padding: 0 .78rem;
-    gap: 0;
-    font-size: .74rem;
-    letter-spacing: .06em;
-  }
-  .header-content .nav-inquire i { display: none; }
-
   /* floating location button: medyo maliit sa phone */
   .location-fab { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); padding: .36rem; }
 
@@ -233,76 +422,6 @@
   .location-actions { display: flex; flex-direction: column; margin-top: 2px; }
   #location-gps-btn { grid-column: auto; }
   .location-actions .loc-btn { width: 100%; }
-
-  /* NAV (MOBILE VIEW LANG — hindi kasama ang desktop/laptop/tablet):
-     gawing HINDI transparent ang nav bar — solid olive agad kahit nasa pinakataas,
-     at ilagay sa TAAS ng hero video (ang video/overlay ay nagsisimula sa ilalim ng bar). */
-  .header-content {
-    height: var(--nav-h);            /* 72px, compact agad — hindi na lumiliit sa scroll */
-    align-content: center;
-    background-color: var(--olive);
-    box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
-  }
-  .header-content::before { opacity: 0; }        /* tanggalin ang dark scrim sa likod ng nav */
-  .header-content .logo img { height: 78px; }
-  .header-slides,
-  .header-overlay { inset: var(--nav-h) 0 0 0; }
-
-  /* HERO (mobile): 3/4 lang ng screen ang header (bawas ~1/4) para hindi
-     siksik ang picture/video at makikita ang background ng About sa ibaba.
-     Ang padding-top (var(--nav-h)) ay lugar ng nav bar na nasa itaas na ng video;
-     ang padding-bottom ay lugar para sa dots (104px) at V (52px). */
-  header {
-    height: 75vh;
-    height: 75svh;
-    padding-top: var(--nav-h);
-    padding-bottom: 144px;
-  }
-
-  /* HERO (mobile): centered heading; paragraph at Follow Us button ay parehong naka-left-align */
-  .hero-text {
-    width: 100%;
-    padding: 0 16px;
-    display: grid;
-    grid-template-columns: fit-content(100%);
-    justify-content: center;
-  }
-  .hero-eyebrow { margin-bottom: .9rem; text-align: center; }
-  .hero-text h1 { font-size: 2.1rem; text-align: center; }
-  .hero-text h1 span { font-size: .88em; }
-  .hero-sub { font-size: .93rem; text-align: left; }
-  .hero-buttons { justify-content: flex-start; }
-  .hero-text h1 .h1-br-wide { display: none; }
-  .hero-text h1 .h1-br-mobile { display: inline; }
-
-  /* slide dots: horizontal na sa ilalim ng hero (para hindi tapakan ang centered text) */
-  .slide-dots {
-    top: auto;
-    bottom: 104px;
-    left: 50%;
-    transform: translateX(-50%);
-    flex-direction: row;
-  }
-
-  /* V scroll arrow: itaas nang kaunti */
-  .scroll-down { bottom: 52px; }
-}
-
-/* maliit na phone (<= 360px): siksikan ang bar pero sentro pa rin ang logo */
-@media (max-width: 360px) {
-  .header-content { padding: 0 12px; column-gap: 6px; }
-  .header-content .logo img { height: 70px; }
-  .header-content .nav-toggle { width: 42px; height: 42px; }
-  .header-content .nav-inquire {
-    height: 36px;
-    padding: 0 .62rem;
-    font-size: .68rem;
-    letter-spacing: .04em;
-  }
-
-  .hero-text { padding: 0 12px; }
-  .hero-text h1 { font-size: 1.9rem; }
-  .hero-sub { font-size: .84rem; }
 }
 
 @media (max-width: 400px) {
@@ -331,35 +450,19 @@
   }
 }
 
-/* ===== RESPONSIVE (Tablet) ===== */
-@media (max-width: 1024px) {
-  .marquee-heading { margin-bottom: 18px; gap: 12px; }
-  .marquee-heading__title { letter-spacing: .18em; }
-  .marquee-group { gap: 85px; padding-right: 85px; }
-  .logo-item { width: 95px; height: 60px; }
-  .logo-item img { max-height: 52px; max-width: 95px; }
-  .marquee-track { animation-duration: 65s; }
-  .marquee-wrapper::before,
-  .marquee-wrapper::after { width: 90px; }
+/* ==========================================================
+   HERO CARDS
+   ========================================================== */
+
+@media (max-width: 860px) { .hc-grid { grid-template-columns: repeat(2, 1fr); max-width: 420px; } }
+@media (max-width: 440px) {
+  .hc-grid { grid-template-columns: 1fr; max-width: 280px; }
+  .hc-card { min-height: 0; }
 }
 
-/* ===== RESPONSIVE (Mobile) ===== */
-@media (max-width: 600px) {
-  .logo-marquee-section { padding: 22px 0 18px; }
-  .marquee-heading { gap: 8px; margin-bottom: 16px; padding: 0 12px; }
-  .marquee-heading__title { font-size: .68rem; letter-spacing: .14em; }
-  .marquee-group { gap: 60px; padding-right: 60px; }
-  .logo-item { width: 75px; height: 48px; }
-  .logo-item img { max-height: 40px; max-width: 75px; }
-  .marquee-track { animation-duration: 55s; }
-  .marquee-wrapper::before,
-  .marquee-wrapper::after { width: 50px; }
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
+/* ==========================================================
+   ABOUT US
+   ========================================================== */
 
 @media (max-width: 900px) {
   .ab-wrap { grid-template-columns: 1fr; gap: 50px; }
@@ -372,16 +475,49 @@
   .ab-anim .ab-rv { opacity: 1; translate: none; transition: none; }
 }
 
-@media (max-width: 900px) { .rc-grid, .rc-four { grid-template-columns: repeat(2, 1fr); } }
+/* ==========================================================
+   LOGO MARQUEE
+   ========================================================== */
 
-@media (max-width: 560px) {
-  .rc-grid, .rc-four { grid-template-columns: 1fr; }
-  .rc-card, .rc-card:nth-child(even) { margin: 0; }
+@media (max-width: 1024px) {
+  .marquee-heading { margin-bottom: 18px; gap: 12px; }
+  .marquee-heading__title { letter-spacing: .18em; }
+  .marquee-group { gap: 85px; padding-right: 85px; }
+  .logo-item { width: 95px; height: 60px; }
+  .logo-item img { max-height: 52px; max-width: 95px; }
+  .marquee-track { animation-duration: 65s; }
+  .marquee-wrapper::before,
+  .marquee-wrapper::after { width: 90px; }
 }
 
-@media (hover: none) { .rc-info p { max-height: 160px; opacity: 1; margin-top: 8px; } }
+@media (max-width: 600px) {
+  .logo-marquee-section { padding: 22px 0 18px; }
+  .marquee-heading { gap: 8px; margin-bottom: 16px; padding: 0 12px; }
+  .marquee-heading__title { font-size: .68rem; letter-spacing: .14em; }
+  .marquee-group { gap: 60px; padding-right: 60px; }
+  .logo-item { width: 75px; height: 48px; }
+  .logo-item img { max-height: 40px; max-width: 75px; }
+  .marquee-track { animation-duration: 55s; }
+  .marquee-wrapper::before,
+  .marquee-wrapper::after { width: 50px; }
+}
 
-/* REVIEW POP-UP: mas maliit at mas mababa sa tablet (<=1024px) */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+@media (max-width: 768px) {
+  .ft-wrap { grid-template-columns: 1fr; gap: 30px; }
+}
+
+/* ==========================================================
+   REVIEW POP-UP
+   ========================================================== */
+
 @media (max-width: 1024px) {
   .rv-pop {
     width: min(250px, calc(100vw - 32px));
@@ -423,27 +559,32 @@
 
 @media (prefers-reduced-motion: reduce) { .rv-pop { transition: none; } }
 
-/* ==========  FIX (mobile view): horizontal scroll + blankong espasyo sa kanan  ==========
-   SANHI: ang Google Map iframe sa #location (index.html) ay may inline na
-          width="600" height="450" — pag mas maliit sa 600px ang viewport, lumalampas
-          ito sa kanan kaya may scroll pakanan at blankong espasyo.
-   BINAGO (<=640px lang): hindi na sinusunod ang fixed 600px na lapad — 100% na lang
-          ng screen at 4:3 ang ratio (dating 600 x 450).
-   HINDI GINALAW: desktop/tablet na mas malaki sa 640px (600 x 450 pa rin). */
-@media (max-width: 640px) {
-  #location iframe {
-    display: block;
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
+/* ==========================================================
+   FAQ (floating panel + old FAQ)
+   ========================================================== */
+
+/* ---------- desktop/laptop: itago ang lumang FAQ sa baba ng page ---------- */
+@media (min-width: 1141px) {
+  .faq-old { display: none; }
+  .faq-fab {
+    border: 0;
+    background: #5E6942;
   }
 }
 
-/* ==========  FAQ: tablet/mobile (<=1140px)  ==========
-   Kanan-baba = location sticky icon (siya ang pumalit sa puwesto ng FAQ button).
-   FAQ = vertical edge tab sa kaliwa-baba, kapantay ng location icon.
-   Pag pinindot, ang FAQ panel ay bumubukas mula sa kaliwa. */
+/* ---------- tablet/mobile: wala munang floating FAQ (ikaw na bahala dito) ---------- */
+@media (max-width: 1140px) {
+  .faq-fab,
+  .faq-panel { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-fab, .faq-fab.is-at-top, .faq-panel, .faq-item summary::after,
+  .faq-fab::before, .faq-fab::after,
+  .faq-fab:hover::before, .faq-fab:hover::after { transition: none; }
+  .faq-fab.is-appearing { animation: none; }
+}
+
 @media (max-width: 1140px) {
   .faq-old { display: none; }
 
@@ -508,5 +649,39 @@
   }
 }
 
-/* ==========  HERO CARDS (mobile): itaas ang V scroll-down para hindi matakpan ng cards  ========== */
-@media (max-width: 560px) { .scroll-down { bottom: 72px; } }
+/* ==========================================================
+   COMMENTED OUT (HINDI NA GINAGAMIT)
+   ========================================================== */
+
+/* ---------- LUMANG ROOMS & COTTAGES RESPONSIVE (.rc-grid / .rc-four / .rc-card / .rc-info) ---------- */
+/*
+@media (max-width: 900px) { .rc-grid, .rc-four { grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 560px) {
+  .rc-grid, .rc-four { grid-template-columns: 1fr; }
+  .rc-card, .rc-card:nth-child(even) { margin: 0; }
+}
+
+@media (hover: none) { .rc-info p { max-height: 160px; opacity: 1; margin-top: 8px; } }
+*/
+
+/* ---------- LUMANG LOCATION IFRAME FIX (#location iframe) - div na ang map ngayon ---------- */
+/*
+/ * ==========  FIX (mobile view): horizontal scroll + blankong espasyo sa kanan  ==========
+   SANHI: ang Google Map iframe sa #location (index.html) ay may inline na
+          width="600" height="450" — pag mas maliit sa 600px ang viewport, lumalampas
+          ito sa kanan kaya may scroll pakanan at blankong espasyo.
+   BINAGO (<=640px lang): hindi na sinusunod ang fixed 600px na lapad — 100% na lang
+          ng screen at 4:3 ang ratio (dating 600 x 450).
+   HINDI GINALAW: desktop/tablet na mas malaki sa 640px (600 x 450 pa rin). * /
+@media (max-width: 640px) {
+  #location iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+}
+*/
+

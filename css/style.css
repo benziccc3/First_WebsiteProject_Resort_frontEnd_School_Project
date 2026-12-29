@@ -1,4 +1,14 @@
-/* ==========  container and variable of color  ========== */
+/* ==========================================================
+   TERRAZA DE SUKOL - MAIN STYLESHEET (section order follows index.html)
+   ========================================================== */
+
+/* Mobile / responsive rules: css/mobile_view.css
+   Upgrade styles (original lines 2185-2247) are kept untouched at the bottom. */
+
+/* ==========================================================
+   BASE / VARIABLES
+   ========================================================== */
+
 :root {
   --olive: #4B5136;
   --walnut: #6B4426;
@@ -15,7 +25,13 @@ body { background: var(--card); color: var(--text); font-family: 'Segoe UI', Ari
 /* para hindi matakpan ng nav ang section kapag pinindot ang link */
 section[id] { scroll-margin-top: var(--nav-h); }
 
-/* ==========  HEADER  ========== */
+/* para walang scrollbar na pahalang dahil sa malalaking picture */
+main img { max-width: 100%; height: auto; }
+
+/* ==========================================================
+   HEADER (slides, overlay, hero text, buttons, follow us, dots, scroll down)
+   ========================================================== */
+
 header {
   position: relative;
   height: 100vh;
@@ -55,125 +71,6 @@ header {
   background: linear-gradient(rgba(47,42,34,.55), rgba(30, 22, 22, 0.35) 50%, rgba(47,42,34,.65));
 }
 
-/* ==========  NAVIGATION  ========== */
-.header-content {
-  --nav-ease: cubic-bezier(.22, 1, .36, 1);
-  --nav-top: 124px;
-  --nav-scrolled: 84px;
-
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--nav-top);
-  z-index: 100;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  column-gap: 16px;
-  padding: 0 clamp(24px, 3vw, 52px);
-  background-color: transparent;                 /* transparent sa pinakataas */
-  transition: height .5s var(--nav-ease), background-color .45s ease, box-shadow .45s ease;
-}
-
-/* bahagyang pagpapadilim sa taas para mabasa ang text sa hero */
-.header-content::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(24, 23, 16, .52) 0%, rgba(24, 23, 16, .22) 60%, rgba(24, 23, 16, 0) 100%);
-  opacity: 1;
-  transition: opacity .45s ease;
-  pointer-events: none;
-}
-
-.header-content.scrolled {                 /* lalabas pagkababa */
-  height: var(--nav-scrolled);
-  background-color: var(--olive);
-  box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
-}
-.header-content.scrolled::before { opacity: 0; }
-
-/* FIX (desktop/laptop lang, >1140px, naka-scroll):
-   Ang grid row ay 100px (height ng logo img sa .scrolled) pero ang green bar ay 84px,
-   kaya dati ay ~8px na mas mababa sa gitna ang letters, logo, location at Inquire Now
-   (naka-center sila sa 100px row = 50px, samantalang gitna ng bar ay 42px).
-   Ito ang nagse-center ng buong row sa loob ng 84px bar kaya pantay na silang lahat. */
-@media (min-width: 1141px) {
-  .header-content.scrolled { align-content: center; }
-}
-
-.header-content .nav-collapse { display: contents; }
-.header-content .nav-collapse__head { display: none; }
-
-.header-content .logo {
-  grid-column: 1;
-  justify-self: start;
-  z-index: 4;
-  display: inline-flex;
-  align-items: center;
-}
-.header-content .logo img {
-  height: 144px;
-  width: auto;
-  display: block;
-  transition: height .5s var(--nav-ease);
-}
-.header-content.scrolled .logo img { height: 100px; }
-
-.header-content nav {
-  grid-column: 2;
-  justify-self: center;
-  z-index: 2;
-}
-.header-content nav ul {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: clamp(1.2rem, 2vw, 2.25rem);
-}
-.header-content nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  padding: .55rem 0;
-  color: var(--cream);
-  text-decoration: none;
-  text-transform: uppercase;
-  font-size: clamp(.78rem, .7vw, .86rem);
-  font-weight: 600;
-  letter-spacing: .11em;
-  white-space: nowrap;
-}
-/* ===== hover: linya sa taas at baba (original animation) ===== */
-.header-content nav a::before,
-.header-content nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: var(--cream);
-  transition: width .3s ease;
-}
-.header-content nav a::before { top: 0; }
-.header-content nav a::after  { bottom: 0; left: auto; right: 0; }
-
-.header-content nav a:hover::before,
-.header-content nav a:hover::after { width: 100%; }
-
-/* naka-stay ang linya sa active na link */
-.header-content nav a.active::before,
-.header-content nav a.active::after { width: 100%; }
-
-.header-content nav a:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 4px;
-  border-radius: 2px;
-}
-
-/* ==========  HERO TEXT  ========== */
 .hero-text {
   position: relative;
   z-index: 2;
@@ -208,36 +105,13 @@ header {
   opacity: .9;
 }
 
-/* ==========  HERO BUTTONS  ========== */
 .hero-buttons {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
   margin-top: 2rem;
 }
-.btn {
-  display: inline-flex;           /* ← bago */
-  align-items: center;            /* ← bago */
-  gap: .6rem;                     /* ← bago */
-  padding: .85rem 1.8rem;
-  border-radius: 50px;
-  border: 1px solid var(--cream);
-  font-size: .85rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-decoration: none;
-  transition: background .3s ease, color .3s ease, border-color .3s ease;
-}
 
-.btn i { font-size: .95rem; }     /* ← bago, idikit sa ilalim ng .btn */
-
-
-.btn-primary { background: var(--cream); color: var(--text); }
-.btn-primary:hover { background: var(--walnut); border-color: var(--walnut); color: var(--cream); }
-.btn-outline { background: transparent; color: var(--cream); }
-.btn-outline:hover { background: var(--cream); color: var(--text); }
-
-/* ==========  FOLLOW US (hero social reveal)  ========== */
 .follow-us {
   position: relative;
   display: inline-flex;
@@ -391,28 +265,6 @@ header {
   text-decoration: none;
 }
 
-@media (hover: hover) {
-  .follow-us__toggle:hover {
-    border-color: var(--cream);
-    background: rgba(232, 220, 197, .14);
-    color: #fff;
-  }
-
-  .follow-us__toggle:hover::before {
-    animation: followUsSheen .9s ease both;
-  }
-
-  .follow-us__toggle:hover .follow-us__arrow {
-    transform: translateX(4px);
-  }
-
-  .follow-us__social:hover {
-    border-color: var(--cream);
-    background: rgba(232, 220, 197, .14);
-    color: #fff;
-  }
-}
-
 @keyframes followUsSheen {
   0% { opacity: 0; transform: translateX(-170%) skewX(-20deg); }
   18% { opacity: 1; }
@@ -425,77 +277,6 @@ header {
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .follow-us__toggle,
-  .follow-us__arrow,
-  .follow-us__socials,
-  .follow-us__check:checked ~ .follow-us__socials,
-  .follow-us__socials > * { transition: none; }
-
-  .follow-us__toggle:hover::before { animation: none; }
-  .follow-us__toggle:hover .follow-us__arrow { transform: none; }
-}
-
-@media (max-width: 768px) {
-  .follow-us__toggle {
-    gap: .55rem;
-    height: 42px;
-    padding: 0 1.25rem;
-    font-size: .82rem;
-  }
-
-  .follow-us__socials {
-    --reveal-size: 36px;
-    --reveal-gap: .5rem;
-    --reveal-ml: .8rem;
-  }
-
-  .follow-us__divider { height: 1.5rem; }
-
-  .follow-us__social { font-size: .78rem; }
-}
-
-@media (max-width: 560px) {
-  .follow-us { row-gap: .65rem; }
-
-  .follow-us__toggle {
-    gap: .45rem;
-    height: 40px;
-    padding: 0 1rem;
-    font-size: .78rem;
-    letter-spacing: .1em;
-  }
-
-  .follow-us__arrow { font-size: .72rem; }
-
-  .follow-us__socials {
-    --reveal-size: 32px;
-    --reveal-gap: .4rem;
-    --reveal-ml: .65rem;
-  }
-
-  .follow-us__divider { height: 1.35rem; }
-
-  .follow-us__social { font-size: .72rem; }
-}
-
-@media (max-width: 360px) {
-  .follow-us__toggle {
-    padding: 0 .85rem;
-    font-size: .74rem;
-    letter-spacing: .08em;
-  }
-
-  .follow-us__socials {
-    --reveal-size: 29px;
-    --reveal-gap: .3rem;
-    --reveal-ml: .5rem;
-  }
-
-  .follow-us__social { font-size: .66rem; }
-}
-
-/* ==========  SLIDE DOTS (kaliwa)  ========== */
 .slide-dots {
   position: absolute;
   left: 2.5%;
@@ -540,7 +321,6 @@ header {
 .slide-dots button.active::before { background: var(--cream); }
 .slide-dots button.active::after  { opacity: 1; transform: scale(1); }
 
-/* ==========  SCROLL DOWN (V, walang bilog)  ========== */
 .scroll-down {
   position: absolute;
   bottom: 28px;
@@ -562,8 +342,118 @@ header {
   margin-top: -6px;
 }
 
+/* ==========================================================
+   NAVIGATION BAR (links, scrolled states, nav actions, hamburger, scrim)
+   ========================================================== */
 
-/* ==========  NAV ACTIONS: location icon + inquire button  ========== */
+.header-content {
+  --nav-ease: cubic-bezier(.22, 1, .36, 1);
+  --nav-top: 124px;
+  --nav-scrolled: 84px;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-top);
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 0 clamp(24px, 3vw, 52px);
+  background-color: transparent;                 /* transparent sa pinakataas */
+  transition: height .5s var(--nav-ease), background-color .45s ease, box-shadow .45s ease;
+}
+
+/* bahagyang pagpapadilim sa taas para mabasa ang text sa hero */
+.header-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(24, 23, 16, .52) 0%, rgba(24, 23, 16, .22) 60%, rgba(24, 23, 16, 0) 100%);
+  opacity: 1;
+  transition: opacity .45s ease;
+  pointer-events: none;
+}
+
+.header-content.scrolled {                 /* lalabas pagkababa */
+  height: var(--nav-scrolled);
+  background-color: var(--olive);
+  box-shadow: 0 12px 32px rgba(28, 26, 18, .22);
+}
+.header-content.scrolled::before { opacity: 0; }
+
+.header-content .nav-collapse { display: contents; }
+.header-content .nav-collapse__head { display: none; }
+
+.header-content .logo {
+  grid-column: 1;
+  justify-self: start;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+}
+.header-content .logo img {
+  height: 144px;
+  width: auto;
+  display: block;
+  transition: height .5s var(--nav-ease);
+}
+.header-content.scrolled .logo img { height: 100px; }
+
+.header-content nav {
+  grid-column: 2;
+  justify-self: center;
+  z-index: 2;
+}
+.header-content nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 2vw, 2.25rem);
+}
+.header-content nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: .55rem 0;
+  color: var(--cream);
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: clamp(.78rem, .7vw, .86rem);
+  font-weight: 600;
+  letter-spacing: .11em;
+  white-space: nowrap;
+}
+/* ===== hover: linya sa taas at baba (original animation) ===== */
+.header-content nav a::before,
+.header-content nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--cream);
+  transition: width .3s ease;
+}
+.header-content nav a::before { top: 0; }
+.header-content nav a::after  { bottom: 0; left: auto; right: 0; }
+
+.header-content nav a:hover::before,
+.header-content nav a:hover::after { width: 100%; }
+
+/* naka-stay ang linya sa active na link */
+.header-content nav a.active::before,
+.header-content nav a.active::after { width: 100%; }
+
+.header-content nav a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 .header-content .nav-actions {
   grid-column: 3;
   justify-self: end;
@@ -644,7 +534,6 @@ header {
   outline-offset: 3px;
 }
 
-/* ==========  HAMBURGER + SCRIM (tablet / mobile lang)  ========== */
 .header-content .nav-toggle {
   display: none;
   grid-column: 3;
@@ -693,9 +582,8 @@ header {
 body.nav-open { overflow: hidden; }
 
 /* ==========================================================
-   LOCATION: FLOATING BUTTON, MODAL, MAP + RESPONSIVE STATES
+   LOCATION FLOATING BUTTON + LOCATION MODAL + MAPS
    ========================================================== */
-
 
 /* ---------- floating location button (sticky, kanan-baba) ---------- */
 /* kulay: Cream + Sage Green
@@ -1514,14 +1402,96 @@ body.location-open { overflow: hidden; }
   animation: locUserPulse 2s ease-out infinite;
 }
 
+/* ==========================================================
+   HERO CARDS
+   ========================================================== */
 
-/* para walang scrollbar na pahalang dahil sa malalaking picture */
-main img { max-width: 100%; height: auto; }
-
+.hc {
+  position: relative;
+  padding: 44px 24px;
+  /* mga alon sa likod, gamit ang kulay ng site */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300C250 260 330 90 560 0H900C620 70 560 240 330 300Z' fill='%23E8DCC5' opacity='.45'/%3E%3Cpath d='M520 300C700 100 1000 20 1300 0H1600V60C1200 80 900 160 760 300Z' fill='%23E8DCC5' opacity='.65'/%3E%3Cpath d='M880 300C1050 170 1300 130 1600 170V300Z' fill='%234B5136' opacity='.10'/%3E%3Cpath d='M300 300C600 250 900 250 1200 300Z' fill='%234B5136' opacity='.14'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
+    #F9F6F0;
+}
+.hc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 23px;
+  max-width: 812px;
+  margin: 0 auto;
+}
+.hc-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 195px;
+  padding: 36px 22px 24px;
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 0 24px rgba(47, 42, 34, .10);
+}
+.hc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--olive);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform .4s ease;
+}
+.hc-card i  { display: block; font-size: 1.6rem; line-height: 1; color: var(--olive); }
+.hc-card h3 { margin: 14px 0 12px; font-size: .94rem; }
+.hc-card p  { font-size: .8rem; line-height: 1.75; }
+.hc-card i, .hc-card h3, .hc-card p { transition: color .4s ease; }
+.hc-card:hover::before,
+.hc-card:focus-visible::before { transform: scaleY(1); }
+.hc-card:hover, .hc-card:hover i,
+.hc-card:focus-visible, .hc-card:focus-visible i { color: #fff; }
 
 /* ==========================================================
-   LOGO MARQUEE SECTION (Decorative BG + Top Heading + Logos)
+   ABOUT US
    ========================================================== */
+
+.ab { padding: 110px 24px; background: #F9F6F0; font-family: 'Barlow', 'Segoe UI', sans-serif; }
+.ab-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; max-width: 1150px; margin: 0 auto; }
+
+.ab-photos { position: relative; margin-bottom: 40px; }
+.ab-frame { overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
+.ab-main { width: 100%; height: 100%; object-fit: cover; animation: abZoom 16s ease-in-out infinite alternate; }
+.ab-year { position: absolute; top: 30px; left: -30px; padding: 20px 24px; background: var(--olive); color: var(--cream); text-align: center; }
+.ab-year strong { display: block; font: 600 2rem 'Playfair Display', Georgia, serif; }
+.ab-year span { font-size: .75rem; }
+.ab-small { position: absolute; right: -36px; bottom: -40px; width: 54%; aspect-ratio: 3 / 2; object-fit: cover; border: 5px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+
+.ab-label { color: var(--walnut); font-weight: 600; margin-bottom: 12px; }
+.ab-text h2 { font: 600 clamp(2rem, 3.6vw, 3.2rem)/1.15 'Playfair Display', Georgia, serif; }
+.ab-text h2 em { color: #A8813F; }
+.ab-text p { line-height: 1.8; margin-bottom: 14px; }
+.ab-text .ab-quote { margin: 20px 0; color: var(--walnut); font: italic 1.2rem/1.6 'Playfair Display', Georgia, serif; }
+.ab-stats { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--cream); list-style: none; font-size: .85rem; }
+.ab-stats strong { display: block; color: var(--walnut); font: 600 1.9rem 'Playfair Display', Georgia, serif; }
+
+/* paglitaw habang nag-i-scroll */
+.ab-anim .ab-rv { opacity: 0; translate: 0 45px; transition: opacity 1s ease, translate 1s ease; }
+.ab-anim .ab-rv.show { opacity: 1; translate: 0 0; }
+@keyframes abZoom { to { transform: scale(1.08); } }
+
+/* ==========================================================
+   ROOMS & COTTAGES (active animation hooks; upgraded styles are in the untouched block)
+   ========================================================== */
+
+.rc { padding: 100px 24px 110px; background: radial-gradient(circle at top, #454C30, #2F3424 55%, #262A1D); font-family: 'Barlow', 'Segoe UI', sans-serif; }
+
+.rc-anim .rc-rv { opacity: 0; translate: 0 90px; transition: opacity 1s ease, translate 1s cubic-bezier(.22,1,.36,1); }
+.rc-anim .rc-rv.show { opacity: 1; translate: 0 0; }
+
+/* ==========================================================
+   LOGO MARQUEE
+   ========================================================== */
+
 .logo-marquee-section {
   /* >>> PALITAN ITO NG TAMANG PATH NG BACKGROUND PICTURE MO <<< */
   background-image: url("../image_V2/Logo_of_Partnership_carosel/background_marquee.png");
@@ -1668,73 +1638,27 @@ main img { max-width: 100%; height: auto; }
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
+/* ==========================================================
+   FOOTER + CONTACT
+   ========================================================== */
 
-/* ===== ABOUT US ===== */
-.ab { padding: 110px 24px; background: #F9F6F0; font-family: 'Barlow', 'Segoe UI', sans-serif; }
-.ab-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; max-width: 1150px; margin: 0 auto; }
+footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f3222; text-align: left; }
+.ft-wrap { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr; gap: 50px;
+           max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
+.ft-logo { width: 140px; height: auto; }
+.ft p { line-height: 1.7; }
+.ft h3 { margin: 0 0 20px; font: 700 1.3rem Georgia, serif; }
+.ft a { color: #4b5136; text-decoration: none; }
+.ft a:hover { text-decoration: underline; }
+.ft p.ft-copy { max-width: none; width: 100%; margin: 0; padding: 24px; box-sizing: border-box; background: #1d1f14; color: #fff; text-align: center; }
 
-.ab-photos { position: relative; margin-bottom: 40px; }
-.ab-frame { overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 30px 60px rgba(0,0,0,.18); }
-.ab-main { width: 100%; height: 100%; object-fit: cover; animation: abZoom 16s ease-in-out infinite alternate; }
-.ab-year { position: absolute; top: 30px; left: -30px; padding: 20px 24px; background: var(--olive); color: var(--cream); text-align: center; }
-.ab-year strong { display: block; font: 600 2rem 'Playfair Display', Georgia, serif; }
-.ab-year span { font-size: .75rem; }
-.ab-small { position: absolute; right: -36px; bottom: -40px; width: 54%; aspect-ratio: 3 / 2; object-fit: cover; border: 5px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.25); }
+/* CONTACT: hindi matakpan ng nav kapag pinindot ang #contact link */
+#contact { scroll-margin-top: var(--nav-h); }
 
-.ab-label { color: var(--walnut); font-weight: 600; margin-bottom: 12px; }
-.ab-text h2 { font: 600 clamp(2rem, 3.6vw, 3.2rem)/1.15 'Playfair Display', Georgia, serif; }
-.ab-text h2 em { color: #A8813F; }
-.ab-text p { line-height: 1.8; margin-bottom: 14px; }
-.ab-text .ab-quote { margin: 20px 0; color: var(--walnut); font: italic 1.2rem/1.6 'Playfair Display', Georgia, serif; }
-.ab-stats { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--cream); list-style: none; font-size: .85rem; }
-.ab-stats strong { display: block; color: var(--walnut); font: 600 1.9rem 'Playfair Display', Georgia, serif; }
+/* ==========================================================
+   REVIEW POP-UP
+   ========================================================== */
 
-/* paglitaw habang nag-i-scroll */
-.ab-anim .ab-rv { opacity: 0; translate: 0 45px; transition: opacity 1s ease, translate 1s ease; }
-.ab-anim .ab-rv.show { opacity: 1; translate: 0 0; }
-@keyframes abZoom { to { transform: scale(1.08); } }
-
-
-.ab-tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--cream);
-  list-style: none;
-  font-size: .95rem;
-}
-.ab-tags li + li::before {
-  content: "•";
-  margin-right: 18px;
-  color: #A8A89C;
-}
-
-
-/* ===== ROOMS AND COTTAGES ===== */
-.rc { padding: 100px 24px 110px; background: radial-gradient(circle at top, #454C30, #2F3424 55%, #262A1D); font-family: 'Barlow', 'Segoe UI', sans-serif; }
-.rc-head { text-align: center; color: var(--cream); margin-bottom: 40px; }
-.rc-head h2 { color: #fff; font: 600 clamp(2rem, 4vw, 3.2rem)/1.15 'Playfair Display', Georgia, serif; }
-.rc-head em { display: block; color: #D9BC84; }
-.rc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1050px; margin: 0 auto 100px; padding-bottom: 36px; }
-.rc-four { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin-bottom: 0; }
-.rc-card { position: relative; overflow: hidden; aspect-ratio: 3 / 4; margin-top: 36px; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
-.rc-card:nth-child(even) { margin-top: 0; margin-bottom: 36px; }
-.rc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
-.rc-info { position: absolute; inset: auto 0 0; padding: 60px 20px 22px; background: linear-gradient(transparent, rgba(20,22,14,.92)); }
-.rc-info h3 { font: 600 1.35rem 'Playfair Display', Georgia, serif; }
-.rc-info span { color: #D9BC84; font-size: .85rem; }
-.rc-info p { max-height: 0; opacity: 0; overflow: hidden; font-size: .88rem; line-height: 1.55; transition: max-height .5s ease, opacity .5s ease; }
-.rc-card:hover img, .rc-card:focus img { transform: scale(1.08); }
-.rc-card:hover p, .rc-card:focus p { max-height: 160px; opacity: 1; margin-top: 8px; }
-
-.rc-anim .rc-rv { opacity: 0; translate: 0 90px; transition: opacity 1s ease, translate 1s cubic-bezier(.22,1,.36,1); }
-.rc-anim .rc-rv.show { opacity: 1; translate: 0 0; }
-
-
-/* ===== REVIEW POP-UP ===== */
 .rv-pop {
   position: fixed;
   left: 24px;
@@ -1820,105 +1744,8 @@ main img { max-width: 100%; height: auto; }
 .rv-pop:focus-within .rv-ring-fg { animation-play-state: paused; }   /* hihinto kapag binabasa */
 @keyframes rvCount { to { stroke-dashoffset: 106.8; } }
 
-
-
-
-
-
-
-
-
-
-/* ===== GALLERY: 3D coverflow ===== */
-.gl { padding: 70px 0; background: #f6f1e6; text-align: center; overflow: hidden; scroll-margin-top: 70px; }
-.gl-title { margin: 0; font: 700 2.4rem Georgia, serif; color: #4b5136; }
-.gl-sub { margin: 8px 0 30px; color: #6b6a58; }
-
-.gl-stage { position: relative; height: 430px; perspective: 1200px; }
-.gl-track { position: relative; height: 100%; transform-style: preserve-3d; }
-
-.gl-card {
-  position: absolute; top: 15px; left: 50%;
-  width: min(340px, 72vw); margin-left: calc(min(340px, 72vw) / -2);
-  background: #fffdf8; box-shadow: 0 14px 30px rgba(40, 44, 25, .18);
-  cursor: pointer;
-  transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .8s, filter .8s;
-}
-.gl-card img { display: block; width: 100%; height: 230px; object-fit: cover; }
-.gl-card h3 { margin: 18px 12px 6px; font: 400 1.35rem Georgia, serif; color: #4b5136; }
-.gl-card p { margin: 0 14px 16px; font-size: .9rem; color: #6b6a58; min-height: 2.6em; }
-
-.gl-btn {
-  margin-bottom: 22px; padding: 10px 22px; border: 0; border-radius: 4px;
-  background: #4b5136; color: #f3ead6; font-weight: 700; cursor: pointer;
-}
-.gl-btn:hover { background: #6a7248; }
-
-.gl-arrow {
-  position: absolute; top: 45%; z-index: 20; width: 46px; height: 46px;
-  border: 0; border-radius: 50%; background: #e8dcc4; color: #4b5136;
-  font-size: 1.8rem; cursor: pointer;
-}
-.gl-prev { left: 16px; }
-.gl-next { right: 16px; }
-
-.gl-modal { width: min(1000px, 92vw); max-height: 88vh; padding: 20px; border: 0; border-radius: 12px; background: #fffdf8; }
-.gl-modal::backdrop { background: rgba(20, 22, 12, .8); }
-.gl-modal-head { display: flex; justify-content: space-between; align-items: center; color: #4b5136; }
-.gl-modal-head h3 { margin: 0; font: 700 1.5rem Georgia, serif; }
-.gl-close { border: 0; background: none; font-size: 2rem; cursor: pointer; }
-.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 16px; }
-.gl-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
-.gl-grid img.big { grid-column: 1 / -1; height: auto; max-height: 70vh; object-fit: contain; cursor: zoom-out; }
-
-@media (prefers-reduced-motion: reduce) { .gl-card { transition: none; } }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* ===== FOOTER ===== */
-footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f3222; text-align: left; }
-.ft-wrap { display: grid; grid-template-columns: 1.3fr 1.2fr .8fr; gap: 50px;
-           max-width: 1200px; margin: 0 auto; padding: 0 24px 40px; }
-.ft-logo { width: 140px; height: auto; }
-.ft p { line-height: 1.7; }
-.ft h3 { margin: 0 0 20px; font: 700 1.3rem Georgia, serif; }
-.ft h4 { margin: 0 0 4px; font: 400 1rem Georgia, serif; }
-.ft a { color: #4b5136; text-decoration: none; }
-.ft a:hover { text-decoration: underline; }
-.ft-item { display: flex; align-items: center; gap: 16px; padding: 16px 0;
-           border-bottom: 1px solid rgba(75, 81, 54, .25); }
-.ft-item > i { width: 36px; font-size: 2.2rem; text-align: center; color: #4b5136; }
-.ft-social { font-size: 2rem; }
-.ft p.ft-copy { max-width: none; width: 100%; margin: 0; padding: 24px; box-sizing: border-box; background: #1d1f14; color: #fff; text-align: center; }
-
-
-.ft-icons { display: flex; gap: 24px; }
-.ft a.ft-social:hover { text-decoration: none; opacity: .7; }
-
-@media (max-width: 768px) {
-  .ft-wrap { grid-template-columns: 1fr; gap: 30px; }
-}
-
-
-
-
-
-
-
 /* ==========================================================
-   FLOATING FAQ (desktop at laptop lang, >1140px)
-   Gamit ang kulay mula sa :root ng style.css
+   FAQ (FLOATING PANEL)
    ========================================================== */
 
 /* ---------- button sa kanang baba ---------- */
@@ -2103,84 +1930,135 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 .faq-min:focus-visible,
 .faq-item summary:focus-visible { outline: 2px solid var(--walnut); outline-offset: 2px; }
 
-/* ---------- desktop/laptop: itago ang lumang FAQ sa baba ng page ---------- */
-@media (min-width: 1141px) {
-  .faq-old { display: none; }
-  .faq-fab {
-    border: 0;
-    background: #5E6942;
-  }
-}
+/* ==========================================================
+   COMMENTED OUT (HINDI NA GINAGAMIT) - huwag galawin ang active code sa itaas
+   ========================================================== */
 
-/* ---------- tablet/mobile: wala munang floating FAQ (ikaw na bahala dito) ---------- */
-@media (max-width: 1140px) {
-  .faq-fab,
-  .faq-panel { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .faq-fab, .faq-fab.is-at-top, .faq-panel, .faq-item summary::after,
-  .faq-fab::before, .faq-fab::after,
-  .faq-fab:hover::before, .faq-fab:hover::after { transition: none; }
-  .faq-fab.is-appearing { animation: none; }
-}
-
-/* ==========  CONTACT (footer): hindi matakpan ng nav kapag pinindot ang #contact link  ========== */
-#contact { scroll-margin-top: var(--nav-h); }
-
-/* ==========  HERO CARDS  ========== */
-.hc {
-  position: relative;
-  padding: 44px 24px;
-  /* mga alon sa likod, gamit ang kulay ng site */
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300C250 260 330 90 560 0H900C620 70 560 240 330 300Z' fill='%23E8DCC5' opacity='.45'/%3E%3Cpath d='M520 300C700 100 1000 20 1300 0H1600V60C1200 80 900 160 760 300Z' fill='%23E8DCC5' opacity='.65'/%3E%3Cpath d='M880 300C1050 170 1300 130 1600 170V300Z' fill='%234B5136' opacity='.10'/%3E%3Cpath d='M300 300C600 250 900 250 1200 300Z' fill='%234B5136' opacity='.14'/%3E%3C/svg%3E") center / 100% 100% no-repeat,
-    #F9F6F0;
-}
-.hc-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 23px;
-  max-width: 812px;
-  margin: 0 auto;
-}
-.hc-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  min-height: 195px;
-  padding: 36px 22px 24px;
-  background: #fff;
-  color: var(--text);
+/* ---------- LUMANG HERO BUTTONS (.btn / .btn-primary / .btn-outline) - hindi na ginagamit sa HTML ---------- */
+/*
+.btn {
+  display: inline-flex;           / * ← bago * /
+  align-items: center;            / * ← bago * /
+  gap: .6rem;                     / * ← bago * /
+  padding: .85rem 1.8rem;
+  border-radius: 50px;
+  border: 1px solid var(--cream);
+  font-size: .85rem;
+  font-weight: 600;
+  letter-spacing: .06em;
   text-decoration: none;
-  box-shadow: 0 0 24px rgba(47, 42, 34, .10);
-}
-.hc-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--olive);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform .4s ease;
-}
-.hc-card i  { display: block; font-size: 1.6rem; line-height: 1; color: var(--olive); }
-.hc-card h3 { margin: 14px 0 12px; font-size: .94rem; }
-.hc-card p  { font-size: .8rem; line-height: 1.75; }
-.hc-card i, .hc-card h3, .hc-card p { transition: color .4s ease; }
-.hc-card:hover::before,
-.hc-card:focus-visible::before { transform: scaleY(1); }
-.hc-card:hover, .hc-card:hover i,
-.hc-card:focus-visible, .hc-card:focus-visible i { color: #fff; }
-
-@media (max-width: 860px) { .hc-grid { grid-template-columns: repeat(2, 1fr); max-width: 420px; } }
-@media (max-width: 440px) {
-  .hc-grid { grid-template-columns: 1fr; max-width: 280px; }
-  .hc-card { min-height: 0; }
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
 }
 
+.btn i { font-size: .95rem; }     / * ← bago, idikit sa ilalim ng .btn * /
 
+
+.btn-primary { background: var(--cream); color: var(--text); }
+.btn-primary:hover { background: var(--walnut); border-color: var(--walnut); color: var(--cream); }
+.btn-outline { background: transparent; color: var(--cream); }
+.btn-outline:hover { background: var(--cream); color: var(--text); }
+*/
+
+/* ---------- LUMANG .ab-tags - pinalitan ng .ab-stats ---------- */
+/*
+.ab-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--cream);
+  list-style: none;
+  font-size: .95rem;
+}
+.ab-tags li + li::before {
+  content: "•";
+  margin-right: 18px;
+  color: #A8A89C;
+}
+*/
+
+/* ---------- LUMANG ROOMS & COTTAGES CARDS (.rc-card / .rc-info / .rc-grid / .rc-four / .rc-head) ---------- */
+/*
+.rc-head { text-align: center; color: var(--cream); margin-bottom: 40px; }
+.rc-head h2 { color: #fff; font: 600 clamp(2rem, 4vw, 3.2rem)/1.15 'Playfair Display', Georgia, serif; }
+.rc-head em { display: block; color: #D9BC84; }
+.rc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1050px; margin: 0 auto 100px; padding-bottom: 36px; }
+.rc-four { grid-template-columns: repeat(4, 1fr); max-width: 1200px; margin-bottom: 0; }
+.rc-card { position: relative; overflow: hidden; aspect-ratio: 3 / 4; margin-top: 36px; color: #fff; box-shadow: 0 20px 40px rgba(0,0,0,.3); }
+.rc-card:nth-child(even) { margin-top: 0; margin-bottom: 36px; }
+.rc-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s ease; }
+.rc-info { position: absolute; inset: auto 0 0; padding: 60px 20px 22px; background: linear-gradient(transparent, rgba(20,22,14,.92)); }
+.rc-info h3 { font: 600 1.35rem 'Playfair Display', Georgia, serif; }
+.rc-info span { color: #D9BC84; font-size: .85rem; }
+.rc-info p { max-height: 0; opacity: 0; overflow: hidden; font-size: .88rem; line-height: 1.55; transition: max-height .5s ease, opacity .5s ease; }
+.rc-card:hover img, .rc-card:focus img { transform: scale(1.08); }
+.rc-card:hover p, .rc-card:focus p { max-height: 160px; opacity: 1; margin-top: 8px; }
+*/
+
+/* ---------- GALLERY 3D COVERFLOW (.gl-* / .gl-anim) - pinalitan ng static .gm gallery ---------- */
+/*
+.gl { padding: 70px 0; background: #f6f1e6; text-align: center; overflow: hidden; scroll-margin-top: 70px; }
+.gl-title { margin: 0; font: 700 2.4rem Georgia, serif; color: #4b5136; }
+.gl-sub { margin: 8px 0 30px; color: #6b6a58; }
+
+.gl-stage { position: relative; height: 430px; perspective: 1200px; }
+.gl-track { position: relative; height: 100%; transform-style: preserve-3d; }
+
+.gl-card {
+  position: absolute; top: 15px; left: 50%;
+  width: min(340px, 72vw); margin-left: calc(min(340px, 72vw) / -2);
+  background: #fffdf8; box-shadow: 0 14px 30px rgba(40, 44, 25, .18);
+  cursor: pointer;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1), opacity .8s, filter .8s;
+}
+.gl-card img { display: block; width: 100%; height: 230px; object-fit: cover; }
+.gl-card h3 { margin: 18px 12px 6px; font: 400 1.35rem Georgia, serif; color: #4b5136; }
+.gl-card p { margin: 0 14px 16px; font-size: .9rem; color: #6b6a58; min-height: 2.6em; }
+
+.gl-btn {
+  margin-bottom: 22px; padding: 10px 22px; border: 0; border-radius: 4px;
+  background: #4b5136; color: #f3ead6; font-weight: 700; cursor: pointer;
+}
+.gl-btn:hover { background: #6a7248; }
+
+.gl-arrow {
+  position: absolute; top: 45%; z-index: 20; width: 46px; height: 46px;
+  border: 0; border-radius: 50%; background: #e8dcc4; color: #4b5136;
+  font-size: 1.8rem; cursor: pointer;
+}
+.gl-prev { left: 16px; }
+.gl-next { right: 16px; }
+
+.gl-modal { width: min(1000px, 92vw); max-height: 88vh; padding: 20px; border: 0; border-radius: 12px; background: #fffdf8; }
+.gl-modal::backdrop { background: rgba(20, 22, 12, .8); }
+.gl-modal-head { display: flex; justify-content: space-between; align-items: center; color: #4b5136; }
+.gl-modal-head h3 { margin: 0; font: 700 1.5rem Georgia, serif; }
+.gl-close { border: 0; background: none; font-size: 2rem; cursor: pointer; }
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 16px; }
+.gl-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
+.gl-grid img.big { grid-column: 1 / -1; height: auto; max-height: 70vh; object-fit: contain; cursor: zoom-out; }
+
+@media (prefers-reduced-motion: reduce) { .gl-card { transition: none; } }
+*/
+
+/* ---------- LUMANG FOOTER ITEMS (.ft h4 / .ft-item / .ft-social / .ft-icons) ---------- */
+/*
+.ft h4 { margin: 0 0 4px; font: 400 1rem Georgia, serif; }
+
+.ft-item { display: flex; align-items: center; gap: 16px; padding: 16px 0;
+           border-bottom: 1px solid rgba(75, 81, 54, .25); }
+.ft-item > i { width: 36px; font-size: 2.2rem; text-align: center; color: #4b5136; }
+.ft-social { font-size: 2rem; }
+
+.ft-icons { display: flex; gap: 24px; }
+.ft a.ft-social:hover { text-decoration: none; opacity: .7; }
+*/
+
+/* ==========================================================
+   (UNTOUCHED) UPGRADE STYLES - original style.css lines 2185-2247
+   ========================================================== */
 
 .up-wrap{max-width:1150px;margin:0 auto;padding:0 24px}
 .up-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:32px}

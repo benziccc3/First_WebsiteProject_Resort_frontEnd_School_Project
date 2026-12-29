@@ -18,669 +18,666 @@
   <title>Terraza de Sukol</title>
 </head>
 
+<body>
 
-<!--+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
+  <!-- ==========================================================
+       HEADER (slides, overlay, navigation bar, hero text, dots, scroll down)
+       ========================================================== -->
+  <header id="top">
 
-<!--
-     yun html na ito ay galing s branch na (*checking_Kay_Sir)
-     para sa stracture kase same lang naman ang nakalagay peo iibahin ko pa ito
-     para dagagan ng css at java script at dadagdagan kjoakung anoano ang ilalagay ko picture
-     para sa sturcture sa html tsak abago kpa lagyan ng css par as astyling at lagyan ng
-     java script para s suntion at lagyan ng buhay ,para maging opisial na tunay na fornt end website ,
+    <!-- background slides: picture, video, picture, picture, picture -->
+    <div class="header-slides">
+      <div class="slide active">
+        <img src="image_V2/header_background_picture/Header_01__piccc01.jpg" alt="Terraza de Sukol view 1">
+      </div>
 
--->
+      <div class="slide">
+        <video muted playsinline preload="auto">
+          <source src="image_V2/header_background_picture/Header_video_Terraza_de_sukol.mp4" type="video/mp4">
+        </video>
+      </div>
 
-<!--+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-->
-
-
-
-  <body>
-
-<!--==========  logo name and navigation bar  ==========-->
-<header id="top">
-
-  <!-- background slides: picture, video, picture, picture, picture -->
-  <div class="header-slides">
-    <div class="slide active">
-      <img src="image_V2/header_background_picture/Header_01__piccc01.jpg" alt="Terraza de Sukol view 1">
+      <div class="slide">
+        <img src="image_V2/header_background_picture/Header_03_backgound__Pavilion.png" alt="Terraza de Sukol view 3">
+      </div>
+      <div class="slide">
+        <img src="image_V2/header_background_picture/Header(4)_Picture_view.jpg" alt="Terraza de Sukol view 4">
+      </div>
+      <div class="slide">
+        <img src="image_V2/header_background_picture/header_05picture02.JPG" alt="Terraza de Sukol view 5">
+      </div>
     </div>
 
-    <div class="slide">
-      <video muted playsinline preload="auto">
-        <source src="image_V2/header_background_picture/Header_video_Terraza_de_sukol.mp4" type="video/mp4">
-      </video>
+    <!-- dark layer para mabasa ang text -->
+    <div class="header-overlay"></div>
+
+    <!-- logo + navigation (fixed sa taas) -->
+    <div class="header-content">
+      <a href="#top" class="logo">
+        <img src="image_V2/profile__picture_logoTDZ/TDS_LOGO_Header.png" alt="Terraza de Sukol logo">
+      </a>
+
+      <div class="nav-collapse" id="nav-collapse">
+        <div class="nav-collapse__head">
+          <span class="nav-collapse__label">Menu</span>
+          <button type="button" class="nav-drawer-close" data-nav-close aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation">
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#about_us">About Us</a></li>
+            <li><a href="#rooms">Rooms &amp; Cottages</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-location" data-location-open
+                aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
+                aria-label="Open location map and directions" title="Location">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          <span>Location</span>
+        </button>
+
+        <a href="#contact" class="nav-inquire">
+          <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+          <span data-en="Inquire Now" data-tl="Mag-inquire Na">Inquire Now</span>
+        </a>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Open navigation menu"
+              aria-expanded="false" aria-controls="nav-collapse">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="nav-scrim" data-nav-close aria-hidden="true"></div>
     </div>
 
-    <div class="slide">
-      <img src="image_V2/header_background_picture/Header_03_backgound__Pavilion.png" alt="Terraza de Sukol view 3">
-    </div>
-    <div class="slide">
-      <img src="image_V2/header_background_picture/Header(4)_Picture_view.jpg" alt="Terraza de Sukol view 4">
-    </div>
-    <div class="slide">
-      <img src="image_V2/header_background_picture/header_05picture02.JPG" alt="Terraza de Sukol view 5">
-    </div>
-  </div>
+    <!-- intro text -->
+    <div class="hero-text">
+      <p class="hero-eyebrow">Alitagtag, Batangas</p>
 
-  <!-- dark layer para mabasa ang text -->
-  <div class="header-overlay"></div>
+      <h1 data-en='Relax with a View<br class="h1-br-wide"> of<br class="h1-br-mobile"> <span>Taal Lake &amp;<br class="h1-br-wide"> Volcano</span>'
+          data-tl='Magpahinga na may Tanawin<br class="h1-br-wide"> ng<br class="h1-br-mobile"> <span>Lawa at Bulkang<br class="h1-br-wide"> Taal</span>'>Relax with a View<br class="h1-br-wide"> of<br class="h1-br-mobile"> <span>Taal Lake &amp;<br class="h1-br-wide"> Volcano</span></h1>
 
-  <!-- logo + navigation (fixed sa taas) -->
-  <div class="header-content">
-    <a href="#top" class="logo">
-      <img src="image_V2/profile__picture_logoTDZ/TDS_LOGO_Header.png" alt="Terraza de Sukol logo">
-    </a>
+      <p class="hero-sub"
+         data-en="A private resort where comfort and nature meet, perfect for getaways and celebrations."
+         data-tl="Isang pribadong resort kung saan nagtatagpo ang ginhawa at kalikasan, perpekto para sa bakasyon at selebrasyon.">A private resort where comfort and nature meet,<br> perfect for getaways and celebrations.</p>
 
-    <div class="nav-collapse" id="nav-collapse">
-      <div class="nav-collapse__head">
-        <span class="nav-collapse__label">Menu</span>
-        <button type="button" class="nav-drawer-close" data-nav-close aria-label="Close navigation menu">
+      <div class="hero-buttons">
+        <div class="follow-us">
+          <input type="checkbox" id="follow-us-toggle" class="follow-us__check">
+          <label for="follow-us-toggle" class="follow-us__toggle">
+            <span data-en="Follow Us" data-tl="I-follow Kami">Follow Us</span>
+            <i class="fa-solid fa-arrow-right follow-us__arrow" aria-hidden="true"></i>
+          </label>
+
+          <div class="follow-us__socials" id="follow-us-socials">
+            <span class="follow-us__divider" aria-hidden="true"></span>
+            <a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" class="follow-us__social" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/terrazadesukolresort/" target="_blank" class="follow-us__social" aria-label="Instagram">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.tiktok.com/@terrazadesukolresort" target="_blank" class="follow-us__social" aria-label="TikTok">
+              <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- bilang ng slide (kaliwa) -->
+    <div class="slide-dots">
+      <button type="button" class="active" aria-label="Slide 1"></button>
+      <button type="button" aria-label="Slide 2"></button>
+      <button type="button" aria-label="Slide 3"></button>
+      <button type="button" aria-label="Slide 4"></button>
+      <button type="button" aria-label="Slide 5"></button>
+    </div>
+
+    <!-- V button papunta sa About -->
+    <a href="#about_us" class="scroll-down" aria-label="Scroll to About Us"><span></span></a>
+
+  </header>
+
+  <!-- ==========================================================
+       LOCATION (floating button + location modal)
+       ========================================================== -->
+
+  <!-- FLOATING LOCATION BUTTON (sticky sa kanan-baba)
+       Tablet/mobile (<=1140px) lang ito lumalabas, kasabay ng hamburger menu.
+       Desktop/laptop (>1140px): HIDDEN -> css/style.css (.location-fab)
+       Show sa tablet/mobile: css/mobile_view.css (@media max-width: 1140px) -->
+  <button type="button" class="location-fab" id="location-btn"
+          aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
+          aria-label="Open location map and directions">
+    <span class="location-fab__pulse" aria-hidden="true"></span>
+    <span class="location-fab__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
+        <circle cx="12" cy="10" r="2.6"/>
+      </svg>
+    </span>
+  </button>
+
+  <!-- LOCATION POPUP (bubukas galing sa floating button) -->
+  <div class="location-modal" id="location-modal" aria-hidden="true">
+    <div class="location-modal__backdrop" data-location-close></div>
+
+    <div class="location-modal__dialog" role="dialog" aria-modal="true"
+         aria-labelledby="location-modal-title" aria-describedby="location-modal-desc">
+      <header class="location-modal__head">
+        <div class="location-brand">
+          <span class="location-brand__mark">
+            <img src="image_V2/icon_profile_TDZ/Icon_TDS_PROFILE.png" alt="Terraza de Sukol logo"
+                 width="500" height="500">
+          </span>
+          <div class="location-modal__intro">
+            <p class="location-modal__eyebrow">Terraza de Sukol</p>
+            <h2 id="location-modal-title">Our Location</h2>
+            <p id="location-modal-desc">Find us above the shores of Taal Lake and preview your drive to Alitagtag Batangas.</p>
+          </div>
+        </div>
+
+        <button type="button" class="location-modal__close" data-location-close aria-label="Close location map">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                stroke-linecap="round" aria-hidden="true">
             <path d="m6 6 12 12M18 6 6 18"/>
           </svg>
         </button>
+      </header>
+
+      <div class="location-modal__content">
+        <div class="location-modal__layout">
+          <div class="location-map-wrap location-map-stage" id="location-map-stage">
+            <div id="location-map" class="location-map location-map--2d" role="application"
+                 aria-label="Interactive map of Terraza de Sukol in Alitagtag, Batangas"></div>
+            <div id="location-map-3d" class="location-map location-map--3d" role="application"
+                 aria-label="Interactive 3D map of Terraza de Sukol in Alitagtag, Batangas"
+                 aria-hidden="true" inert></div>
+
+            <div class="map-style-switch" role="group" aria-label="Choose map view">
+              <button type="button" class="map-style-switch__btn is-active" data-map-view="2d"
+                      aria-pressed="true" title="Show the 2D map">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.2"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.2"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.2"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.2"/>
+                </svg>
+                <span>2D</span>
+              </button>
+              <button type="button" class="map-style-switch__btn" data-map-view="3d"
+                      aria-pressed="false" title="Show the 3D map">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
+                  <path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>
+                </svg>
+                <span>3D</span>
+              </button>
+            </div>
+
+            <div class="location-map__loading" id="location-3d-loading" role="status"
+                 aria-live="polite" hidden>
+              <span class="location-map__spinner" aria-hidden="true"></span>
+              <span>Preparing the 3D view&hellip;</span>
+            </div>
+
+            <div class="location-map__notice" id="location-map-notice" role="status"
+                 aria-live="polite" hidden>
+              <p id="location-map-notice-text"></p>
+              <button type="button" class="location-map__retry" id="location-3d-retry" hidden>Try again</button>
+            </div>
+          </div>
+
+          <aside class="location-panel">
+            <div class="location-destination">
+              <span class="location-destination__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                     stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
+                  <circle cx="12" cy="10" r="2.6"/>
+                </svg>
+              </span>
+              <div>
+                <p class="location-destination__label">Destination</p>
+                <h3>Terraza de Sukol</h3>
+                <p class="location-destination__address">Sitio Sukol, Poblacion East,<br>Alitagtag, Batangas, Philippines 4205</p>
+              </div>
+            </div>
+
+            <div class="location-route" id="location-route" role="status" aria-live="polite">
+              <p class="location-route__title">Route preview</p>
+              <p class="location-route__text" id="location-route-text">Choose "Use My GPS" to see your current location and the driving route to the resort.</p>
+              <div class="location-route__stats" id="location-route-stats">
+                <span><strong id="location-distance">&mdash;</strong><small>Distance</small></span>
+                <span><strong id="location-duration">&mdash;</strong><small>Drive time</small></span>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <button type="button" class="loc-btn loc-btn--primary" id="location-gps-btn">
+                <span class="loc-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                       stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3.2"/>
+                    <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
+                  </svg>
+                </span>
+                <span id="location-gps-label">Use My GPS</span>
+              </button>
+
+              <a class="loc-btn loc-btn--solid" id="location-go-now"
+                 href="https://www.google.com/maps/dir/?api=1&amp;destination=13.8779510,120.9961281&amp;travelmode=driving"
+                 target="_blank" rel="noopener noreferrer">
+                <span class="loc-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                       stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21 3-8.5 18-2.2-7.3L3 11.5 21 3Z"/>
+                  </svg>
+                </span>
+                <span>Go Now</span>
+              </a>
+
+              <a class="loc-btn loc-btn--ghost" id="location-google-link"
+                 href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6"
+                 target="_blank" rel="noopener noreferrer">
+                <span class="loc-btn__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                       stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"/>
+                    <path d="M9 3v15M15 6v15"/>
+                  </svg>
+                </span>
+                <span>Open in Google Maps</span>
+              </a>
+            </div>
+
+            <p class="location-footnote">
+              <span id="location-map-credit">Map &copy; OpenStreetMap contributors</span>
+              &middot; Routing by OSRM
+            </p>
+          </aside>
+        </div>
       </div>
-
-      <nav aria-label="Primary navigation">
-        <ul>
-          <li><a href="#top">Home</a></li>
-          <li><a href="#about_us">About Us</a></li>
-          <li><a href="#rooms">Rooms &amp; Cottages</a></li>
-          <li><a href="#amenities">Amenities</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-        </ul>
-      </nav>
     </div>
+  </div>
 
-    <div class="nav-actions">
-      <button type="button" class="nav-location" data-location-open
-              aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
-              aria-label="Open location map and directions" title="Location">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
-          <circle cx="12" cy="10" r="2.6"/>
-        </svg>
-        <span>Location</span>
-      </button>
-
-      <a href="#contact" class="nav-inquire">
-        <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
-        <span data-en="Inquire Now" data-tl="Mag-inquire Na">Inquire Now</span>
+  <!-- ==========================================================
+       HERO CARDS (quick links, nakapatong sa ilalim ng hero)
+       ========================================================== -->
+  <section class="hc" aria-label="Quick links">
+    <div class="hc-grid">
+      <a href="#rooms" class="hc-card">
+        <i class="fa-solid fa-bed" aria-hidden="true"></i>
+        <h3>Rooms &amp; Cottages</h3>
+        <p>Find the right room or cottage for your group.</p>
+      </a>
+      <a href="#amenities" class="hc-card">
+        <i class="fa-solid fa-person-swimming" aria-hidden="true"></i>
+        <h3>Amenities</h3>
+        <p>Enjoy our pools, pavilion, and more.</p>
+      </a>
+      <a href="#gallery" class="hc-card">
+        <i class="fa-solid fa-images" aria-hidden="true"></i>
+        <h3>Gallery</h3>
+        <p>See the views and moments at the resort.</p>
+      </a>
+      <a href="#contact" class="hc-card">
+        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+        <h3>Contact Us</h3>
+        <p>Send us your questions and booking inquiries.</p>
       </a>
     </div>
+  </section>
 
-    <button type="button" class="nav-toggle" aria-label="Open navigation menu"
-            aria-expanded="false" aria-controls="nav-collapse">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+  <!-- ==========================================================
+       ABOUT US
+       ========================================================== -->
+  <section id="about_us" class="ab">
+    <div class="ab-wrap">
 
-    <div class="nav-scrim" data-nav-close aria-hidden="true"></div>
-  </div>
+      <div class="ab-photos ab-rv">
+        <div class="ab-frame">
+          <!-- PICTURE 1: malaki -->
+          <img class="ab-main" src="image_V2/about_picture_TDZ/About_picture.png" alt="Pool na tanaw ang Taal">
+        </div>
+        <div class="ab-year"><strong>2023</strong><span>Established</span></div>
+        <!-- PICTURE 2: maliit -->
+        <img class="ab-small" src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png" alt="Pavilion ng resort">
+      </div>
 
-  <!-- intro text -->
-  <div class="hero-text">
-    <p class="hero-eyebrow">Alitagtag, Batangas</p>
+      <div class="ab-text">
+        <p class="ab-label ab-rv">About Us</p>
+        <h2 class="ab-rv">A Place to Relax Above <em>Taal Lake</em></h2>
+        <p class="ab-quote ab-rv">Where nature&rsquo;s grandeur meets peaceful sanctuary.</p>
+        <p class="ab-rv">Established in 2023, Terraza de Sukol Resort offers guests a place to relax and enjoy the panoramic views of Taal Lake and Volcano. What was once a bukuhan is now a welcoming destination to take a break from daily routines.</p>
+        <p class="ab-rv">With its swimming pools and scenic surroundings, it is an ideal setting for family and friends, and a beautiful venue for gatherings, celebrations, and special occasions.</p>
+        <ul class="ab-stats ab-rv">
+          <li><strong>2023</strong><span>Established</span></li>
+          <li><strong>180&deg;</strong><span>Panoramic views</span></li>
+          <li><strong>Infinity</strong><span>Swimming pools</span></li>
+        </ul>
+      </div>
 
-   <h1 data-en='Relax with a View<br class="h1-br-wide"> of<br class="h1-br-mobile"> <span>Taal Lake &amp;<br class="h1-br-wide"> Volcano</span>'
-data-tl='Magpahinga na may Tanawin<br class="h1-br-wide"> ng<br class="h1-br-mobile"> <span>Lawa at Bulkang<br class="h1-br-wide"> Taal</span>'>Relax with a View<br class="h1-br-wide"> of<br class="h1-br-mobile"> <span>Taal Lake &amp;<br class="h1-br-wide"> Volcano</span></h1>
+    </div>
+  </section>
 
-    <p class="hero-sub"
-       data-en="A private resort where comfort and nature meet, perfect for getaways and celebrations."
-       data-tl="Isang pribadong resort kung saan nagtatagpo ang ginhawa at kalikasan, perpekto para sa bakasyon at selebrasyon.">A private resort where comfort and nature meet,<br> perfect for getaways and celebrations.</p>
+  <!-- ==========================================================
+       MAIN CONTENT (rooms & cottages, amenities, gallery, old FAQ)
+       ========================================================== -->
+  <main>
 
-    <div class="hero-buttons">
-      <div class="follow-us">
-        <input type="checkbox" id="follow-us-toggle" class="follow-us__check">
-        <label for="follow-us-toggle" class="follow-us__toggle">
-          <span data-en="Follow Us" data-tl="I-follow Kami">Follow Us</span>
-          <i class="fa-solid fa-arrow-right follow-us__arrow" aria-hidden="true"></i>
-        </label>
+    <!-- ==========================================================
+         ROOMS & COTTAGES
+         ========================================================== -->
+    <section id="rooms" class="rc">
+      <div class="rm-band">
+        <div class="up-wrap">
+          <div class="up-head rc-rv">
+            <div><p class="up-label">Overnight Packages</p><h2>Rooms made for <em>restful stays.</em></h2></div>
+            <p class="up-note">Choose the room that fits the size of your group.</p>
+          </div>
+          <div class="rm-grid">
+            <article class="rm-card rc-rv">
+              <img src="image_V2/Cottages_Picture/overnight_stay_packages/family_room.png" alt="Family Room">
+              <div class="rm-body">
+                <h3>Family Room <span>10 to 15 pax</span></h3>
+                <p>A spacious room for large families, with comfortable beds and a relaxing view of Taal.</p>
+                <a href="#contact">Inquire about this room &rarr;</a>
+              </div>
+            </article>
+            <article class="rm-card rc-rv">
+              <img src="image_V2/Cottages_Picture/overnight_stay_packages/group_room.png" alt="Group Room">
+              <div class="rm-body">
+                <h3>Group Room <span>4 to 8 pax</span></h3>
+                <p>Ideal for friends or small families who want to stay together and enjoy the getaway.</p>
+                <a href="#contact">Inquire about this room &rarr;</a>
+              </div>
+            </article>
+            <article class="rm-card rc-rv">
+              <img src="image_V2/Cottages_Picture/overnight_stay_packages/couple_room.png" alt="Couple Room">
+              <div class="rm-body">
+                <h3>Couple Room <span>2 to 4 pax</span></h3>
+                <p>A cozy, private room for couples or a small family looking for a peaceful retreat.</p>
+                <a href="#contact">Inquire about this room &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="ct-band">
+        <div class="up-wrap">
+          <div class="up-head rc-rv">
+            <div><p class="up-label">Cottage Rentals</p><h2>Cottages for <em>every gathering.</em></h2></div>
+            <p class="up-note">Open-air spaces for day tours and group get-togethers.</p>
+          </div>
+          <div class="ct-grid">
+            <article class="ct-card rc-rv">
+              <img src="image_V2/Cottages_Picture/cottage_rentals/cabana.jpg" alt="Cabana">
+              <h3>Cabana</h3>
+              <p>Our most spacious cottage near the pool, perfect for families.</p>
+            </article>
+            <article class="ct-card rc-rv">
+              <img src="image_V2/Cottages_Picture/cottage_rentals/big_kubo.jpg" alt="Big Kubo">
+              <h3>Big Kubo</h3>
+              <p>A large native-style kubo with a refreshing breeze.</p>
+            </article>
+            <article class="ct-card rc-rv">
+              <img src="image_V2/Cottages_Picture/cottage_rentals/small_cubo.jpg" alt="Small Kubo">
+              <h3>Small Kubo</h3>
+              <p>A budget-friendly cottage for small groups.</p>
+            </article>
+            <article class="ct-card rc-rv">
+              <img src="image_V2/Cottages_Picture/cottage_rentals/niyog.jpg" alt="Niyog">
+              <h3>Niyog</h3>
+              <p>A simple open cottage to relax and dine.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <div class="follow-us__socials" id="follow-us-socials">
-          <span class="follow-us__divider" aria-hidden="true"></span>
-          <a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" class="follow-us__social" aria-label="Facebook">
-            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+    <!-- ==========================================================
+         AMENITIES (placeholder)
+         ========================================================== -->
+    <section id="amenities" class="am">
+      <div class="up-wrap am-box"><h2>Amenities</h2><p>Coming soon.</p></div>
+    </section>
+
+    <!-- ==========================================================
+         GALLERY (static grid; links go to gallery.html)
+         ========================================================== -->
+    <section id="gallery" class="gm">
+      <div class="up-wrap">
+        <div class="up-head"><h2>Gallery</h2><p class="up-note">Choose the moments you want to see.</p></div>
+        <div class="gm-grid">
+          <a class="gm-big" href="gallery.html#Reunions%20%26%20Gatherings">
+            <img src="image/gallery_navigstionVar/picctree.jpg" alt="Reunions &amp; Gatherings">
+            <span>Reunions &amp; Gatherings</span>
           </a>
-          <a href="https://www.instagram.com/terrazadesukolresort/" target="_blank" class="follow-us__social" aria-label="Instagram">
-            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          <a href="gallery.html#Sunset%20View">
+            <img src="image_V2/about_picture_TDZ/About_picture.png" alt="Sunset View">
+            <span>Sunset View</span>
           </a>
-          <a href="https://www.tiktok.com/@terrazadesukolresort" target="_blank" class="follow-us__social" aria-label="TikTok">
-            <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+          <a href="gallery.html#Celebrations">
+            <img src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png" alt="Celebrations">
+            <span>Celebrations</span>
+          </a>
+          <a href="gallery.html#Rooms">
+            <img src="image_V2/Cottages_Picture/overnight_stay_packages/family_room.png" alt="Rooms">
+            <span>Rooms</span>
+          </a>
+          <a href="gallery.html#Cottages">
+            <img src="image_V2/Cottages_Picture/cottage_rentals/cabana.jpg" alt="Cottages">
+            <span>Cottages</span>
           </a>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- bilang ng slide (kaliwa) -->
-  <div class="slide-dots">
-    <button type="button" class="active" aria-label="Slide 1"></button>
-    <button type="button" aria-label="Slide 2"></button>
-    <button type="button" aria-label="Slide 3"></button>
-    <button type="button" aria-label="Slide 4"></button>
-    <button type="button" aria-label="Slide 5"></button>
-  </div>
+    <!-- LUMANG FAQ: tablet/mobile na lang ito lumalabas -->
+    <div class="faq-old">
+      <h3>FAQ's</h3>
 
-  <!-- V button papunta sa About -->
-  <a href="#about_us" class="scroll-down" aria-label="Scroll to About Us"><span></span></a>
-
-</header>
-
-<!--==========  FLOATING LOCATION BUTTON (sticky sa kanan-baba)  ==========
-     Tablet/mobile (<=1140px) lang ito lumalabas, kasabay ng hamburger menu.
-     Desktop/laptop (>1140px): HIDDEN -> css/style.css (.location-fab)
-     Show sa tablet/mobile: css/mobile_view.css (@media max-width: 1140px)  ==========-->
-<button type="button" class="location-fab" id="location-btn"
-        aria-haspopup="dialog" aria-controls="location-modal" aria-expanded="false"
-        aria-label="Open location map and directions">
-  <span class="location-fab__pulse" aria-hidden="true"></span>
-  <span class="location-fab__icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-         stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
-      <circle cx="12" cy="10" r="2.6"/>
-    </svg>
-  </span>
-  
-</button>
-
-<!--==========  LOCATION POPUP (bubukas galing sa floating button)  ==========-->
-<div class="location-modal" id="location-modal" aria-hidden="true">
-  <div class="location-modal__backdrop" data-location-close></div>
-
-  <div class="location-modal__dialog" role="dialog" aria-modal="true"
-       aria-labelledby="location-modal-title" aria-describedby="location-modal-desc">
-    <header class="location-modal__head">
-      <div class="location-brand">
-        <span class="location-brand__mark">
-          <img src="image_V2/icon_profile_TDZ/Icon_TDS_PROFILE.png" alt="Terraza de Sukol logo"
-               width="500" height="500">
-        </span>
-        <div class="location-modal__intro">
-          <p class="location-modal__eyebrow">Terraza de Sukol</p>
-          <h2 id="location-modal-title">Our Location</h2>
-          <p id="location-modal-desc">Find us above the shores of Taal Lake and preview your drive to Alitagtag Batangas.</p>
-        </div>
-      </div>
-
-      <button type="button" class="location-modal__close" data-location-close aria-label="Close location map">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-             stroke-linecap="round" aria-hidden="true">
-          <path d="m6 6 12 12M18 6 6 18"/>
-        </svg>
-      </button>
-    </header>
-
-    <div class="location-modal__content">
-      <div class="location-modal__layout">
-        <div class="location-map-wrap location-map-stage" id="location-map-stage">
-          <div id="location-map" class="location-map location-map--2d" role="application"
-               aria-label="Interactive map of Terraza de Sukol in Alitagtag, Batangas"></div>
-          <div id="location-map-3d" class="location-map location-map--3d" role="application"
-               aria-label="Interactive 3D map of Terraza de Sukol in Alitagtag, Batangas"
-               aria-hidden="true" inert></div>
-
-          <div class="map-style-switch" role="group" aria-label="Choose map view">
-            <button type="button" class="map-style-switch__btn is-active" data-map-view="2d"
-                    aria-pressed="true" title="Show the 2D map">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1.2"/>
-                <rect x="14" y="3" width="7" height="7" rx="1.2"/>
-                <rect x="3" y="14" width="7" height="7" rx="1.2"/>
-                <rect x="14" y="14" width="7" height="7" rx="1.2"/>
-              </svg>
-              <span>2D</span>
-            </button>
-            <button type="button" class="map-style-switch__btn" data-map-view="3d"
-                    aria-pressed="false" title="Show the 3D map">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z"/>
-                <path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>
-              </svg>
-              <span>3D</span>
-            </button>
-          </div>
-
-          <div class="location-map__loading" id="location-3d-loading" role="status"
-               aria-live="polite" hidden>
-            <span class="location-map__spinner" aria-hidden="true"></span>
-            <span>Preparing the 3D view&hellip;</span>
-          </div>
-
-          <div class="location-map__notice" id="location-map-notice" role="status"
-               aria-live="polite" hidden>
-            <p id="location-map-notice-text"></p>
-            <button type="button" class="location-map__retry" id="location-3d-retry" hidden>Try again</button>
-          </div>
-        </div>
-
-        <aside class="location-panel">
-          <div class="location-destination">
-            <span class="location-destination__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
-                   stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/>
-                <circle cx="12" cy="10" r="2.6"/>
-              </svg>
-            </span>
-            <div>
-              <p class="location-destination__label">Destination</p>
-              <h3>Terraza de Sukol</h3>
-              <p class="location-destination__address">Sitio Sukol, Poblacion East,<br>Alitagtag, Batangas, Philippines 4205</p>
-            </div>
-          </div>
-
-          <div class="location-route" id="location-route" role="status" aria-live="polite">
-            <p class="location-route__title">Route preview</p>
-            <p class="location-route__text" id="location-route-text">Choose "Use My GPS" to see your current location and the driving route to the resort.</p>
-            <div class="location-route__stats" id="location-route-stats">
-              <span><strong id="location-distance">&mdash;</strong><small>Distance</small></span>
-              <span><strong id="location-duration">&mdash;</strong><small>Drive time</small></span>
-            </div>
-          </div>
-
-          <div class="location-actions">
-            <button type="button" class="loc-btn loc-btn--primary" id="location-gps-btn">
-              <span class="loc-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="3.2"/>
-                  <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>
-                </svg>
-              </span>
-              <span id="location-gps-label">Use My GPS</span>
-            </button>
-
-            <a class="loc-btn loc-btn--solid" id="location-go-now"
-               href="https://www.google.com/maps/dir/?api=1&amp;destination=13.8779510,120.9961281&amp;travelmode=driving"
-               target="_blank" rel="noopener noreferrer">
-              <span class="loc-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m21 3-8.5 18-2.2-7.3L3 11.5 21 3Z"/>
-                </svg>
-              </span>
-              <span>Go Now</span>
-            </a>
-
-            <a class="loc-btn loc-btn--ghost" id="location-google-link"
-               href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6"
-               target="_blank" rel="noopener noreferrer">
-              <span class="loc-btn__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                     stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m9 18-6 3V6l6-3 6 3 6-3v15l-6 3-6-3Z"/>
-                  <path d="M9 3v15M15 6v15"/>
-                </svg>
-              </span>
-              <span>Open in Google Maps</span>
-            </a>
-          </div>
-
-          <p class="location-footnote">
-            <span id="location-map-credit">Map &copy; OpenStreetMap contributors</span>
-            &middot; Routing by OSRM
-          </p>
-        </aside>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ========================================================== -->
-<!-- HERO CARDS (Quick links): nakapatong sa ilalim ng hero     -->
-<!-- ========================================================== -->
-<section class="hc" aria-label="Quick links">
-  <div class="hc-grid">
-    <a href="#rooms" class="hc-card">
-      <i class="fa-solid fa-bed" aria-hidden="true"></i>
-      <h3>Rooms &amp; Cottages</h3>
-      <p>Find the right room or cottage for your group.</p>
-    </a>
-    <a href="#amenities" class="hc-card">
-      <i class="fa-solid fa-person-swimming" aria-hidden="true"></i>
-      <h3>Amenities</h3>
-      <p>Enjoy our pools, pavilion, and more.</p>
-    </a>
-    <a href="#gallery" class="hc-card">
-      <i class="fa-solid fa-images" aria-hidden="true"></i>
-      <h3>Gallery</h3>
-      <p>See the views and moments at the resort.</p>
-    </a>
-    <a href="#contact" class="hc-card">
-      <i class="fa-solid fa-phone" aria-hidden="true"></i>
-      <h3>Contact Us</h3>
-      <p>Send us your questions and booking inquiries.</p>
-    </a>
-  </div>
-</section>
-
-<section id="about_us" class="ab">
-  <div class="ab-wrap">
-
-    <div class="ab-photos ab-rv">
-      <div class="ab-frame">
-        <!-- PICTURE 1: malaki -->
-        <img class="ab-main" src="image_V2/about_picture_TDZ/About_picture.png" alt="Pool na tanaw ang Taal">
-      </div>
-      <div class="ab-year"><strong>2023</strong><span>Established</span></div>
-      <!-- PICTURE 2: maliit -->
-      <img class="ab-small" src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png" alt="Pavilion ng resort">
-    </div>
-
-    <div class="ab-text">
-      <p class="ab-label ab-rv">About Us</p>
-      <h2 class="ab-rv">A Place to Relax Above <em>Taal Lake</em></h2>
-      <p class="ab-quote ab-rv">Where nature&rsquo;s grandeur meets peaceful sanctuary.</p>
-      <p class="ab-rv">Established in 2023, Terraza de Sukol Resort offers guests a place to relax and enjoy the panoramic views of Taal Lake and Volcano. What was once a bukuhan is now a welcoming destination to take a break from daily routines.</p>
-      <p class="ab-rv">With its swimming pools and scenic surroundings, it is an ideal setting for family and friends, and a beautiful venue for gatherings, celebrations, and special occasions.</p>
-      <ul class="ab-stats ab-rv">
-        <li><strong>2023</strong><span>Established</span></li>
-        <li><strong>180&deg;</strong><span>Panoramic views</span></li>
-        <li><strong>Infinity</strong><span>Swimming pools</span></li>
-      </ul>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- ========================================================== -->
-
-
-
-
-
-
-
-
-
-
-<!--==========  Content of item  ==========-->
-      <main>
-
-      
-
-        <section id="rooms" class="rc">
-  <div class="rm-band">
-    <div class="up-wrap">
-      <div class="up-head rc-rv">
-        <div><p class="up-label">Overnight Packages</p><h2>Rooms made for <em>restful stays.</em></h2></div>
-        <p class="up-note">Choose the room that fits the size of your group.</p>
-      </div>
-      <div class="rm-grid">
-        <article class="rm-card rc-rv">
-          <img src="image_V2/Cottages_Picture/overnight_stay_packages/family_room.png" alt="Family Room">
-          <div class="rm-body"><h3>Family Room <span>10 to 15 pax</span></h3>
-            <p>A spacious room for large families, with comfortable beds and a relaxing view of Taal.</p>
-            <a href="#contact">Inquire about this room &rarr;</a></div>
-        </article>
-        <article class="rm-card rc-rv">
-          <img src="image_V2/Cottages_Picture/overnight_stay_packages/group_room.png" alt="Group Room">
-          <div class="rm-body"><h3>Group Room <span>4 to 8 pax</span></h3>
-            <p>Ideal for friends or small families who want to stay together and enjoy the getaway.</p>
-            <a href="#contact">Inquire about this room &rarr;</a></div>
-        </article>
-        <article class="rm-card rc-rv">
-          <img src="image_V2/Cottages_Picture/overnight_stay_packages/couple_room.png" alt="Couple Room">
-          <div class="rm-body"><h3>Couple Room <span>2 to 4 pax</span></h3>
-            <p>A cozy, private room for couples or a small family looking for a peaceful retreat.</p>
-            <a href="#contact">Inquire about this room &rarr;</a></div>
-        </article>
-      </div>
-    </div>
-  </div>
-  <div class="ct-band">
-    <div class="up-wrap">
-      <div class="up-head rc-rv">
-        <div><p class="up-label">Cottage Rentals</p><h2>Cottages for <em>every gathering.</em></h2></div>
-        <p class="up-note">Open-air spaces for day tours and group get-togethers.</p>
-      </div>
-      <div class="ct-grid">
-        <article class="ct-card rc-rv">
-          <img src="image_V2/Cottages_Picture/cottage_rentals/cabana.jpg" alt="Cabana">
-          <h3>Cabana</h3><p>Our most spacious cottage near the pool, perfect for families.</p>
-        </article>
-        <article class="ct-card rc-rv">
-          <img src="image_V2/Cottages_Picture/cottage_rentals/big_kubo.jpg" alt="Big Kubo">
-          <h3>Big Kubo</h3><p>A large native-style kubo with a refreshing breeze.</p>
-        </article>
-        <article class="ct-card rc-rv">
-          <img src="image_V2/Cottages_Picture/cottage_rentals/small_cubo.jpg" alt="Small Kubo">
-          <h3>Small Kubo</h3><p>A budget-friendly cottage for small groups.</p>
-        </article>
-        <article class="ct-card rc-rv">
-          <img src="image_V2/Cottages_Picture/cottage_rentals/niyog.jpg" alt="Niyog">
-          <h3>Niyog</h3><p>A simple open cottage to relax and dine.</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="amenities" class="am">
-  <div class="up-wrap am-box"><h2>Amenities</h2><p>Coming soon.</p></div>
-</section>
-
-      <section id="gallery" class="gm">
-  <div class="up-wrap">
-    <div class="up-head"><h2>Gallery</h2><p class="up-note">Choose the moments you want to see.</p></div>
-    <div class="gm-grid">
-      <a class="gm-big" href="gallery.html#Reunions%20%26%20Gatherings"><img src="image/gallery_navigstionVar/picctree.jpg" alt="Reunions &amp; Gatherings"><span>Reunions &amp; Gatherings</span></a>
-      <a href="gallery.html#Sunset%20View"><img src="image_V2/about_picture_TDZ/About_picture.png" alt="Sunset View"><span>Sunset View</span></a>
-      <a href="gallery.html#Celebrations"><img src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png" alt="Celebrations"><span>Celebrations</span></a>
-      <a href="gallery.html#Rooms"><img src="image_V2/Cottages_Picture/overnight_stay_packages/family_room.png" alt="Rooms"><span>Rooms</span></a>
-      <a href="gallery.html#Cottages"><img src="image_V2/Cottages_Picture/cottage_rentals/cabana.jpg" alt="Cottages"><span>Cottages</span></a>
-    </div>
-  </div>
-</section>
-
-
-<!-- LUMANG FAQ: tablet/mobile na lang ito lumalabas -->
-<div class="faq-old">
-<h3>FAQ's</h3>
-
-          <h2>Frequently Asked Questions</h2>
-
-          <details>
-            <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
-            <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
-          </details>
-
-          <details>
-            <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
-            <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
-          </details>
-
-          <details>
-            <summary>Are pets allowed?</summary>
-            <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
-          </details>
-
-          <details>
-            <summary>Is the pool open for both kids and adults? How deep is it?</summary>
-            <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
-          </details>
-
-          <details>
-            <summary>What time is check-in and check-out for overnight stay?</summary>
-            <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
-          </details>
-</div>
-
-
-       
-
-
-        
-      </main>
-
-<!-- LOGO MARQUEE SECTION (Decorative BG + Top Heading + Logos)  -->
-<!-- ========================================================== -->
-<section class="logo-marquee-section" aria-label="Our Community and Followed Pages">
-
-  <!-- TOP HEADING NA MAY LINYA SA KALIWA AT KANAN -->
-  <div class="marquee-heading">
-    <span class="marquee-heading__line"></span>
-    <h3 class="marquee-heading__title">Our Community / Followed Pages</h3>
-    <span class="marquee-heading__line"></span>
-  </div>
-
-  <!-- MARQUEE NG MGA LOGOS -->
-  <div class="marquee-wrapper">
-    <div class="marquee-track">
-
-      <!-- ===== GROUP 1 (12 Logos) ===== -->
-      <div class="marquee-group">
-        <a href="https://www.facebook.com/antoninaspizza" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(1)Antoninas_Pizza__Alitagtag(1)_transparent.png" alt="Antonina's Pizza">
-        </a>
-        <a href="https://www.facebook.com/engineerbaboy2021" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/Engineer_Baboy_all_background_transparent.png" alt="Engineer Baboy">
-        </a>
-        <a href="https://www.facebook.com/mimoysgrillandrestaurant" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(3)Mimoys_Grill_&_Restaurant(1)_transparent.png" alt="Mimoy's Grill & Restaurant">
-        </a>
-        <a href="https://www.facebook.com/DJGCateringbyDesign" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(4)DJG_Event_Catering_Services(1)_transparent.png" alt="DJG Event Catering Services">
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=100063877757731" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(5)Maristelas_Restaurant(1)_transparent.png" alt="Maristelas Restaurant">
-        </a>
-        <a href="https://www.facebook.com/Idlscp2025" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(6)Invencion_De_la_Sta_Cruz_Parish_Alitagtag(1)_transparent.png" alt="Invencion De la Sta Cruz Parish">
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61558617931464" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(7)B&C_Rustic_transparent.png" alt="B&C Rustic">
-        </a>
-        <a href="https://www.facebook.com/gli.construction.services" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(8)GLI_Construction_Services_transparent.png" alt="GLI Construction Services">
-        </a>
-        <a href="https://www.facebook.com/LuisBakeryPH" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(10)Luis_Bakery_transparent.png" alt="Luis Bakery">
-        </a>
-        <a href="https://www.facebook.com/joshuamariefc" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(11)Joshua_Marie_Frag_&_Watch_Collections_transparent.png" alt="Joshua Marie Frag & Watch Collections">
-        </a>
-        <a href="https://www.facebook.com/sambuhaymissalettePH" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/(12)Sambuhay_Missalette_transparent.png" alt="Sambuhay Missalette">
-        </a>
-        <a href="https://www.facebook.com/DermaromaPH" target="_blank" rel="noopener noreferrer" class="logo-item">
-          <img src="image_V2/Logo_of_Partnership_carosel/913809661_1663339585806523_119519922201917817_n_transparent.png" alt="Dermaroma">
-        </a>
-      </div>
-
-      <!-- ===== GROUP 2 (Kopya para seamless loop) ===== -->
-      <div class="marquee-group" aria-hidden="true">
-        <a href="https://www.facebook.com/antoninaspizza" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(1)Antoninas_Pizza__Alitagtag(1)_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/engineerbaboy2021" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/Engineer_Baboy_all_background_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/mimoysgrillandrestaurant" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(3)Mimoys_Grill_&_Restaurant(1)_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/DJGCateringbyDesign" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(4)DJG_Event_Catering_Services(1)_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/profile.php?id=100063877757731" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(5)Maristelas_Restaurant(1)_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/Idlscp2025" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(6)Invencion_De_la_Sta_Cruz_Parish_Alitagtag(1)_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/profile.php?id=61558617931464" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(7)B&C_Rustic_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/gli.construction.services" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(8)GLI_Construction_Services_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/LuisBakeryPH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(10)Luis_Bakery_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/joshuamariefc" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(11)Joshua_Marie_Frag_&_Watch_Collections_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/sambuhaymissalettePH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(12)Sambuhay_Missalette_transparent.png" alt=""></a>
-        <a href="https://www.facebook.com/DermaromaPH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/913809661_1663339585806523_119519922201917817_n_transparent.png" alt=""></a>
-      </div>
-
-    </div>
-  </div>
-
-</section>
-
-<section class="cta">
-  <div class="up-wrap cta-row">
-    <div><h2>Planning a getaway or celebration?</h2><p>Send us your questions and booking inquiries.</p></div>
-    <div class="cta-btns"><a class="cta-main" href="#contact">Inquire Now</a><a href="tel:+639937263061">0993 726 3061</a></div>
-  </div>
-</section>
-
-
-
-<!--==========  Footer  ==========-->
-      <footer class="ft">
-  <div class="ft-wrap">
-    <div>
-      <img class="ft-logo" src="image_V2/icon_profile_TDZ/Icon_TDS_PROFILE.png" alt="Terraza de Sukol logo">
-      <p>Established in 2023, Terraza de Sukol Resort offers total relaxation with a panoramic view of Taal Lake &amp; Volcano.</p>
-    </div>
-    <div id="contact">
-      <h3>Contact Us</h3>
-      <p><a href="tel:+639937263061">0993 726 3061</a><br>
-      <a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a><br>
-      <a href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6" target="_blank" rel="noopener">Sitio Sukol, Poblacion East, Alitagtag, Batangas 4205</a></p>
-    </div>
-    <div>
-      <h3>Connect with Us</h3>
-      <p><a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" rel="noopener">Facebook</a><br>
-      <a href="https://www.instagram.com/terrazadesukolresort/" target="_blank" rel="noopener">Instagram</a><br>
-      <a href="https://www.tiktok.com/@terrazadesukolresort" target="_blank" rel="noopener">TikTok</a></p>
-    </div>
-  </div>
-  <p class="ft-copy">&copy; 2026 Terraza de Sukol. All Rights Reserved.</p>
-</footer>
-
-
-
-<!-- ===== REVIEW POP-UP ===== -->
-<aside class="rv-pop" id="rv-pop" role="status" aria-live="polite">
-  <button type="button" class="rv-close" id="rv-close" aria-label="Close review">
-    <svg viewBox="0 0 40 40" aria-hidden="true">
-      <circle class="rv-ring-bg" cx="20" cy="20" r="17"/>
-      <circle class="rv-ring-fg" cx="20" cy="20" r="17"/>
-    </svg>
-    <span>&times;</span>
-  </button>
-  <h4 id="rv-name"></h4>
-  <p class="rv-time" id="rv-time"></p>
-  <p class="rv-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
-  <p class="rv-text" id="rv-text"></p>
-  <a class="rv-more" id="rv-more" href="#" target="_blank" rel="noopener noreferrer">View more &rarr;</a>
-</aside>
-
-
-
-<!-- ===== FLOATING FAQ (desktop/laptop) ===== -->
-<button type="button" class="faq-fab is-at-top" id="faq-fab" aria-controls="faq-panel" aria-expanded="false">
-  <i class="fa-solid fa-comments" aria-hidden="true"></i>
-  <span class="faq-fab__label">FAQ</span>
-</button>
-
-<div class="faq-panel" id="faq-panel" role="dialog" aria-labelledby="faq-title" inert>
-  <button type="button" class="faq-min" aria-label="Minimize FAQ">&minus;</button>
-
-  <div class="faq-scroll">
-    <div class="faq-title" id="faq-title">
-      <h3>FAQ&rsquo;s</h3>
       <h2>Frequently Asked Questions</h2>
+
+      <details>
+        <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
+        <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
+      </details>
+
+      <details>
+        <summary>Can we bring our own food and cook? Is there a corkage fee?</summary>
+        <p>Yes, you can bring your own food and drinks. We have a grilling area and kitchen utensils available. No corkage fee.</p>
+      </details>
+
+      <details>
+        <summary>Are pets allowed?</summary>
+        <p>Yes, we are pet-friendly as long as pets are on a leash and wearing diapers to keep the pool area clean.</p>
+      </details>
+
+      <details>
+        <summary>Is the pool open for both kids and adults? How deep is it?</summary>
+        <p>Yes, we have separate pool areas. We have a kiddie pool that is 3 feet deep and an adult infinity pool that is 5 feet deep. Children must be supervised by an adult at all times.</p>
+      </details>
+
+      <details>
+        <summary>What time is check-in and check-out for overnight stay?</summary>
+        <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
+      </details>
     </div>
 
-    <div class="faq-box">
-      <!-- DITO KA MAGDADAGDAG NG TANONG: kopyahin ang isang <details> -->
+  </main>
+
+  <!-- ==========================================================
+       LOGO MARQUEE (decorative BG + heading + partner logos)
+       ========================================================== -->
+  <section class="logo-marquee-section" aria-label="Our Community and Followed Pages">
+
+    <!-- TOP HEADING NA MAY LINYA SA KALIWA AT KANAN -->
+    <div class="marquee-heading">
+      <span class="marquee-heading__line"></span>
+      <h3 class="marquee-heading__title">Our Community / Followed Pages</h3>
+      <span class="marquee-heading__line"></span>
+    </div>
+
+    <!-- MARQUEE NG MGA LOGOS -->
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+
+        <!-- ===== GROUP 1 (12 Logos) ===== -->
+        <div class="marquee-group">
+          <a href="https://www.facebook.com/antoninaspizza" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(1)Antoninas_Pizza__Alitagtag(1)_transparent.png" alt="Antonina's Pizza">
+          </a>
+          <a href="https://www.facebook.com/engineerbaboy2021" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/Engineer_Baboy_all_background_transparent.png" alt="Engineer Baboy">
+          </a>
+          <a href="https://www.facebook.com/mimoysgrillandrestaurant" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(3)Mimoys_Grill_&_Restaurant(1)_transparent.png" alt="Mimoy's Grill & Restaurant">
+          </a>
+          <a href="https://www.facebook.com/DJGCateringbyDesign" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(4)DJG_Event_Catering_Services(1)_transparent.png" alt="DJG Event Catering Services">
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100063877757731" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(5)Maristelas_Restaurant(1)_transparent.png" alt="Maristelas Restaurant">
+          </a>
+          <a href="https://www.facebook.com/Idlscp2025" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(6)Invencion_De_la_Sta_Cruz_Parish_Alitagtag(1)_transparent.png" alt="Invencion De la Sta Cruz Parish">
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61558617931464" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(7)B&C_Rustic_transparent.png" alt="B&C Rustic">
+          </a>
+          <a href="https://www.facebook.com/gli.construction.services" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(8)GLI_Construction_Services_transparent.png" alt="GLI Construction Services">
+          </a>
+          <a href="https://www.facebook.com/LuisBakeryPH" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(10)Luis_Bakery_transparent.png" alt="Luis Bakery">
+          </a>
+          <a href="https://www.facebook.com/joshuamariefc" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(11)Joshua_Marie_Frag_&_Watch_Collections_transparent.png" alt="Joshua Marie Frag & Watch Collections">
+          </a>
+          <a href="https://www.facebook.com/sambuhaymissalettePH" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/(12)Sambuhay_Missalette_transparent.png" alt="Sambuhay Missalette">
+          </a>
+          <a href="https://www.facebook.com/DermaromaPH" target="_blank" rel="noopener noreferrer" class="logo-item">
+            <img src="image_V2/Logo_of_Partnership_carosel/913809661_1663339585806523_119519922201917817_n_transparent.png" alt="Dermaroma">
+          </a>
+        </div>
+
+        <!-- ===== GROUP 2 (Kopya para seamless loop) ===== -->
+        <div class="marquee-group" aria-hidden="true">
+          <a href="https://www.facebook.com/antoninaspizza" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(1)Antoninas_Pizza__Alitagtag(1)_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/engineerbaboy2021" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/Engineer_Baboy_all_background_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/mimoysgrillandrestaurant" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(3)Mimoys_Grill_&_Restaurant(1)_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/DJGCateringbyDesign" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(4)DJG_Event_Catering_Services(1)_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/profile.php?id=100063877757731" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(5)Maristelas_Restaurant(1)_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/Idlscp2025" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(6)Invencion_De_la_Sta_Cruz_Parish_Alitagtag(1)_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/profile.php?id=61558617931464" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(7)B&C_Rustic_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/gli.construction.services" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(8)GLI_Construction_Services_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/LuisBakeryPH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(10)Luis_Bakery_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/joshuamariefc" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(11)Joshua_Marie_Frag_&_Watch_Collections_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/sambuhaymissalettePH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/(12)Sambuhay_Missalette_transparent.png" alt=""></a>
+          <a href="https://www.facebook.com/DermaromaPH" tabindex="-1" class="logo-item"><img src="image_V2/Logo_of_Partnership_carosel/913809661_1663339585806523_119519922201917817_n_transparent.png" alt=""></a>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ==========================================================
+       CTA BANNER
+       ========================================================== -->
+  <section class="cta">
+    <div class="up-wrap cta-row">
+      <div><h2>Planning a getaway or celebration?</h2><p>Send us your questions and booking inquiries.</p></div>
+      <div class="cta-btns"><a class="cta-main" href="#contact">Inquire Now</a><a href="tel:+639937263061">0993 726 3061</a></div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       FOOTER
+       ========================================================== -->
+  <footer class="ft">
+    <div class="ft-wrap">
+      <div>
+        <img class="ft-logo" src="image_V2/icon_profile_TDZ/Icon_TDS_PROFILE.png" alt="Terraza de Sukol logo">
+        <p>Established in 2023, Terraza de Sukol Resort offers total relaxation with a panoramic view of Taal Lake &amp; Volcano.</p>
+      </div>
+      <div id="contact">
+        <h3>Contact Us</h3>
+        <p><a href="tel:+639937263061">0993 726 3061</a><br>
+        <a href="mailto:terrazadesukolph@gmail.com">terrazadesukolph@gmail.com</a><br>
+        <a href="https://maps.app.goo.gl/rj7c7QSKVguzTQsS6" target="_blank" rel="noopener">Sitio Sukol, Poblacion East, Alitagtag, Batangas 4205</a></p>
+      </div>
+      <div>
+        <h3>Connect with Us</h3>
+        <p><a href="https://www.facebook.com/TerrazaDeSukol" target="_blank" rel="noopener">Facebook</a><br>
+        <a href="https://www.instagram.com/terrazadesukolresort/" target="_blank" rel="noopener">Instagram</a><br>
+        <a href="https://www.tiktok.com/@terrazadesukolresort" target="_blank" rel="noopener">TikTok</a></p>
+      </div>
+    </div>
+    <p class="ft-copy">&copy; 2026 Terraza de Sukol. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ==========================================================
+       REVIEW POP-UP
+       ========================================================== -->
+  <aside class="rv-pop" id="rv-pop" role="status" aria-live="polite">
+    <button type="button" class="rv-close" id="rv-close" aria-label="Close review">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <circle class="rv-ring-bg" cx="20" cy="20" r="17"/>
+        <circle class="rv-ring-fg" cx="20" cy="20" r="17"/>
+      </svg>
+      <span>&times;</span>
+    </button>
+    <h4 id="rv-name"></h4>
+    <p class="rv-time" id="rv-time"></p>
+    <p class="rv-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+    <p class="rv-text" id="rv-text"></p>
+    <a class="rv-more" id="rv-more" href="#" target="_blank" rel="noopener noreferrer">View more &rarr;</a>
+  </aside>
+
+  <!-- ==========================================================
+       FLOATING FAQ (desktop/laptop)
+       ========================================================== -->
+  <button type="button" class="faq-fab is-at-top" id="faq-fab" aria-controls="faq-panel" aria-expanded="false">
+    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+    <span class="faq-fab__label">FAQ</span>
+  </button>
+
+  <div class="faq-panel" id="faq-panel" role="dialog" aria-labelledby="faq-title" inert>
+    <button type="button" class="faq-min" aria-label="Minimize FAQ">&minus;</button>
+
+    <div class="faq-scroll">
+      <div class="faq-title" id="faq-title">
+        <h3>FAQ&rsquo;s</h3>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-box">
+        <!-- DITO KA MAGDADAGDAG NG TANONG: kopyahin ang isang <details> -->
         <details class="faq-item">
           <summary>Do you have a parking area? How many vehicles can it accommodate?</summary>
           <p>Yes, we have a spacious parking area that can fit up to 10 to 15 cars and motorcycles. Parking is free for all guests.</p>
@@ -701,16 +698,17 @@ data-tl='Magpahinga na may Tanawin<br class="h1-br-wide"> ng<br class="h1-br-mob
           <summary>What time is check-in and check-out for overnight stay?</summary>
           <p>Check-in is at 2 PM and check-out is at 12 PM the next day. For day tour, it is from 8 AM to 5 PM.</p>
         </details>
+      </div>
     </div>
   </div>
-</div>
 
+  <!-- ==========================================================
+       SCRIPTS (dapat nasa loob ng body, bago mag-close)
+       ========================================================== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/script.js"></script>
+  <script src="js/location.js"></script>
 
-    <!--==========  SCRIPTS (dapat nasa loob ng body, bago mag-close)  ==========-->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="js/script.js"></script>
-    <script src="js/location.js"></script>
-
-  </body>
+</body>
 </html>

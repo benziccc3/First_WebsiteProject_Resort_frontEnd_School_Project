@@ -1,9 +1,16 @@
 /* ==========================================================
-   LOCATION MODAL + 2D LEAFLET MAP + LAZY 3D MAPLIBRE MAP
-   OpenStreetMap, OpenFreeMap, Geolocation API and OSRM
+   TERRAZA DE SUKOL - LOCATION MODAL + 2D LEAFLET MAP + LAZY 3D MAPLIBRE MAP
    ========================================================== */
+
+/* OpenStreetMap, OpenFreeMap, Geolocation API and OSRM.
+   Sections: config -> state -> helpers -> 2D map -> 3D map -> mode switch -> GPS/route -> modal -> events. */
+
 (function () {
   'use strict';
+
+/* ==========================================================
+   DOM REFERENCES + GUARD
+   ========================================================== */
 
   const modal       = document.getElementById('location-modal');
   const openBtns    = Array.from(document.querySelectorAll('#location-btn, [data-location-open]'));
@@ -29,6 +36,10 @@
 
   if (!modal || !openBtns.length || !mapEl || !map3dEl || !gpsBtn) return;
 
+/* ==========================================================
+   CONFIG / CONSTANTS
+   ========================================================== */
+
   const DEST = {
     lat: 13.8779510,
     lng: 120.9961281,
@@ -52,6 +63,10 @@
   const ROUTE_LAYER = 'tds-drive-route-line';
   const ACCURACY_SOURCE = 'tds-user-accuracy';
   const TERRAIN_SOURCE = 'tds-3d-terrain';
+
+/* ==========================================================
+   STATE
+   ========================================================== */
 
   let map = null;
   let map3d = null;
@@ -79,6 +94,10 @@
   let isOpen = false;
   let lastFocused = null;
   let colors = null;
+
+/* ==========================================================
+   HELPERS: STATUS + UI UPDATES + PALETTE
+   ========================================================== */
 
   function palette() {
     if (colors) return colors;
@@ -131,6 +150,10 @@
     if (stageEl) stageEl.setAttribute('aria-busy', loading ? 'true' : 'false');
   }
 
+/* ==========================================================
+   HELPERS: DISTANCE / DURATION / BEARING
+   ========================================================== */
+
   function distanceMeters(a, b) {
     const R = 6371000;
     const toRad = function (value) { return value * Math.PI / 180; };
@@ -169,19 +192,9 @@
     return (toDeg(Math.atan2(y, x)) + 360) % 360;
   }
 
-  function updateGoogleLinks(from) {
-    const destination = DEST.lat + ',' + DEST.lng;
-    if (goNowLink) {
-      goNowLink.href = 'https://www.google.com/maps/dir/?api=1' +
-        (from ? '&origin=' + from.lat + ',' + from.lng : '') +
-        '&destination=' + destination + '&travelmode=driving';
-    }
-    if (googleLink) {
-      googleLink.href = from
-        ? 'https://www.google.com/maps/dir/?api=1&destination=' + destination + '&travelmode=driving'
-        : 'https://www.google.com/maps/search/?api=1&query=' + destination;
-    }
-  }
+/* ==========================================================
+   HELPERS: GEOJSON BUILDERS (ROUTE + ACCURACY)
+   ========================================================== */
 
   function emptyGeoJSON() {
     return { type: 'FeatureCollection', features: [] };
@@ -224,27 +237,27 @@
     };
   }
 
-  function syncRoute3D() {
-    if (!threeReady || !map3d) return;
-    const source = map3d.getSource(ROUTE_SOURCE);
-    if (source && typeof source.setData === 'function') {
-      source.setData(routeGeoJSON());
+/* ==========================================================
+   HELPERS: GOOGLE MAPS LINKS
+   ========================================================== */
+
+  function updateGoogleLinks(from) {
+    const destination = DEST.lat + ',' + DEST.lng;
+    if (goNowLink) {
+      goNowLink.href = 'https://www.google.com/maps/dir/?api=1' +
+        (from ? '&origin=' + from.lat + ',' + from.lng : '') +
+        '&destination=' + destination + '&travelmode=driving';
+    }
+    if (googleLink) {
+      googleLink.href = from
+        ? 'https://www.google.com/maps/dir/?api=1&destination=' + destination + '&travelmode=driving'
+        : 'https://www.google.com/maps/search/?api=1&query=' + destination;
     }
   }
 
-  function syncUser3D() {
-    if (!threeReady || !map3d) return;
-
-    if (user3DEl) user3DEl.hidden = !lastFix;
-    if (user3DMarker && lastFix) {
-      user3DMarker.setLngLat([lastFix.lng, lastFix.lat]);
-    }
-
-    const source = map3d.getSource(ACCURACY_SOURCE);
-    if (source && typeof source.setData === 'function') {
-      source.setData(accuracyGeoJSON());
-    }
-  }
+/* ==========================================================
+   HELPERS: MODE UI SYNC (SWITCH BUTTONS, ACCESSIBILITY, CREDIT)
+   ========================================================== */
 
   function syncSwitchButtons(mode) {
     switchBtns.forEach(function (btn) {
@@ -281,93 +294,177 @@
       : 'Map \u00A9 OpenStreetMap contributors';
   }
 
-  function focus3DDestination(animate) {
-    if (!threeReady || !map3d) return;
-    map3d.easeTo({
-      center: [DEST.lng, DEST.lat],
-      zoom: MAP_VIEW_ZOOM,
-      pitch: MAP_VIEW_PITCH,
-      bearing: MAP_VIEW_BEARING,
-      duration: animate ? 1100 : 0
-    });
+/* ==========================================================
+   2D MAP (LEAFLET): INIT, USER MARKER, ROUTE
+   ========================================================== */
+
+  function initMap() {
+    if (map) return true;
+    if (typeof L === 'undefined' || !mapEl) return false;
+
+    map = L.map(mapEl, {
+      zoomControl: false,
+      scrollWheelZoom: false
+    }).setView([DEST.lat, DEST.lng], 15);
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    destMarker = L.marker([DEST.lat, DEST.lng], {
+      icon: L.divIcon({
+        className: 'map-marker map-marker--destination',
+        html: '<span class="map-pin map-pin--destination" aria-hidden="true"></span>',
+        iconSize: [30, 30],
+        iconAnchor: [15, 30],
+        popupAnchor: [0, -30]
+      }),
+      title: DEST.name,
+      keyboard: true
+    }).addTo(map);
+
+    destMarker.bindPopup(
+      '<strong>Terraza de Sukol</strong><br>' +
+      'Sitio Sukol, Poblacion East,<br>Alitagtag, Batangas 4205'
+    );
+
+    return true;
   }
 
-  function focus3DRoute(animate) {
-    if (!threeReady || !map3d || routeLatLngs.length < 2) return;
+  function updateUserMarker(fix, accuracy) {
+    if (!map) return;
 
-    let north = -90;
-    let south = 90;
-    let east = -180;
-    let west = 180;
+    if (!userMarker) {
+      userMarker = L.marker([fix.lat, fix.lng], {
+        icon: L.divIcon({
+          className: 'map-marker map-marker--user',
+          html: '<span class="map-user" aria-hidden="true"><span class="map-user__pulse"></span><span class="map-user__dot"></span></span>',
+          iconSize: [20, 20],
+          iconAnchor: [10, 10],
+          popupAnchor: [0, -14]
+        }),
+        title: 'Your location',
+        zIndexOffset: 500
+      }).addTo(map);
 
-    routeLatLngs.forEach(function (point) {
-      north = Math.max(north, point[0]);
-      south = Math.min(south, point[0]);
-      east = Math.max(east, point[1]);
-      west = Math.min(west, point[1]);
-    });
-
-    const bounds = [[west, south], [east, north]];
-    const routeBearing = bearingBetween(routeLatLngs[0], routeLatLngs[routeLatLngs.length - 1]);
-    const camera = map3d.cameraForBounds(bounds, {
-      padding: { top: 95, bottom: 65, left: 60, right: 75 },
-      maxZoom: 16
-    });
-
-    if (camera && camera.center && typeof camera.zoom === 'number') {
-      map3d.easeTo({
-        center: camera.center,
-        zoom: camera.zoom,
-        pitch: MAP_ROUTE_PITCH,
-        bearing: routeBearing,
-        duration: animate ? 1200 : 0
-      });
+      userMarker.bindPopup('Your current location');
     } else {
-      map3d.fitBounds(bounds, {
-        padding: { top: 95, bottom: 65, left: 60, right: 75 },
-        maxZoom: 16,
-        duration: animate ? 1200 : 0
-      });
+      userMarker.setLatLng([fix.lat, fix.lng]);
+    }
+
+    if (accuracyCircle) {
+      accuracyCircle.setLatLng([fix.lat, fix.lng]).setRadius(accuracy);
+    } else {
+      const c = palette();
+      accuracyCircle = L.circle([fix.lat, fix.lng], {
+        radius: accuracy,
+        color: c.olive,
+        weight: 1,
+        opacity: .28,
+        fillColor: c.olive,
+        fillOpacity: .08,
+        interactive: false
+      }).addTo(map);
     }
   }
 
-  function apply2DMode() {
-    mapMode = '2d';
-    pending3D = false;
-    hideMapNotice();
-    setThreeLoading(false);
-    if (stageEl) stageEl.classList.remove('is-3d');
-    syncSwitchButtons('2d');
-    syncMapAccessibility('2d');
-    updateMapCredit('2d');
-
+  function clearRoute() {
     if (map) {
-      window.setTimeout(function () { map.invalidateSize(); }, 60);
+      if (routeLine) {
+        map.removeLayer(routeLine);
+        routeLine = null;
+      }
+      if (routeCasing) {
+        map.removeLayer(routeCasing);
+        routeCasing = null;
+      }
+    }
+
+    routeLatLngs = [];
+    syncRoute3D();
+  }
+
+  async function drawRoute(from) {
+    if (!map || !from) return;
+
+    if (routeController) routeController.abort();
+    routeController = new AbortController();
+
+    lastRouteOrigin = from;
+    setRouteStatus('Calculating your driving route to the resort...', 'loading');
+    setStats(null, null);
+
+    const url = OSRM_URL +
+      from.lng + ',' + from.lat + ';' +
+      DEST.lng + ',' + DEST.lat +
+      '?overview=full&geometries=geojson';
+
+    try {
+      const response = await fetch(url, { signal: routeController.signal });
+      if (!response.ok) throw new Error('Routing request failed');
+
+      const data = await response.json();
+      if (data.code !== 'Ok' || !data.routes || !data.routes.length) {
+        throw new Error('No route found');
+      }
+
+      const route = data.routes[0];
+      const points = route.geometry.coordinates.map(function (coord) {
+        return [coord[1], coord[0]];
+      });
+      const c = palette();
+
+      routeLatLngs = points;
+
+      if (!routeCasing) {
+        routeCasing = L.polyline(points, {
+          color: c.cream,
+          weight: 9,
+          opacity: .95,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false
+        }).addTo(map);
+      } else {
+        routeCasing.setLatLngs(points);
+      }
+
+      if (!routeLine) {
+        routeLine = L.polyline(points, {
+          color: c.walnut,
+          weight: 5,
+          opacity: .95,
+          lineCap: 'round',
+          lineJoin: 'round'
+        }).addTo(map);
+      } else {
+        routeLine.setLatLngs(points);
+      }
+
+      updateGoogleLinks(from);
+      syncRoute3D();
+
+      setStats(formatDistance(route.distance), formatDuration(route.duration));
+      setRouteStatus('Your driving route to Terraza de Sukol is ready. Follow the highlighted road on the map.', 'ready');
+
+      map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
+
+      if (threeReady) focus3DRoute(true);
+    } catch (error) {
+      if (error && error.name === 'AbortError') return;
+      clearRoute();
+      updateGoogleLinks(from);
+      setStats(null, null);
+      setRouteStatus('The route preview is unavailable right now. Use "Go Now" to navigate with Google Maps.', 'error');
     }
   }
 
-  function apply3DMode() {
-    mapMode = '3d';
-    pending3D = false;
-    hideMapNotice();
-    setThreeLoading(false);
-    if (stageEl) stageEl.classList.add('is-3d');
-    syncSwitchButtons('3d');
-    syncMapAccessibility('3d');
-    updateMapCredit('3d');
-    syncRoute3D();
-    syncUser3D();
-
-    window.requestAnimationFrame(function () {
-      if (!map3d) return;
-      map3d.resize();
-      if (!threeHasOpened) {
-        threeHasOpened = true;
-        if (routeLatLngs.length > 1) focus3DRoute(false);
-        else focus3DDestination(false);
-      }
-    });
-  }
+/* ==========================================================
+   3D MAP (MAPLIBRE, LAZY LOADED): LOADERS, MARKERS, SCENE, INIT, SYNC, FOCUS
+   ========================================================== */
 
   function loadMapLibreStylesheet() {
     if (document.querySelector('link[data-location-maplibre]')) return Promise.resolve();
@@ -640,6 +737,120 @@
     return threeInitPromise;
   }
 
+  function syncRoute3D() {
+    if (!threeReady || !map3d) return;
+    const source = map3d.getSource(ROUTE_SOURCE);
+    if (source && typeof source.setData === 'function') {
+      source.setData(routeGeoJSON());
+    }
+  }
+
+  function syncUser3D() {
+    if (!threeReady || !map3d) return;
+
+    if (user3DEl) user3DEl.hidden = !lastFix;
+    if (user3DMarker && lastFix) {
+      user3DMarker.setLngLat([lastFix.lng, lastFix.lat]);
+    }
+
+    const source = map3d.getSource(ACCURACY_SOURCE);
+    if (source && typeof source.setData === 'function') {
+      source.setData(accuracyGeoJSON());
+    }
+  }
+
+  function focus3DDestination(animate) {
+    if (!threeReady || !map3d) return;
+    map3d.easeTo({
+      center: [DEST.lng, DEST.lat],
+      zoom: MAP_VIEW_ZOOM,
+      pitch: MAP_VIEW_PITCH,
+      bearing: MAP_VIEW_BEARING,
+      duration: animate ? 1100 : 0
+    });
+  }
+
+  function focus3DRoute(animate) {
+    if (!threeReady || !map3d || routeLatLngs.length < 2) return;
+
+    let north = -90;
+    let south = 90;
+    let east = -180;
+    let west = 180;
+
+    routeLatLngs.forEach(function (point) {
+      north = Math.max(north, point[0]);
+      south = Math.min(south, point[0]);
+      east = Math.max(east, point[1]);
+      west = Math.min(west, point[1]);
+    });
+
+    const bounds = [[west, south], [east, north]];
+    const routeBearing = bearingBetween(routeLatLngs[0], routeLatLngs[routeLatLngs.length - 1]);
+    const camera = map3d.cameraForBounds(bounds, {
+      padding: { top: 95, bottom: 65, left: 60, right: 75 },
+      maxZoom: 16
+    });
+
+    if (camera && camera.center && typeof camera.zoom === 'number') {
+      map3d.easeTo({
+        center: camera.center,
+        zoom: camera.zoom,
+        pitch: MAP_ROUTE_PITCH,
+        bearing: routeBearing,
+        duration: animate ? 1200 : 0
+      });
+    } else {
+      map3d.fitBounds(bounds, {
+        padding: { top: 95, bottom: 65, left: 60, right: 75 },
+        maxZoom: 16,
+        duration: animate ? 1200 : 0
+      });
+    }
+  }
+
+/* ==========================================================
+   MODE SWITCHING: 2D <-> 3D
+   ========================================================== */
+
+  function apply2DMode() {
+    mapMode = '2d';
+    pending3D = false;
+    hideMapNotice();
+    setThreeLoading(false);
+    if (stageEl) stageEl.classList.remove('is-3d');
+    syncSwitchButtons('2d');
+    syncMapAccessibility('2d');
+    updateMapCredit('2d');
+
+    if (map) {
+      window.setTimeout(function () { map.invalidateSize(); }, 60);
+    }
+  }
+
+  function apply3DMode() {
+    mapMode = '3d';
+    pending3D = false;
+    hideMapNotice();
+    setThreeLoading(false);
+    if (stageEl) stageEl.classList.add('is-3d');
+    syncSwitchButtons('3d');
+    syncMapAccessibility('3d');
+    updateMapCredit('3d');
+    syncRoute3D();
+    syncUser3D();
+
+    window.requestAnimationFrame(function () {
+      if (!map3d) return;
+      map3d.resize();
+      if (!threeHasOpened) {
+        threeHasOpened = true;
+        if (routeLatLngs.length > 1) focus3DRoute(false);
+        else focus3DDestination(false);
+      }
+    });
+  }
+
   function activate3D() {
     if (mapMode === '3d') return;
 
@@ -659,169 +870,9 @@
     });
   }
 
-  function initMap() {
-    if (map) return true;
-    if (typeof L === 'undefined' || !mapEl) return false;
-
-    map = L.map(mapEl, {
-      zoomControl: false,
-      scrollWheelZoom: false
-    }).setView([DEST.lat, DEST.lng], 15);
-
-    L.control.zoom({ position: 'topright' }).addTo(map);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-    }).addTo(map);
-
-    destMarker = L.marker([DEST.lat, DEST.lng], {
-      icon: L.divIcon({
-        className: 'map-marker map-marker--destination',
-        html: '<span class="map-pin map-pin--destination" aria-hidden="true"></span>',
-        iconSize: [30, 30],
-        iconAnchor: [15, 30],
-        popupAnchor: [0, -30]
-      }),
-      title: DEST.name,
-      keyboard: true
-    }).addTo(map);
-
-    destMarker.bindPopup(
-      '<strong>Terraza de Sukol</strong><br>' +
-      'Sitio Sukol, Poblacion East,<br>Alitagtag, Batangas 4205'
-    );
-
-    return true;
-  }
-
-  function updateUserMarker(fix, accuracy) {
-    if (!map) return;
-
-    if (!userMarker) {
-      userMarker = L.marker([fix.lat, fix.lng], {
-        icon: L.divIcon({
-          className: 'map-marker map-marker--user',
-          html: '<span class="map-user" aria-hidden="true"><span class="map-user__pulse"></span><span class="map-user__dot"></span></span>',
-          iconSize: [20, 20],
-          iconAnchor: [10, 10],
-          popupAnchor: [0, -14]
-        }),
-        title: 'Your location',
-        zIndexOffset: 500
-      }).addTo(map);
-
-      userMarker.bindPopup('Your current location');
-    } else {
-      userMarker.setLatLng([fix.lat, fix.lng]);
-    }
-
-    if (accuracyCircle) {
-      accuracyCircle.setLatLng([fix.lat, fix.lng]).setRadius(accuracy);
-    } else {
-      const c = palette();
-      accuracyCircle = L.circle([fix.lat, fix.lng], {
-        radius: accuracy,
-        color: c.olive,
-        weight: 1,
-        opacity: .28,
-        fillColor: c.olive,
-        fillOpacity: .08,
-        interactive: false
-      }).addTo(map);
-    }
-  }
-
-  function clearRoute() {
-    if (map) {
-      if (routeLine) {
-        map.removeLayer(routeLine);
-        routeLine = null;
-      }
-      if (routeCasing) {
-        map.removeLayer(routeCasing);
-        routeCasing = null;
-      }
-    }
-
-    routeLatLngs = [];
-    syncRoute3D();
-  }
-
-  async function drawRoute(from) {
-    if (!map || !from) return;
-
-    if (routeController) routeController.abort();
-    routeController = new AbortController();
-
-    lastRouteOrigin = from;
-    setRouteStatus('Calculating your driving route to the resort...', 'loading');
-    setStats(null, null);
-
-    const url = OSRM_URL +
-      from.lng + ',' + from.lat + ';' +
-      DEST.lng + ',' + DEST.lat +
-      '?overview=full&geometries=geojson';
-
-    try {
-      const response = await fetch(url, { signal: routeController.signal });
-      if (!response.ok) throw new Error('Routing request failed');
-
-      const data = await response.json();
-      if (data.code !== 'Ok' || !data.routes || !data.routes.length) {
-        throw new Error('No route found');
-      }
-
-      const route = data.routes[0];
-      const points = route.geometry.coordinates.map(function (coord) {
-        return [coord[1], coord[0]];
-      });
-      const c = palette();
-
-      routeLatLngs = points;
-
-      if (!routeCasing) {
-        routeCasing = L.polyline(points, {
-          color: c.cream,
-          weight: 9,
-          opacity: .95,
-          lineCap: 'round',
-          lineJoin: 'round',
-          interactive: false
-        }).addTo(map);
-      } else {
-        routeCasing.setLatLngs(points);
-      }
-
-      if (!routeLine) {
-        routeLine = L.polyline(points, {
-          color: c.walnut,
-          weight: 5,
-          opacity: .95,
-          lineCap: 'round',
-          lineJoin: 'round'
-        }).addTo(map);
-      } else {
-        routeLine.setLatLngs(points);
-      }
-
-      updateGoogleLinks(from);
-      syncRoute3D();
-
-      setStats(formatDistance(route.distance), formatDuration(route.duration));
-      setRouteStatus('Your driving route to Terraza de Sukol is ready. Follow the highlighted road on the map.', 'ready');
-
-      map.fitBounds(routeLine.getBounds(), { padding: [40, 40] });
-
-      if (threeReady) focus3DRoute(true);
-    } catch (error) {
-      if (error && error.name === 'AbortError') return;
-      clearRoute();
-      updateGoogleLinks(from);
-      setStats(null, null);
-      setRouteStatus('The route preview is unavailable right now. Use "Go Now" to navigate with Google Maps.', 'error');
-    }
-  }
+/* ==========================================================
+   GPS / GEOLOCATION + ROUTE DRAWING
+   ========================================================== */
 
   function applyFix(position) {
     const fix = {
@@ -930,6 +981,10 @@
     });
   }
 
+/* ==========================================================
+   MODAL: OPEN / CLOSE
+   ========================================================== */
+
   function openModal() {
     if (isOpen) return;
 
@@ -979,6 +1034,10 @@
       lastFocused.focus();
     }
   }
+
+/* ==========================================================
+   EVENT LISTENERS + INITIAL SYNC
+   ========================================================== */
 
   openBtns.forEach(function (btn) {
     btn.addEventListener('click', openModal);
