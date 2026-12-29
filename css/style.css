@@ -387,6 +387,9 @@ header {
 
 .header-content .nav-collapse { display: contents; }
 .header-content .nav-collapse__head { display: none; }
+.header-content .nav-collapse__contact { display: none; }
+.header-content .nav-collapse__foot { display: none; }
+.header-content nav a i { display: none; }
 
 .header-content .logo {
   grid-column: 1;
