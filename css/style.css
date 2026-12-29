@@ -1645,8 +1645,15 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 .ft-logo { width: 140px; height: auto; }
 .ft p { line-height: 1.7; }
 .ft h3 { margin: 0 0 20px; font: 700 1.3rem Georgia, serif; }
+.ft h4 { margin: 0 0 4px; font: 400 1rem Georgia, serif; }
 .ft a { color: #4b5136; text-decoration: none; }
 .ft a:hover { text-decoration: underline; }
+.ft-item { display: flex; align-items: center; gap: 16px; padding: 16px 0;
+           border-bottom: 1px solid rgba(232, 220, 197, .22); }
+.ft-item > i { width: 36px; font-size: 2.2rem; text-align: center; }
+.ft-social { font-size: 2rem; }
+.ft-icons { display: flex; gap: 24px; }
+.ft a.ft-social:hover { text-decoration: none; opacity: .7; }
 .ft p.ft-copy { max-width: none; width: 100%; margin: 0; padding: 24px; box-sizing: border-box; background: #1d1f14; color: #fff; text-align: center; }
 
 /* CONTACT: hindi matakpan ng nav kapag pinindot ang #contact link */
@@ -2038,19 +2045,6 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 .gl-grid img.big { grid-column: 1 / -1; height: auto; max-height: 70vh; object-fit: contain; cursor: zoom-out; }
 
 @media (prefers-reduced-motion: reduce) { .gl-card { transition: none; } }
-*/
-
-/* ---------- LUMANG FOOTER ITEMS (.ft h4 / .ft-item / .ft-social / .ft-icons) ---------- */
-/*
-.ft h4 { margin: 0 0 4px; font: 400 1rem Georgia, serif; }
-
-.ft-item { display: flex; align-items: center; gap: 16px; padding: 16px 0;
-           border-bottom: 1px solid rgba(75, 81, 54, .25); }
-.ft-item > i { width: 36px; font-size: 2.2rem; text-align: center; color: #4b5136; }
-.ft-social { font-size: 2rem; }
-
-.ft-icons { display: flex; gap: 24px; }
-.ft a.ft-social:hover { text-decoration: none; opacity: .7; }
 */
 
 /* ==========================================================
