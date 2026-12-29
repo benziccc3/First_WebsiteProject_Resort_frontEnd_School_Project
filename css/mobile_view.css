@@ -460,6 +460,26 @@
   .hc-card { min-height: 0; }
 }
 
+/* MOBILE VIEW (<= 560px): 2x2 layout — 1 Contact | 2 Gallery / 3 Amenities | 4 Rooms & Cottages */
+@media (max-width: 560px) {
+  .hc { padding: 36px 16px; }
+  .hc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 420px;
+    width: 100%;
+  }
+  .hc-card { min-height: 0; padding: 24px 14px 20px; }
+  .hc-card i { font-size: 1.45rem; }
+  .hc-card h3 { margin: 10px 0 8px; font-size: .88rem; }
+  .hc-card p { font-size: .76rem; line-height: 1.6; }
+
+  .hc-card[href="#contact"] { order: 1; }
+  .hc-card[href="#gallery"] { order: 2; }
+  .hc-card[href="#amenities"] { order: 3; }
+  .hc-card[href="#rooms"] { order: 4; }
+}
+
 /* ==========================================================
    ABOUT US
    ========================================================== */

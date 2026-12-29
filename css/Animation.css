@@ -138,6 +138,49 @@
 }
 
 /* ==========================================================
+   MOBILE VIEW (<= 560px): header + hero cards entrance pag-load
+   ========================================================== */
+@keyframes mobHeaderBrandIn {
+  from { opacity: 0; translate: 0 -14px; scale: .96; }
+  to   { opacity: 1; translate: 0 0;     scale: 1; }
+}
+@keyframes mobHeaderActionIn {
+  from { opacity: 0; translate: 16px 0; scale: .96; }
+  to   { opacity: 1; translate: 0 0;    scale: 1; }
+}
+@keyframes mobHcIn {
+  from { opacity: 0; translate: 0 36px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 560px) {
+  /* header: logo, hamburger, Inquire Now (location FAB may existing slide-in) */
+  .header-content .logo,
+  .header-content .nav-toggle { animation: mobHeaderBrandIn .7s var(--nav-ease) .1s backwards; }
+  .header-content .nav-inquire { animation: mobHeaderActionIn .7s var(--nav-ease) .25s backwards; }
+
+  /* hero cards: lilitaw agad pag-load, kasabay ng header animation */
+  .hc-anim .hc-card {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+    animation: mobHcIn .6s ease backwards;
+  }
+  .hc-anim .hc-card[href="#contact"] { animation-delay: .25s; }
+  .hc-anim .hc-card[href="#gallery"] { animation-delay: .4s; }
+  .hc-anim .hc-card[href="#amenities"] { animation-delay: .55s; }
+  .hc-anim .hc-card[href="#rooms"] { animation-delay: .7s; }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
+  .header-content .logo,
+  .header-content .nav-toggle,
+  .header-content .nav-inquire,
+  .hc-anim .hc-card { animation: none; }
+  .hc-anim .hc-card { opacity: 1; translate: none; transition: none; }
+}
+
+/* ==========================================================
    COMMENTED OUT (HINDI NA GINAGAMIT) - lumang 3D gallery title
    ========================================================== */
 
