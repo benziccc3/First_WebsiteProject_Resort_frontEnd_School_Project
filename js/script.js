@@ -67,6 +67,25 @@
   onScroll();
 })();
 
+// Pantayin ang paragraph at Follow Us sa "Taal Lake & Volcano" (CSS sa mobile lang gagamit nito)
+(function () {
+  const text = document.querySelector('#top .hero-text');
+  const h1 = text && text.querySelector('h1');
+  if (!h1) return;
+
+  function pantay() {
+    const taal = h1.querySelector('span');
+    if (taal && taal.offsetWidth) {
+      text.style.setProperty('--taal-w', taal.offsetWidth + 'px');
+    }
+  }
+
+  pantay();
+  window.addEventListener('resize', pantay);
+  document.fonts.ready.then(pantay);
+  new MutationObserver(pantay).observe(h1, { childList: true }); // kapag nagpalit ng language
+})();
+
 /* ==========================================================
    NAVIGATION BAR: active link + tablet/mobile slide-out drawer
    ========================================================== */

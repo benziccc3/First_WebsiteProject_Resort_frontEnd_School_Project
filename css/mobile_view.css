@@ -153,6 +153,57 @@
 
 @media (max-width: 560px) { .scroll-down { bottom: 72px; } }
 
+/* ===== MOBILE LANG: HERO ADJUSTMENTS ===== */
+@media (max-width: 560px) {
+  /* ibaba nang kaunti ang text (liitan ang number = mas bababa) */
+  header#top { padding-bottom: 96px; }
+
+  #top .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* mas maliit na text */
+  #top .hero-eyebrow { font-size: .72rem; }
+  #top .hero-text h1 { font-size: 1.85rem; }
+
+  /* paragraph at Follow Us: kapantay ng "Taal Lake & Volcano" */
+  #top .hero-sub,
+  #top .hero-buttons { width: var(--taal-w, 80%); }
+  #top .hero-sub { font-size: .82rem; line-height: 1.55; margin-top: .9rem; }
+  #top .hero-sub br { display: none; }
+  #top .hero-buttons { margin-top: 1.4rem; }
+
+  /* mas maliit na Follow Us */
+  #top .follow-us__toggle { height: 35px; padding: 0 .85rem; font-size: .72rem; }
+  #top .follow-us__socials { --reveal-size: 29px; --reveal-gap: .35rem; --reveal-ml: .55rem; }
+
+  /* slide indicator: guhit (-) sa kanan */
+  #top .slide-dots {
+    left: auto;
+    right: 6px;
+    top: 62%;
+    bottom: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+    gap: 2px;
+  }
+  #top .slide-dots button { width: 24px; height: 18px; }
+  #top .slide-dots button::before {
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    transition: width .3s ease, margin .3s ease, background .3s ease;
+  }
+  #top .slide-dots button.active::before { width: 20px; margin-left: -10px; }
+  #top .slide-dots button::after { display: none; }   /* alisin ang bilog */
+
+  /* ibaba ang V */
+  #top .scroll-down { bottom: 14px; }
+}
+
 /* ==========================================================
    NAVIGATION BAR (desktop scrolled fix + tablet/mobile drawer)
    ========================================================== */
