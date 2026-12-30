@@ -155,8 +155,7 @@
 
 /* ===== MOBILE LANG: HERO ADJUSTMENTS ===== */
 @media (max-width: 560px) {
-  /* ibaba nang kaunti ang text (liitan ang number = mas bababa) */
-  header#top { padding-bottom: 96px; }
+  header#top { padding-bottom: 100px; }
 
   #top .hero-text {
     display: flex;
@@ -164,26 +163,51 @@
     align-items: center;
   }
 
-  /* mas maliit na text */
-  #top .hero-eyebrow { font-size: .72rem; }
-  #top .hero-text h1 { font-size: 1.85rem; }
+  /* ALITAGTAG na may guhit sa magkabilang gilid */
+  #top .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: .7rem;
+    font-size: .7rem;
+    letter-spacing: .28em;
+    white-space: nowrap;
+  }
+  #top .hero-eyebrow::before,
+  #top .hero-eyebrow::after {
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: currentColor;
+    opacity: .7;
+  }
 
-  /* paragraph at Follow Us: kapantay ng "Taal Lake & Volcano" */
-  #top .hero-sub,
-  #top .hero-buttons { width: var(--taal-w, 80%); }
-  #top .hero-sub { font-size: .82rem; line-height: 1.55; margin-top: .9rem; }
+  /* heading */
+  #top .hero-text h1 { font-size: min(2.1rem, 8.2vw); }
+  #top .hero-text h1 span { font-size: 1.04em; }
+
+  /* paragraph: naka-center */
+  #top .hero-sub {
+    width: 100%;
+    max-width: 17.5rem;
+    margin-top: .6rem;
+    font-size: .9rem;
+    line-height: 1.45;
+    text-align: center;
+  }
   #top .hero-sub br { display: none; }
-  #top .hero-buttons { margin-top: 1.4rem; }
 
-  /* mas maliit na Follow Us */
-  #top .follow-us__toggle { height: 35px; padding: 0 .85rem; font-size: .72rem; }
-  #top .follow-us__socials { --reveal-size: 29px; --reveal-gap: .35rem; --reveal-ml: .55rem; }
+  /* Follow Us */
+  #top .hero-buttons { width: 100%; max-width: 16.5rem; margin-top: 1.8rem; }
+  #top .follow-us__toggle { height: 36px; padding: 0 .9rem; font-size: .76rem; }
+  #top .follow-us__socials { --reveal-size: 30px; --reveal-gap: .35rem; --reveal-ml: .55rem; }
 
-  /* slide indicator: guhit (-) sa kanan */
+  
+    /* slide indicator: guhit (-) sa kanan */
   #top .slide-dots {
     left: auto;
     right: 6px;
-    top: 62%;
+    top: 66%;
     bottom: auto;
     transform: translateY(-50%);
     flex-direction: column;
@@ -198,12 +222,47 @@
     transition: width .3s ease, margin .3s ease, background .3s ease;
   }
   #top .slide-dots button.active::before { width: 20px; margin-left: -10px; }
-  #top .slide-dots button::after { display: none; }   /* alisin ang bilog */
+  #top .slide-dots button::after { display: none; }
 
-  /* ibaba ang V */
-  #top .scroll-down { bottom: 14px; }
+   #top .slide-dots { gap: 10px; }
+  #top .slide-dots button::before {
+    height: 3px;
+    margin-top: -1.5px;
+    background: rgba(255, 255, 255, .7);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+  }
+  #top .slide-dots button.active::before { background: #fff; }
+
+  /* V sa pinakababa */
+  #top .scroll-down { bottom: 4px; }
 }
 
+
+/* ===== MOBILE LANG: FOLLOW US naka-center, socials sa ibaba ===== */
+@media (max-width: 560px) {
+  #top .hero-buttons { width: 100%; max-width: none; justify-content: center; }
+  #top .follow-us { justify-content: center; }
+
+  /* link icon kapalit ng arrow */
+  #top .follow-us__arrow::before { content: "\f0c1"; }
+  #top .follow-us__check:checked + .follow-us__toggle .follow-us__arrow { transform: rotate(-45deg); }
+
+  /* socials: nasa ilalim ng button */
+  #top .follow-us__socials {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    margin-left: 0;
+    gap: 14px;
+  }
+  #top .follow-us__divider { display: none; }
+
+  /* galaw: galing sa itaas pababa */
+  #top .follow-us__socials > * { transform: translateY(-14px) scale(.85); }
+  #top .follow-us__check:checked ~ .follow-us__socials > * { transform: translateY(0) scale(1); }
+}
 /* ==========================================================
    NAVIGATION BAR (desktop scrolled fix + tablet/mobile drawer)
    ========================================================== */
