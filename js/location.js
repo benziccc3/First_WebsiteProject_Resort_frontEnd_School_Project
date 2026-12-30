@@ -23,7 +23,6 @@
   const gpsBtn      = document.getElementById('location-gps-btn');
   const gpsLabel    = document.getElementById('location-gps-label');
   const goNowLink   = document.getElementById('location-go-now');
-  const googleLink  = document.getElementById('location-google-link');
   const routeBox    = document.getElementById('location-route');
   const routeText   = document.getElementById('location-route-text');
   const distEl      = document.getElementById('location-distance');
@@ -41,13 +40,15 @@
    ========================================================== */
 
   const DEST = {
-    lat: 13.8779510,
-    lng: 120.9961281,
+    lat: 13.8777325,
+    lng: 120.996239,
     name: 'Terraza de Sukol'
   };
 
   const OSRM_URL = 'https://router.project-osrm.org/route/v1/driving/';
   const REROUTE_DISTANCE = 60;
+  const FRESH_FIX_MS = 30000;
+  const GO_NOW_FALLBACK_MS = 15000;
 
   const MAPLIBRE_CSS = 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css';
   const MAPLIBRE_JS = 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js';
@@ -89,8 +90,10 @@
   let user3DEl = null;
   let watchId = null;
   let lastFix = null;
+  let lastFixAt = 0;
   let lastAccuracy = 5;
   let lastRouteOrigin = null;
+  let goNowBusy = false;
   let isOpen = false;
   let lastFocused = null;
   let colors = null;
@@ -127,6 +130,12 @@
     gpsBtn.classList.toggle('is-loading', loading);
     gpsBtn.setAttribute('aria-busy', loading ? 'true' : 'false');
     if (loading) setGpsLabel('Finding you...');
+  }
+
+  function setGoNowLoading(loading) {
+    if (!goNowLink) return;
+    goNowLink.classList.toggle('is-loading', loading);
+    goNowLink.setAttribute('aria-busy', loading ? 'true' : 'false');
   }
 
   function setStats(distance, duration) {
@@ -241,18 +250,15 @@
    HELPERS: GOOGLE MAPS LINKS
    ========================================================== */
 
-  function updateGoogleLinks(from) {
+  function directionsUrl(from) {
     const destination = DEST.lat + ',' + DEST.lng;
-    if (goNowLink) {
-      goNowLink.href = 'https://www.google.com/maps/dir/?api=1' +
-        (from ? '&origin=' + from.lat + ',' + from.lng : '') +
-        '&destination=' + destination + '&travelmode=driving';
-    }
-    if (googleLink) {
-      googleLink.href = from
-        ? 'https://www.google.com/maps/dir/?api=1&destination=' + destination + '&travelmode=driving'
-        : 'https://www.google.com/maps/search/?api=1&query=' + destination;
-    }
+    return 'https://www.google.com/maps/dir/?api=1' +
+      (from ? '&origin=' + from.lat + ',' + from.lng : '') +
+      '&destination=' + destination + '&travelmode=driving';
+  }
+
+  function updateGoogleLinks(from) {
+    if (goNowLink) goNowLink.href = directionsUrl(from);
   }
 
 /* ==========================================================
@@ -882,6 +888,7 @@
     const accuracy = Math.max(position.coords.accuracy || 0, 5);
 
     lastFix = fix;
+    lastFixAt = Date.now();
     lastAccuracy = accuracy;
     updateUserMarker(fix, accuracy);
     updateGoogleLinks(fix);
@@ -958,6 +965,113 @@
         watchId = null;
       }
     }
+  }
+
+  function hasFreshFix() {
+    return !!(lastFix && Date.now() - lastFixAt < FRESH_FIX_MS);
+  }
+
+  function onGoNowClick(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || (event.button && event.button !== 0)) return;
+
+    if (goNowBusy) {
+      event.preventDefault();
+      return;
+    }
+
+    if (hasFreshFix()) {
+      if (goNowLink) goNowLink.href = directionsUrl(lastFix);
+      return;
+    }
+
+    if (!navigator.geolocation) {
+      setRouteStatus('Geolocation is not supported by this browser. Opening Google Maps...', 'error');
+      return;
+    }
+
+    const token = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    const channel = 'BroadcastChannel' in window
+      ? new BroadcastChannel('terraza-go-now-' + token)
+      : null;
+    let mapsTab = null;
+
+    try {
+      mapsTab = window.open('location-go.html?token=' + encodeURIComponent(token), '_blank');
+    } catch (error) {
+      mapsTab = null;
+    }
+
+    if (!mapsTab) {
+      if (channel) channel.close();
+      return;
+    }
+
+    try { mapsTab.opener = null; } catch (error) {}
+
+    event.preventDefault();
+    goNowBusy = true;
+    setGoNowLoading(true);
+    setRouteStatus('Getting your location for Google Maps...', 'loading');
+
+    let finished = false;
+    let guardId = null;
+    let closedCheckId = null;
+
+    function finish(data) {
+      if (finished) return;
+      finished = true;
+      if (guardId) window.clearTimeout(guardId);
+      if (closedCheckId) window.clearInterval(closedCheckId);
+      if (channel) {
+        channel.onmessage = null;
+        try { channel.close(); } catch (error) {}
+      }
+
+      goNowBusy = false;
+      setGoNowLoading(false);
+
+      if (data && data.ok && typeof data.lat === 'number' && typeof data.lng === 'number') {
+        const fix = applyFix({
+          coords: {
+            latitude: data.lat,
+            longitude: data.lng,
+            accuracy: typeof data.accuracy === 'number' ? data.accuracy : 20
+          }
+        });
+        if (isOpen && map) {
+          map.setView([fix.lat, fix.lng], 14);
+          drawRoute(fix);
+        } else {
+          setRouteStatus('Your location is ready. Opening Google Maps...', 'ready');
+        }
+        return;
+      }
+
+      updateGoogleLinks(null);
+      if (data && data.message) {
+        setRouteStatus(data.message, 'error');
+      } else {
+        setRouteStatus('Your directions opened in the new Google Maps tab.', 'ready');
+      }
+    }
+
+    if (channel) {
+      channel.onmessage = function (event) {
+        const data = event.data;
+        if (!data || data.type !== 'terraza:go-now') return;
+        finish(data);
+      };
+    }
+
+    guardId = window.setTimeout(function () { finish(null); }, GO_NOW_FALLBACK_MS);
+    closedCheckId = window.setInterval(function () {
+      if (mapsTab && mapsTab.closed) {
+        finish({
+          ok: false,
+          message: 'The Google Maps tab was closed before your location was ready. Click Go Now to try again.'
+        });
+      }
+    }, 500);
   }
 
   function locateUser() {
@@ -1043,6 +1157,7 @@
     btn.addEventListener('click', openModal);
   });
   gpsBtn.addEventListener('click', locateUser);
+  if (goNowLink) goNowLink.addEventListener('click', onGoNowClick);
 
   switchBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {

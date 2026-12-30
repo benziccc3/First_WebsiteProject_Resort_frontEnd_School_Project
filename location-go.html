@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Opening Google Maps | Terraza de Sukol</title>
+  <style>
+    :root {
+      --olive: #4B5136;
+      --walnut: #6B4426;
+      --cream: #E8DCC5;
+      --card: #FFFDF9;
+      --text: #2F2A22;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--olive);
+      color: var(--text);
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    .go-card {
+      width: min(100%, 440px);
+      padding: 40px 32px;
+      background: var(--card);
+      border-top: 4px solid var(--walnut);
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .22);
+      text-align: center;
+    }
+
+    .go-eyebrow {
+      color: var(--walnut);
+      font-size: .74rem;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 10px 0 14px;
+      color: var(--olive);
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+    }
+
+    #go-status {
+      color: #5f594d;
+      font-size: .95rem;
+      line-height: 1.6;
+    }
+
+    .go-spinner {
+      width: 34px;
+      height: 34px;
+      margin: 24px auto 0;
+      border: 3px solid rgba(75, 81, 54, .2);
+      border-top-color: var(--olive);
+      border-radius: 50%;
+      animation: go-spin .8s linear infinite;
+    }
+
+    @keyframes go-spin { to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .go-spinner { animation-duration: 2s; }
+    }
+
+    noscript p { margin-top: 16px; font-size: .9rem; line-height: 1.5; }
+    noscript a { color: var(--walnut); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <main class="go-card" role="status" aria-live="polite">
+    <p class="go-eyebrow">Terraza de Sukol</p>
+    <h1>Getting your location</h1>
+    <p id="go-status">Please allow location access if your browser asks. You will be redirected to Google Maps.</p>
+    <div class="go-spinner" aria-hidden="true"></div>
+    <noscript>
+      <p>JavaScript is needed to get your exact location. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=13.8777325,120.996239&amp;travelmode=driving">Open Google Maps directions</a>.</p>
+    </noscript>
+  </main>
+
+  <script>
+    (function () {
+      var DEST_LAT = 13.8777325;
+      var DEST_LNG = 120.996239;
+      var params = new URLSearchParams(window.location.search);
+      var token = params.get('token') || '';
+      var channel = 'BroadcastChannel' in window
+        ? new BroadcastChannel('terraza-go-now-' + token)
+        : null;
+      var statusEl = document.getElementById('go-status');
+      var fallbackUrl = 'https://www.google.com/maps/dir/?api=1&destination=' +
+        DEST_LAT + ',' + DEST_LNG + '&travelmode=driving';
+      var finished = false;
+
+      function directionsUrl(lat, lng) {
+        return 'https://www.google.com/maps/dir/?api=1&origin=' +
+          lat + ',' + lng +
+          '&destination=' + DEST_LAT + ',' + DEST_LNG +
+          '&travelmode=driving';
+      }
+
+      function report(data) {
+        if (!channel) return;
+        try { channel.postMessage(data); } catch (error) {}
+      }
+
+      function finish(lat, lng, accuracy, errorMessage) {
+        if (finished) return;
+        finished = true;
+
+        var url = fallbackUrl;
+        if (typeof lat === 'number' && typeof lng === 'number' && isFinite(lat) && isFinite(lng)) {
+          report({ type: 'terraza:go-now', ok: true, lat: lat, lng: lng, accuracy: accuracy });
+          url = directionsUrl(lat, lng);
+        } else {
+          report({
+            type: 'terraza:go-now',
+            ok: false,
+            message: errorMessage || 'We could not get your location. Opening Google Maps without your exact location.'
+          });
+        }
+
+        if (statusEl) statusEl.textContent = 'Opening Google Maps...';
+        if (channel) {
+          try { channel.close(); } catch (error) {}
+        }
+        window.setTimeout(function () { window.location.replace(url); }, 40);
+      }
+
+      if (!navigator.geolocation) {
+        finish(null, null, null, 'Geolocation is not supported by this browser. Opening Google Maps without your exact location.');
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          finish(position.coords.latitude, position.coords.longitude, position.coords.accuracy);
+        },
+        function (error) {
+          var message;
+          if (error && error.code === 1) {
+            message = 'Location access was denied. Opening Google Maps without your exact location.';
+          } else if (error && error.code === 2) {
+            message = 'Your location is unavailable right now. Opening Google Maps without your exact location.';
+          } else if (error && error.code === 3) {
+            message = 'Getting your location took too long. Opening Google Maps without your exact location.';
+          } else {
+            message = 'We could not get your location. Opening Google Maps without your exact location.';
+          }
+          finish(null, null, null, message);
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 }
+      );
+    })();
+  </script>
+</body>
+</html>
