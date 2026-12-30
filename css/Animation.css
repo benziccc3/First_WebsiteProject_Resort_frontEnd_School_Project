@@ -73,6 +73,62 @@
   .header-content.scrolled nav li { animation: none; }
 }
 
+/* ==========  NAVBAR (DESKTOP / LAPTOP ONLY, >1140px)  ==========
+   Motion only: entrance reveal + hover lift. Walang idinadagdag na color/glow.
+   Hindi ito tumatakbo sa tablet/mobile dahil drawer mode ang nav sa <=1140px
+   (css/mobile_view.css) at hindi rin ginagalaw ang drawer colors/design. */
+@keyframes navLogoReveal {
+  from { opacity: 0; transform: translate3d(-14px, 0, 0); filter: blur(4px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0);     filter: blur(0); }
+}
+@keyframes navLinksReveal {
+  from { opacity: 0; transform: translate3d(0, -12px, 0); filter: blur(5px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0);     filter: blur(0); }
+}
+@keyframes navActionsReveal {
+  from { opacity: 0; transform: translate3d(14px, 0, 0); filter: blur(4px); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0);    filter: blur(0); }
+}
+
+@media (min-width: 1141px) {
+  /* entrance: logo, links, actions ay pumapasok nang bahagya at may stagger */
+  .header-content .logo {
+    animation: navLogoReveal .85s var(--nav-ease) .05s backwards;
+  }
+  .header-content nav {
+    animation: navLinksReveal .8s var(--nav-ease) .16s backwards;
+  }
+  .header-content .nav-actions {
+    animation: navActionsReveal .85s var(--nav-ease) .27s backwards;
+  }
+
+  /* links: existing cream underline lang ang gumagalaw; hover lift lang */
+  .header-content nav a {
+    transition: transform .35s var(--nav-ease);
+  }
+  .header-content nav a::before,
+  .header-content nav a::after {
+    transition: width .42s var(--nav-ease);
+  }
+  .header-content nav a:hover,
+  .header-content nav a:focus-visible {
+    transform: translateY(-2px);
+  }
+  .header-content nav a:active { transform: translateY(0); }
+}
+
+@media (min-width: 1141px) and (prefers-reduced-motion: reduce) {
+  .header-content .logo,
+  .header-content nav,
+  .header-content .nav-actions { animation: none; }
+  .header-content nav a { transition: none; }
+  .header-content nav a:hover,
+  .header-content nav a:focus-visible,
+  .header-content nav a:active { transform: none; }
+  .header-content nav a::before,
+  .header-content nav a::after { transition: none; }
+}
+
 /* ==========================================================
    LOCATION (floating button beat + mobile slide-in)
    ========================================================== */
