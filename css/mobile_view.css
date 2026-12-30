@@ -827,6 +827,16 @@
   .marquee-track { animation: none; }
 }
 
+
+/* MOBILE LANG: tatlong stats sa isang hanay */
+@media (max-width: 560px) {
+  .ab .ab-stats {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+}
+
 /* ==========================================================
    FOOTER
    ========================================================== */
