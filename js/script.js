@@ -408,8 +408,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ===== REVIEW POP-UP ===== */
 (function () {
-  const FIRST_DELAY = 40000;   // 40 segundo bago lumabas ang una (palitan ng 3000 para mabilis i-test)
-  const GAP_DELAY   = 40000;   // 40 segundo bago ang susunod
+  const FIRST_DELAY = 20000;   // 20 segundo bago lumabas ang una (palitan ng 3000 para mabilis i-test)
+  const GAP_DELAY   = 22000;   // 22 segundo bago ang susunod
 
   // >>> ILAGAY DITO ANG MISMONG LINK NG BAWAT REVIEW SA GOOGLE MAPS <<<
   const FALLBACK = 'https://www.google.com/maps/place/Terraza+De+Sukol/';
