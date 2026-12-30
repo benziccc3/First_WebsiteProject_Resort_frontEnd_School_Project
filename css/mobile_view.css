@@ -649,11 +649,41 @@
   .ab-wrap { grid-template-columns: 1fr; gap: 50px; }
   .ab-year { left: 0; }
   .ab-small { right: 0; }
+  .ab-card { max-width: calc(46% - 36px); }
+}
+
+@media (max-width: 560px) {
+  .ab-thumbs { top: 14px; right: 14px; gap: 7px; }
+  .ab-thumb { width: 44px; height: 44px; }
+  .ab-card { left: 12px; bottom: 12px; max-width: calc(46% - 24px); padding: 9px 9px 10px; }
+  .ab-card-no { font-size: .56rem; letter-spacing: .12em; }
+  .ab-card-name { font-size: clamp(.8rem, 3.4vw, .95rem); }
+}
+
+@media (max-width: 380px) {
+  .ab-thumbs { top: 12px; right: 10px; gap: 6px; }
+  .ab-thumb { width: 40px; height: 40px; }
+  .ab-card { left: 10px; bottom: 10px; max-width: calc(46% - 20px); padding: 8px 8px 9px; }
+  .ab-card-no { font-size: .53rem; letter-spacing: .1em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ab-main { animation: none; }
-  .ab-anim .ab-rv { opacity: 1; translate: none; transition: none; }
+  .ab-layer,
+  .ab-layer.is-revealing { transition: none !important; }
+  .ab-text h2 em::before,
+  .ab-anim .ab-text h2 em::before { transform: scaleX(1); transition: none; }
+  .ab-anim .ab-text .ab-reveal,
+  .ab-anim .ab-thumbs .ab-thumb,
+  .ab-anim .ab-card,
+  .ab-anim .ab-stats li {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    pointer-events: auto;
+  }
+  .ab-anim .ab-thumbs .ab-thumb { visibility: visible; }
+  .ab-card-item { transition: none; }
 }
 
 /* ==========================================================
