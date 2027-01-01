@@ -2085,9 +2085,42 @@ footer.ft { display: block; padding: 60px 0 0; background: #e8dcc4; color: #2f32
 .ct-card h3{margin:14px 0 6px;color:#fff;font:600 1.25rem 'Playfair Display',Georgia,serif}
 .ct-card p{font-size:.9rem;line-height:1.6;opacity:.8}
 
-/* Amenities */
-.am{padding:40px 0}
-.am-box{max-width:1102px;padding:40px 24px;border:2px dashed #cfc6b0;text-align:center;color:#8a806a}
+/* Amenities (interactive expandable horizontal cards) */
+.am{padding:90px 0;background:#F4EFE3;font-family:'Barlow','Segoe UI',sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.am-head .up-note{max-width:360px}
+.am-cards{display:flex;gap:14px;height:clamp(430px,45vw,560px)}
+.am-card{position:relative;flex:.85 1 0%;min-width:0;overflow:hidden;background:#272B1B;color:var(--cream);box-shadow:0 12px 30px rgba(47,42,34,.12);transition:flex-grow .85s cubic-bezier(.22,1,.36,1),box-shadow .5s ease}
+.am-card.is-active{flex-grow:5;box-shadow:0 22px 48px rgba(47,42,34,.22)}
+.am-card__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.22,1,.36,1),filter .6s ease;will-change:transform}
+.am-card--pool .am-card__img{object-position:center 68%}
+.am-card__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(27,30,18,.12) 0%,rgba(27,30,18,.32) 45%,rgba(19,21,12,.86) 100%);pointer-events:none}
+.am-card__shade::after{content:"";position:absolute;inset:0;background:rgba(232,220,197,.07);opacity:0;transition:opacity .45s ease}
+.am-card__label{position:absolute;left:50%;bottom:28px;z-index:2;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font:600 clamp(.95rem,1.15vw,1.1rem)/1 'Playfair Display',Georgia,serif;letter-spacing:.12em;white-space:nowrap;color:var(--cream);opacity:1;visibility:visible;pointer-events:none;text-shadow:0 2px 12px rgba(0,0,0,.35);transition:opacity .3s ease .22s,visibility 0s linear .22s,color .3s ease}
+.am-card.is-active .am-card__label{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.am-card__panel{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;padding:0 28px 30px;opacity:0;visibility:hidden;translate:0 16px;pointer-events:none;transition:opacity .3s ease,translate .4s ease,visibility 0s linear .3s}
+.am-card.is-active .am-card__panel{opacity:1;visibility:visible;translate:0 0;transition:opacity .55s ease .22s,translate .6s cubic-bezier(.22,1,.36,1) .22s,visibility 0s}
+.am-card__no{display:inline-block;margin-bottom:10px;font:700 .72rem/1 'Barlow',sans-serif;letter-spacing:.24em;color:#D9BC84}
+.am-card__title{font:600 clamp(1.7rem,2.8vw,2.6rem)/1.1 'Playfair Display',Georgia,serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.am-card__desc{max-width:520px;margin-top:12px;font-size:.95rem;line-height:1.75;color:rgba(232,220,197,.92);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.am-card__toggle{position:absolute;inset:0;z-index:3;padding:0;border:0;background:none;cursor:pointer}
+.am-card__toggle:focus-visible{outline:2px solid var(--cream);outline-offset:-6px}
+
+@media (hover:hover){
+  .am-card:hover .am-card__img{transform:scale(1.04)}
+  .am-card:hover .am-card__shade::after{opacity:1}
+  .am-card:hover .am-card__label{color:#fff}
+}
+
+/* Amenities: scroll reveal (heading + staggered cards) */
+.am-anim .am-rv{opacity:0}
+.am-anim .am-rv.show{animation:amReveal .85s cubic-bezier(.22,1,.36,1) both}
+.am-cards .am-card{--am-i:0}
+.am-cards .am-card:nth-child(2){--am-i:1}
+.am-cards .am-card:nth-child(3){--am-i:2}
+.am-cards .am-card:nth-child(4){--am-i:3}
+.am-cards .am-card.show{animation-delay:calc(var(--am-i) * .12s)}
+@keyframes amReveal{from{opacity:0;translate:0 46px}to{opacity:1;translate:0 0}}
+@keyframes amTextIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 
 /* Gallery */
 .gm{padding:70px 0;background:#F4EFE3;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}

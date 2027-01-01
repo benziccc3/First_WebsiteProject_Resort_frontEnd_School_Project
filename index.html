@@ -480,10 +480,82 @@
     </section>
 
     <!-- ==========================================================
-         AMENITIES (placeholder)
+         AMENITIES (interactive expandable horizontal cards)
          ========================================================== -->
     <section id="amenities" class="am">
-      <div class="up-wrap am-box"><h2>Amenities</h2><p>Coming soon.</p></div>
+      <div class="up-wrap">
+        <div class="up-head am-head am-rv">
+          <div>
+            <p class="up-label">Resort Amenities</p>
+            <h2>Spaces made for <em>every kind of stay.</em></h2>
+          </div>
+          <p class="up-note">Swim with a view, gather under the pavilion, and let every moment feel like a getaway.</p>
+        </div>
+
+        <div class="am-cards" role="group" aria-label="Resort amenities">
+
+          <!-- 01: Infinity Pool -->
+          <article class="am-card am-card--pool is-active am-rv">
+            <img class="am-card__img" src="image_V2/about_picture_TDZ/About_picture.png"
+                 alt="Infinity pool overlooking Taal Lake at sunset">
+            <span class="am-card__shade" aria-hidden="true"></span>
+            <span class="am-card__label" aria-hidden="true">Infinity Pool</span>
+            <div class="am-card__panel">
+              <span class="am-card__no" aria-hidden="true">01</span>
+              <h3 class="am-card__title" id="am-title-pool">Infinity Pool</h3>
+              <p class="am-card__desc" id="am-desc-pool">Take a refreshing dip in our infinity pool with a front-row view of Taal Lake and Volcano, plus a separate kiddie pool for the little ones.</p>
+            </div>
+            <button type="button" class="am-card__toggle" aria-expanded="true"
+                    aria-controls="am-desc-pool" aria-labelledby="am-title-pool"></button>
+          </article>
+
+          <!-- 02: Pavilion -->
+          <article class="am-card am-card--pavilion am-rv">
+            <img class="am-card__img" src="image_V2/header_background_picture/Header_03_backgound__Pavilion.png"
+                 alt="Covered pavilion at Terraza de Sukol">
+            <span class="am-card__shade" aria-hidden="true"></span>
+            <span class="am-card__label" aria-hidden="true">Pavilion</span>
+            <div class="am-card__panel">
+              <span class="am-card__no" aria-hidden="true">02</span>
+              <h3 class="am-card__title" id="am-title-pavilion">Pavilion</h3>
+              <p class="am-card__desc" id="am-desc-pavilion">A spacious covered pavilion for celebrations, family reunions, and events, surrounded by views of the lake and the resort grounds.</p>
+            </div>
+            <button type="button" class="am-card__toggle" aria-expanded="false"
+                    aria-controls="am-desc-pavilion" aria-labelledby="am-title-pavilion"></button>
+          </article>
+
+          <!-- 03: Parking Lot (pansamantalang photo: palitan ng actual parking photo kung meron) -->
+          <article class="am-card am-card--parking am-rv">
+            <img class="am-card__img" src="image_V2/about_picture_TDZ/favillon_about_picture_TDZ.png"
+                 alt="Pavilion and parking driveway at Terraza de Sukol">
+            <span class="am-card__shade" aria-hidden="true"></span>
+            <span class="am-card__label" aria-hidden="true">Parking Lot</span>
+            <div class="am-card__panel">
+              <span class="am-card__no" aria-hidden="true">03</span>
+              <h3 class="am-card__title" id="am-title-parking">Parking Lot</h3>
+              <p class="am-card__desc" id="am-desc-parking">A spacious, free parking area that comfortably fits 10 to 15 cars, with room for motorcycles too.</p>
+            </div>
+            <button type="button" class="am-card__toggle" aria-expanded="false"
+                    aria-controls="am-desc-parking" aria-labelledby="am-title-parking"></button>
+          </article>
+
+          <!-- 04: Activity Games (pansamantalang photo: palitan ng actual games photo kung meron) -->
+          <article class="am-card am-card--games am-rv">
+            <img class="am-card__img" src="image_V2/header_background_picture/Header_01__piccc01.jpg"
+                 alt="Guests enjoying the grounds and pool at Terraza de Sukol">
+            <span class="am-card__shade" aria-hidden="true"></span>
+            <span class="am-card__label" aria-hidden="true">Activity Games</span>
+            <div class="am-card__panel">
+              <span class="am-card__no" aria-hidden="true">04</span>
+              <h3 class="am-card__title" id="am-title-games">Activity Games</h3>
+              <p class="am-card__desc" id="am-desc-games">Keep everyone entertained with outdoor games and activities around the grounds &mdash; perfect for families, barkadas, and group outings.</p>
+            </div>
+            <button type="button" class="am-card__toggle" aria-expanded="false"
+                    aria-controls="am-desc-games" aria-labelledby="am-title-games"></button>
+          </article>
+
+        </div>
+      </div>
     </section>
 
     <!-- ==========================================================

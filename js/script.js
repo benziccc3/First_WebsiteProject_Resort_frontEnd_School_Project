@@ -288,6 +288,50 @@
 })();
 
 /* ==========================================================
+   AMENITIES: scroll reveal + expandable cards
+   ========================================================== */
+
+/* ===== AMENITIES: lilitaw kapag na-scroll + expandable horizontal cards ===== */
+(function () {
+  const section = document.querySelector('.am');
+  if (!section) return;
+
+  // Scroll reveal: heading + cards (staggered sa CSS gamit ang --am-i)
+  if ('IntersectionObserver' in window) {
+    section.classList.add('am-anim');
+    const watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('show');
+        watcher.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
+
+    section.querySelectorAll('.am-rv').forEach(function (el) { watcher.observe(el); });
+  }
+
+  // Expandable cards: isa lang ang bukas (active) sa isang pagkakataon
+  const cards = Array.from(section.querySelectorAll('.am-card'));
+  if (!cards.length) return;
+
+  cards.forEach(function (card) {
+    const toggle = card.querySelector('.am-card__toggle');
+    if (!toggle) return;
+
+    toggle.addEventListener('click', function () {
+      if (card.classList.contains('is-active')) return;
+
+      cards.forEach(function (c) {
+        const active = c === card;
+        c.classList.toggle('is-active', active);
+        const btn = c.querySelector('.am-card__toggle');
+        if (btn) btn.setAttribute('aria-expanded', active ? 'true' : 'false');
+      });
+    });
+  });
+})();
+
+/* ==========================================================
    LOGO MARQUEE: smooth slow on hover (no jump/reset)
    ========================================================== */
 
