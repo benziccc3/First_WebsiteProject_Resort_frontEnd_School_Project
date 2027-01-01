@@ -477,16 +477,31 @@ document.addEventListener("DOMContentLoaded", () => {
   // >>> ILAGAY DITO ANG MISMONG LINK NG BAWAT REVIEW SA GOOGLE MAPS <<<
   const FALLBACK = 'https://www.google.com/maps/place/Terraza+De+Sukol/';
   const reviews = [
-    { name: 'Amaley Chavez',   date: '2026-09-22',
+    { name: 'Amaley Chavez',   date: '2026-09-22', rating: 5,
       text: 'Our wedding was held here last June 8, 2026, was perfect. The view, how the management entertained us as we have stayed 3d2n. Napakadaling kausap ng OM as well as the other staff. Looking forward to holding again our future occasions.',
       link: 'https://maps.app.goo.gl/2N24717Zv9CDhdYY7' },
-    { name: 'Rodirico Williams', date: '2024-12-22',
+    { name: 'Rodirico Williams', date: '2024-12-22', rating: 5,
       text: 'A place out of the busy Manila traffic. Spectacular view of Mount Taal...breathtaking scenery of the batangas area. A place so good and quiet. You\u2019ll get a good nights rest only the crickets and the bamboo trees that are rustling by the wind will be your only noise.',
       link: 'https://maps.app.goo.gl/YNvJm9DmarDG3Ly99' },
-    { name: 'Doods Dayto',     date: '2024-12-22',
+    { name: 'Doods Dayto',     date: '2024-12-22', rating: 5,
       text: 'Excellent view. Place has a beautiful infinity pool with great Taal lake and volcano view. Lush greenery and mini forest at the back. Well developed with many options for activity. With day tour options. Great for staycation and family outing!',
-      link: 'https://maps.app.goo.gl/xkuqJ9EFA45ZJDsk8' }
+      link: 'https://maps.app.goo.gl/xkuqJ9EFA45ZJDsk8' },
+    { name: 'Gary Samson', date: '2024-01-21', rating: 5,
+      text: 'Stunning resort! Relaxing and not crowded. Kid friendly place at they also accept pets. Just bring your own food and drinks. Courteous and kind staff.\nPS;\nPlease add shower and dressing rooms.',
+      link: 'https://maps.app.goo.gl/E6r9jtWMF7yCvr6F8' },
+    { name: 'Pifo', date: '2025-05-14', rating: 5,
+      text: 'Beautiful view, didn\'t get to take better photos since I got distracted by the beauty of it, absolutely breathtaking',
+      link: 'https://maps.app.goo.gl/Mrj977LL3xx3dhmc6' },
+    { name: 'Elliry Evangelista', date: '2024-01-04', rating: 5,
+      text: 'If you are looking for a relaxing place away from the city, this place is for you. The view of Taal Volcano and lake is beautiful, the air is fresh and the weather is cool. The place has a lot of potential. Good luck to your business.',
+      link: 'https://maps.app.goo.gl/e9ov5ZS9ZbpY2tfH8' }
   ];
+
+  // Random na pagkakasunod-sunod ng reviews sa bawat page load
+  for (let i = reviews.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [reviews[i], reviews[j]] = [reviews[j], reviews[i]];
+  }
 
 
 // kinukwenta ang "ilang araw/buwan/taon na"
@@ -506,6 +521,7 @@ function timeAgo(dateStr) {
   if (!pop) return;
   const closeBtn = document.getElementById('rv-close');
   const ring = pop.querySelector('.rv-ring-fg');
+  const starsEl = pop.querySelector('.rv-stars');
   const KEY = 'tds-review-dismissed';
 
   try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
@@ -523,6 +539,11 @@ function timeAgo(dateStr) {
     document.getElementById('rv-name').textContent = r.name;
     document.getElementById('rv-time').textContent = timeAgo(r.date);
     document.getElementById('rv-text').textContent = '\u201C' + r.text + '\u201D';
+    if (starsEl) {
+      const rating = Math.max(0, Math.min(5, Number(r.rating) || 5));
+      starsEl.textContent = '\u2605'.repeat(rating) + '\u2606'.repeat(5 - rating);
+      starsEl.setAttribute('aria-label', rating + ' out of 5 stars');
+    }
     document.getElementById('rv-more').href = r.link;
     pop.classList.add('show');
   }
