@@ -996,7 +996,7 @@
     let mapsTab = null;
 
     try {
-      mapsTab = window.open('html/location-loading/index.html?token=' + encodeURIComponent(token), '_blank');
+      mapsTab = window.open('html/location-loading/location.html?token=' + encodeURIComponent(token), '_blank');
     } catch (error) {
       mapsTab = null;
     }
